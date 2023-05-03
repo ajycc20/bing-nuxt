@@ -1,5 +1,6 @@
-import { BING_API, BING_DOMAIN, REGEX_FORMAT } from "~/constants";
+import { BING_API, BING_DOMAIN } from "~/constants";
 import { ImageInfo, ImageInfoBase, ImageInfoFull } from "~/types";
+
 import kv from '@vercel/kv'
 
 export default defineEventHandler(async() => {
@@ -26,14 +27,3 @@ const generateBingLink = (imageInfo: ImageInfoBase): ImageInfoFull => {
     }
 }
 
-const formatDate = (date: Date, formatStr: string) => {
-    const years = date.getFullYear()
-    const month = date.getMonth()
-    const days = date.getDate()
-    const matches: Record<string, () => string | number> = {
-        YYYY: () => years,
-        MM: () => `${month + 1}`.padStart(2, '0'),
-        DD: () => `${days}`.padStart(2, '0'),
-      }
-    return formatStr.replace(REGEX_FORMAT, (match, $1) => $1 || matches[match]?.() || match)
-}
