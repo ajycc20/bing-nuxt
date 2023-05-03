@@ -1,4 +1,4 @@
 {
-  "buildCommand": "pnpm turbo build",
-  "ignoreCommand": "pnpm dlx turbo-ignore"
+  "buildCommand": "npx turbo build",
+  "ignoreCommand": "npx turbo-ignore"
 }
