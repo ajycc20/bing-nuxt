@@ -1,5 +1,6 @@
 import { BING_API, BING_DOMAIN } from "~/constants";
 import { ImageInfo, ImageInfoBase, ImageInfoFull } from "~/types";
+import { formatDate } from '~/utils'
 
 import kv from '@vercel/kv'
 
