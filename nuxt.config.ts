@@ -1,8 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    '@vueuse/nuxt',
-  ],
+  modules: ['@vueuse/nuxt'],
 
   css: ['~/assets/css/main.css'],
 
@@ -14,6 +12,6 @@ export default defineNuxtConfig({
   },
 
   devtools: {
-    enabled: true
-  }
-})
+    enabled: true,
+  },
+});
