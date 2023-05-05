@@ -8,10 +8,6 @@ on:
     types: started
   schedule:
     - cron:  '0 8 * * *'
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
@@ -35,7 +31,7 @@ jobs:
         npm run initdesc
     - name: Commit and push
       run: |-
-        git config --global user.email "bot@github.com" && git config --global user.name "Bot"
+        git config --global user.email "ajycc20@qq.com" && git config --global user.name "ajycc20"
         git diff
         git add . && git commit -m "docs: Update README.md" || exit 0
         git push
