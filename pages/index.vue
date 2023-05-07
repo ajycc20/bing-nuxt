@@ -1,16 +1,18 @@
 <template>
-  <main
-    class="relative flex flex-col items-center justify-center min-h-screen py-10"
+  <div
+    :style="{ backgroundImage: `url(${avatarUrl})` }"
+    class="relative w-screen h-screen font-serif sm:text-xl md:text-2xl z-50 flex items-center justify-center"
   >
-  <span v-if="isLoading">Loading</span>
-  <img v-else :src="avatarUrl">
-  </main>
+    {{ copyright }}
+  </div>
 </template>
 
 <script setup lang="ts">
-import { useImage } from '@vueuse/core'
+  definePageMeta({
+    layout: 'default',
+  });
 
-const {data: imageInfo} = await useFetch('/api/bing');
-const avatarUrl = imageInfo.value!.urlLink;
-const { isLoading } = useImage({ src: avatarUrl })
+  const { data: imageInfo } = await useFetch('/api/bing');
+  const avatarUrl = imageInfo.value!.urlLink;
+  const copyright = imageInfo.value!.copyright;
 </script>
