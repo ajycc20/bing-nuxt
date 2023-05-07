@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-07 —— 海豹幼崽，伦迪岛，英国 (© Henley Spiers/Minden Pictures)
+![海豹幼崽，伦迪岛，英国 (© Henley Spiers/Minden Pictures)](https://cn.bing.com/th?id=OHR.SealLaughing_ZH-CN5809094643_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-06 —— Royal azaleas in bloom on Hwangmaesan Mountain, South Korea (© Stock for you/Shutterstock)
 ![Royal azaleas in bloom on Hwangmaesan Mountain, South Korea (© Stock for you/Shutterstock)](https://cn.bing.com/th?id=OHR.HwangmaesanAzaleas_EN-US0649441292_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
