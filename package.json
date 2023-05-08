@@ -13,16 +13,17 @@
     "initdesc": "tsx scripts/generate.ts"
   },
   "devDependencies": {
+    "@iconify/json": "^2.2.62",
     "@nuxt/devtools": "^0.4.5",
     "@types/fs-extra": "^11.0.1",
     "@types/node": "^18",
+    "@unocss/nuxt": "^0.51.12",
     "@vueuse/core": "^10.1.2",
     "@vueuse/nuxt": "^10.1.2",
     "autoprefixer": "^10.4.14",
     "fs-extra": "^11.1.1",
     "nuxt": "^3.4.2",
     "postcss": "^8.4.23",
-    "tailwindcss": "^3.3.2",
     "turbo": "^1.9.3"
   },
   "dependencies": {
