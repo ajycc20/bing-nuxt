@@ -39,5 +39,5 @@ export interface ImageInfo {
 export type ImageInfoFull = ImageInfoBase & { urlLink: string };
 
 export type ObjType = {
-    [key: string]: any
+  [key: string]: any
 }
