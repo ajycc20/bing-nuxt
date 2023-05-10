@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-10 —— Cordouan Lighthouse, Royan, Charente, France (© FRTimelapse/Getty Images)
+![Cordouan Lighthouse, Royan, Charente, France (© FRTimelapse/Getty Images)](https://cn.bing.com/th?id=OHR.CordouanLighthouse_EN-US1179388866_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-09 —— Poenari Castle on Mount Cetatea, Făgăraș Mountains, Romania (© porojnicu/Getty Images)
 ![Poenari Castle on Mount Cetatea, Făgăraș Mountains, Romania (© porojnicu/Getty Images)](https://cn.bing.com/th?id=OHR.MountCetatea_EN-US0862689024_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
