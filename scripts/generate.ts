@@ -1,9 +1,9 @@
 import fs from 'fs-extra'
 import fetch from 'node-fetch'
 import type { ImageInfoFull } from '~/types'
-import { formatDate } from '~/utils'
+import { formatDate } from '~/utils/date'
 
-async function start() {
+async function start(): Promise<void> {
   const baseREADME = await fs.readFile('README.md', 'utf-8')
   const todayDate = formatDate(new Date(), 'YYYY-MM-DD')
   const regMatchImageInfo = /<!-- events start -->([\s\S]*?)<!-- events end -->/

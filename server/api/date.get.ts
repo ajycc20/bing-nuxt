@@ -1,6 +1,6 @@
 import kv from '@vercel/kv'
 import type { ImageInfoFull, ObjType } from '~/types'
-import { formatDate } from '~/utils'
+import { formatDate } from '~/utils/date'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event) as unknown as ObjType
