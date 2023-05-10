@@ -7,7 +7,7 @@ export default defineEventHandler(async (event) => {
 
   const dayTime = formatDate(new Date(query.day))
 
-  const imageData = (await kv.get(dayTime)) as ImageInfoFull
+  const imageData = { ...(await kv.get(dayTime)) as ImageInfoFull, imageKey: dayTime } as ImageInfoFull
 
   return imageData
 })
