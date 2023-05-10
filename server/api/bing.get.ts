@@ -1,7 +1,7 @@
 import kv from '@vercel/kv'
 import { BING_API, BING_DOMAIN } from '~/constants'
 import type { ImageInfo, ImageInfoBase, ImageInfoFull } from '~/types'
-import { formatDate } from '~/utils'
+import { formatDate } from '~/utils/date'
 
 export default defineEventHandler(async () => {
   const date = new Date()

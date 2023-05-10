@@ -1,5 +1,9 @@
 import { REGEX_FORMAT } from '~/constants'
 
+/**
+ * @param {Date} date
+ * @param {string} formatStr
+ */
 export function formatDate(date: Date, formatStr = 'YYYY-MM-DD'): string {
   const years = date.getFullYear()
   const month = date.getMonth()
@@ -13,7 +17,10 @@ export function formatDate(date: Date, formatStr = 'YYYY-MM-DD'): string {
   return formatStr.replace(REGEX_FORMAT, (match, $1) => $1 || matches[match]?.() || match)
 }
 
-// startDate: YYYY-MM-DD endDate: YYYY-MM-DD
+/**
+ * @param {string} startDate YYYY-MM-DD
+ * @param {string} endDate YYYY-MM-DD
+ */
 export function getRandomDate(startDate: string, endDate: string): string {
   const start = new Date(startDate).getTime()
   const end = new Date(endDate).getTime()
@@ -21,6 +28,11 @@ export function getRandomDate(startDate: string, endDate: string): string {
   return formatDate(new Date(start + random * (end - start)))
 }
 
+/**
+ * @param {string} startDate YYYY-MM-DD
+ * @param {string} endDate YYYY-MM-DD
+ * @param {number} count
+ */
 export function getRandomCountDates(startDate: string, endDate: string, count: number): string[] {
   const dates = []
   for (let i = 0; i < count; i++)
