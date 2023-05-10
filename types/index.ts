@@ -1,19 +1,19 @@
 export interface ImageInfoBase {
-  startdate: string;
-  fullstartdate: string;
-  enddate: string;
-  url: string;
-  urlbase: string;
-  copyright: string;
-  copyrightlink: string;
-  title: string;
-  quiz: string;
-  wp: boolean;
-  hsh: string;
-  drk: number;
-  top: number;
-  bot: number;
-  hs: Array<unknown>;
+  startdate: string
+  fullstartdate: string
+  enddate: string
+  url: string
+  urlbase: string
+  copyright: string
+  copyrightlink: string
+  title: string
+  quiz: string
+  wp: boolean
+  hsh: string
+  drk: number
+  top: number
+  bot: number
+  hs: Array<unknown>
 }
 
 /**
@@ -24,20 +24,25 @@ export interface ImageInfoBase {
  * @param walls 下载今日美图。仅限用作桌面壁纸。
  */
 export interface ImageInfoTips {
-  loading: string;
-  previous: string;
-  next: string;
-  walle: string;
-  walls: string;
+  loading: string
+  previous: string
+  next: string
+  walle: string
+  walls: string
 }
 
 export interface ImageInfo {
-  images: Array<ImageInfoBase>;
-  tooltips: ImageInfoTips;
+  images: Array<ImageInfoBase>
+  tooltips: ImageInfoTips
 }
 
-export type ImageInfoFull = ImageInfoBase & { urlLink: string };
+interface CustomImageInfo {
+  urlLink: string
+  imageKey?: string
+}
 
-export type ObjType = {
+export type ImageInfoFull = ImageInfoBase & CustomImageInfo
+
+export interface ObjType {
   [key: string]: any
 }

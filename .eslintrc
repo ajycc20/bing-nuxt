@@ -1,0 +1,19 @@
+{
+  "extends": "@antfu",
+  "ignorePatterns": ["!pages/public"],
+  "rules": {
+    "vue/no-restricted-syntax":["error", {
+      "selector": "VElement[name='a']",
+      "message": "Use NuxtLink instead."
+    }],
+    "@typescript-eslint/explicit-function-return-type": "error"
+  },
+  "overrides": [
+    {
+      "files": ["server/middleware/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}
