@@ -12,8 +12,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "lint": "eslint --cache .",
-    "postinstall": "simple-git-hooks && nuxt prepare",
-    "initdesc": "tsx scripts/generate.ts"
+    "postinstall": "nuxt prepare",
+    "initdesc": "tsx scripts/generate.ts",
+    "prepare": "husky install",
+    "lint:lint-staged": "lint-staged"
   },
   "dependencies": {
     "@vercel/kv": "^0.1.0-canary.1",
@@ -22,7 +24,7 @@
   "devDependencies": {
     "@antfu/eslint-config": "^0.38.6",
     "@iconify/json": "^2.2.62",
-    "@nuxt/devtools": "^0.4.5",
+    "@nuxt/devtools": "^0.4.6",
     "@types/fs-extra": "^11.0.1",
     "@types/node": "^18",
     "@unocss/nuxt": "^0.51.12",
@@ -31,14 +33,11 @@
     "autoprefixer": "^10.4.14",
     "eslint": "^8.40.0",
     "fs-extra": "^11.1.1",
+    "husky": "^8.0.0",
     "lint-staged": "^13.2.2",
     "nuxt": "^3.4.2",
     "postcss": "^8.4.23",
-    "simple-git-hooks": "^2.8.1",
     "turbo": "^1.9.3"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "npm lint-staged"
   },
   "lint-staged": {
     "*": "eslint --fix"
