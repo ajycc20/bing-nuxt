@@ -7,7 +7,7 @@ on:
   watch:
     types: started
   schedule:
-    - cron:  '0 8 * * *'
+    - cron: '0 8 * * *'
 
 jobs:
   build:
@@ -20,18 +20,18 @@ jobs:
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-    - run: |
-        npm install
-        npm run initdesc
-    - name: Commit and push
-      run: |-
-        git config --global user.email "ajycc20@qq.com" && git config --global user.name "ajycc20"
-        git diff
-        git add . && git commit -m "docs: Update README.md" || exit 0
-        git push
+      - uses: actions/checkout@v3
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: |
+          npm install
+          npm run initdesc
+      - name: Commit and push
+        run: |-
+          git config --global user.email "ajycc20@qq.com" && git config --global user.name "ajycc20"
+          git diff
+          git add . && git commit -m "docs: Update README.md" --no-verify || exit 0
+          git push
