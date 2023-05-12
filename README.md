@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-12 —— Wild lupines in bloom (© silverjohn/Getty Images Plus)
+![Wild lupines in bloom (© silverjohn/Getty Images Plus)](https://cn.bing.com/th?id=OHR.WildLupine_EN-US1382733552_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-11 —— Henningsvær Stadion, Norway (© Morten Falch Sortland/Getty Images)
 ![Henningsvær Stadion, Norway (© Morten Falch Sortland/Getty Images)](https://cn.bing.com/th?id=OHR.FootballField_EN-US1266832046_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
