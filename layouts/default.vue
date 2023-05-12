@@ -1,7 +1,9 @@
+<script setup lang="ts">
+// TODO: main layout
+</script>
+
 <template>
-  <header />
   <main class="w-fit h-fit">
     <slot />
   </main>
-  <footer />
 </template>
