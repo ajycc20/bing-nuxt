@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// TODO: use normal layout for index/random pages
 const { copyright, avatarUrl } = defineProps<{ avatarUrl: string
   copyright: string }>()
 </script>
