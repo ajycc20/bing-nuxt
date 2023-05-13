@@ -1,4 +1,5 @@
 import { REGEX_FORMAT } from '~/constants'
+import type { TodayAndYesterdayDateParams } from '~/types'
 
 /**
  * @param {Date} date
@@ -39,4 +40,19 @@ export function getRandomCountDates(startDate: string, endDate: string, count: n
     dates.push(getRandomDate(startDate, endDate))
 
   return dates
+}
+
+/**
+ * @param {string} formatStr like YYYY-MM-DD
+ */
+export function getTodayAndYesterdayDate(formatStr = 'YYYY-MM-DD', dateNow?: Date): TodayAndYesterdayDateParams<string> {
+  const date = dateNow ?? new Date()
+  const currentDate = formatDate(date, formatStr)
+  const previousDate = formatDate(new Date(date.getTime() - 24 * 3600 * 1000), formatStr)
+
+  return {
+    date,
+    currentDate,
+    previousDate,
+  }
 }
