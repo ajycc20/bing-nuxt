@@ -46,3 +46,9 @@ export type ImageInfoFull = ImageInfoBase & CustomImageInfo
 export interface ObjType {
   [key: string]: any
 }
+
+export interface TodayAndYesterdayDateParams<T> {
+  date: Date
+  currentDate: T
+  previousDate: T
+}

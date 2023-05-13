@@ -1,14 +1,12 @@
 import kv from '@vercel/kv'
 import { BING_API, BING_DOMAIN } from '~/constants'
 import type { ImageInfo, ImageInfoBase, ImageInfoFull } from '~/types'
-import { formatDate } from '~/utils/date'
+import { getTodayAndYesterdayDate } from '~/utils/date'
 
 export default defineEventHandler(async () => {
-  const date = new Date()
-  const currentDate = formatDate(date, 'YYYY-MM-DD')
-  const prevousDate = formatDate(new Date(date.getTime() - 24 * 3600 * 1000), 'YYYY-MM-DD')
+  const { currentDate, previousDate } = getTodayAndYesterdayDate('YYYY-MM-DD')
   const todayData = (await kv.get(currentDate)) as ImageInfoFull
-  const yesterDayData = (await kv.get(prevousDate)) as ImageInfoFull
+  const yesterDayData = (await kv.get(previousDate)) as ImageInfoFull
 
   if (!todayData) {
     const dayInfo = (await $fetch(BING_API)) as ImageInfo
