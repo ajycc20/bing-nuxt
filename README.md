@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-13 —— Pelicans at Sonny Bono Salton Sea National Wildlife Refuge, California (© David McNew/Getty Images)
+![Pelicans at Sonny Bono Salton Sea National Wildlife Refuge, California (© David McNew/Getty Images)](https://cn.bing.com/th?id=OHR.SonnyBonoPelicans_EN-US1524460012_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-12 —— Wild lupines in bloom (© silverjohn/Getty Images Plus)
 ![Wild lupines in bloom (© silverjohn/Getty Images Plus)](https://cn.bing.com/th?id=OHR.WildLupine_EN-US1382733552_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
