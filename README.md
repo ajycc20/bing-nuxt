@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-15 —— Morro Jable and Playa del Matorral, Fuerteventura, Canary Islands, Spain (© Gavin Hellier/Getty Images)
+![Morro Jable and Playa del Matorral, Fuerteventura, Canary Islands, Spain (© Gavin Hellier/Getty Images)](https://cn.bing.com/th?id=OHR.MorroJable_EN-US1772722431_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-14 —— White-tailed deer doe and newborn fawn, Montana (© Donald M. Jones/Minden Pictures)
 ![White-tailed deer doe and newborn fawn, Montana (© Donald M. Jones/Minden Pictures)](https://cn.bing.com/th?id=OHR.OdocoileusVirginianus_EN-US1668598337_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
