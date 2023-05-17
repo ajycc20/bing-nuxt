@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-17 —— Natural Bridges State Beach in Santa Cruz, California (© Jim Patterson/Tandem Stills + Motion)
+![Natural Bridges State Beach in Santa Cruz, California (© Jim Patterson/Tandem Stills + Motion)](https://cn.bing.com/th?id=OHR.CormorantBridge_EN-US1902862286_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-16 —— Canoeing in Okefenokee National Wildlife Refuge, Georgia (© Brad Beck/Tandem Stills + Motion)
 ![Canoeing in Okefenokee National Wildlife Refuge, Georgia (© Brad Beck/Tandem Stills + Motion)](https://cn.bing.com/th?id=OHR.AmericanWetlands_EN-US1844827155_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
