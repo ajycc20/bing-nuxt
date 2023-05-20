@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-20 —— European honeybees in Sheffield, England (© Deborah Vernon/Alamy)
+![European honeybees in Sheffield, England (© Deborah Vernon/Alamy)](https://cn.bing.com/th?id=OHR.EuropeanHoneybee_EN-US0859156574_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-19 —— Sumatran rhinoceros female eating leaves, Way Kambas National Park, Sumatra, Indonesia (© Cyril Ruoso/Minden Pictures)
 ![Sumatran rhinoceros female eating leaves, Way Kambas National Park, Sumatra, Indonesia (© Cyril Ruoso/Minden Pictures)](https://cn.bing.com/th?id=OHR.SumatranRhino_EN-US0245305253_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
