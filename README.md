@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-22 —— Arenal Volcano seen from Monteverde, Costa Rica (© Kevin Wells/Getty Images)
+![Arenal Volcano seen from Monteverde, Costa Rica (© Kevin Wells/Getty Images)](https://cn.bing.com/th?id=OHR.BiodiverseCostaRica_EN-US2611109244_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-21 —— Pont d’Arcole on the Seine river, Paris, France (© StockByM/Getty Images)
 ![Pont d’Arcole on the Seine river, Paris, France (© StockByM/Getty Images)](https://cn.bing.com/th?id=OHR.PontdArcole_EN-US2477179777_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
