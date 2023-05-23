@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-23 —— Western box turtle (© Tim Fitzharris/Minden Pictures)
+![Western box turtle (© Tim Fitzharris/Minden Pictures)](https://cn.bing.com/th?id=OHR.WesternBoxTurtle_EN-US2880487603_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-22 —— Arenal Volcano seen from Monteverde, Costa Rica (© Kevin Wells/Getty Images)
 ![Arenal Volcano seen from Monteverde, Costa Rica (© Kevin Wells/Getty Images)](https://cn.bing.com/th?id=OHR.BiodiverseCostaRica_EN-US2611109244_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
