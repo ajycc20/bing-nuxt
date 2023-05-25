@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-25 —— Saksun, Faroe Islands, Denmark (© miroslav_1/Getty Images)
+![Saksun, Faroe Islands, Denmark (© miroslav_1/Getty Images)](https://cn.bing.com/th?id=OHR.SaksunFaroe_EN-US3384967997_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-24 —— The Old Fortress of Corfu, Greece (© Netfalls Remy Musser/Shutterstock)
 ![The Old Fortress of Corfu, Greece (© Netfalls Remy Musser/Shutterstock)](https://cn.bing.com/th?id=OHR.OldFortress_EN-US3033490074_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
