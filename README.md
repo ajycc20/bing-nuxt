@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-05-29 —— Lantern floating ceremony, Ala Moana Beach Park, Honolulu, Hawaii (© Naomi Hayes of Island Memories Photography/Getty Images)
+![Lantern floating ceremony, Ala Moana Beach Park, Honolulu, Hawaii (© Naomi Hayes of Island Memories Photography/Getty Images)](https://cn.bing.com/th?id=OHR.LanternFloating_EN-US4433076187_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-05-28 —— Tegallalang terrace farms in Ubud, Bali, Indonesia (© Cavan Images/Adobe Stock)
 ![Tegallalang terrace farms in Ubud, Bali, Indonesia (© Cavan Images/Adobe Stock)](https://cn.bing.com/th?id=OHR.TegallalangTerrace_EN-US4296943902_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
