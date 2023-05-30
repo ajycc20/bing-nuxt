@@ -1,9 +1,9 @@
 import {
   defineConfig,
-  presetUno,
   presetAttributify,
   presetIcons,
   presetTypography,
+  presetUno,
   presetWebFonts,
   transformerDirectives,
   transformerVariantGroup,
