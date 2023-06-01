@@ -1,4 +1,4 @@
-import kv from '@vercel/kv'
+import { kv } from '@vercel/kv'
 import type { ImageInfoFull, ObjType } from '~/types'
 import { formatDate } from '~/utils/date'
 
