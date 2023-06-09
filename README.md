@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-06-09 —— 卡帕多西亚, 土耳其 (© Anton Petrus/Getty Images)
+![卡帕多西亚, 土耳其 (© Anton Petrus/Getty Images)](https://cn.bing.com/th?id=OHR.BalloonsTurkey_ZH-CN2791109350_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-06-08 —— 座头鲸 (© Philip Thurston/Getty Images)
 ![座头鲸 (© Philip Thurston/Getty Images)](https://cn.bing.com/th?id=OHR.PlayfulHumpback_ZH-CN2241016258_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
