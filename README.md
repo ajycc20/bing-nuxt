@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-06-23 —— 帝王蝶在野花中取食 (© bookguy/Getty Images)
+![帝王蝶在野花中取食 (© bookguy/Getty Images)](https://cn.bing.com/th?id=OHR.PollinatorMonarch_ZH-CN5556988827_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-06-22 —— 中国传统节日端午节 (© timekeep/Shutterstock)
 ![中国传统节日端午节 (© timekeep/Shutterstock)](https://cn.bing.com/th?id=OHR.DragonBoatFestival2023_ZH-CN5255671687_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
