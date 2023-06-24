@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-06-24 —— 芽富湾，芽庄，越南 (© Thang Tat Nguyen/Getty Images)
+![芽富湾，芽庄，越南 (© Thang Tat Nguyen/Getty Images)](https://cn.bing.com/th?id=OHR.NhaTrang_ZH-CN5834700560_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-06-23 —— 帝王蝶在野花中取食 (© bookguy/Getty Images)
 ![帝王蝶在野花中取食 (© bookguy/Getty Images)](https://cn.bing.com/th?id=OHR.PollinatorMonarch_ZH-CN5556988827_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
