@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-06-27 —— 塞多纳，亚利桑那州，美国 (© Jonathan Ross/Getty Images)
+![塞多纳，亚利桑那州，美国 (© Jonathan Ross/Getty Images)](https://cn.bing.com/th?id=OHR.SedonaSunset_ZH-CN6289462383_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-06-26 —— 维朗德里城堡及花园，卢瓦尔河谷，法国 (© VLADJ55/Shutterstock)
 ![维朗德里城堡及花园，卢瓦尔河谷，法国 (© VLADJ55/Shutterstock)](https://cn.bing.com/th?id=OHR.VillandryGarden_ZH-CN6140359139_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
