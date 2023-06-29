@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-06-29 —— 巴尼亚群岛，苏门答腊，印度尼西亚 (© fbxx/Getty Imagesz)
+![巴尼亚群岛，苏门答腊，印度尼西亚 (© fbxx/Getty Imagesz)](https://cn.bing.com/th?id=OHR.BanyakIslands_ZH-CN6620304821_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-06-28 —— 韦尔纳扎，五渔村，意大利 (© Rubin Versigny/Getty Images)
 ![韦尔纳扎，五渔村，意大利 (© Rubin Versigny/Getty Images)](https://cn.bing.com/th?id=OHR.ItalyCinqueTerre_ZH-CN6495965228_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
