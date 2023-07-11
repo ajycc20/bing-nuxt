@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-07-11 —— Hong Kong SAR (© leungchopan/Getty Images)
+![Hong Kong SAR (© leungchopan/Getty Images)](https://cn.bing.com/th?id=OHR.WorldPopDay_ZH-CN7074706912_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-07-10 —— 萨默塞特郡的薰衣草田，英国 (© Doug Chinnery/Getty Images)
 ![萨默塞特郡的薰衣草田，英国 (© Doug Chinnery/Getty Images)](https://cn.bing.com/th?id=OHR.SomersetLavender_ZH-CN5823464763_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
