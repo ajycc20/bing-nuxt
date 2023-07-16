@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-07-16 —— 熊洞溪，卡茨基尔山脉，纽约，美国 (© GummyBone/Getty Images)
+![熊洞溪，卡茨基尔山脉，纽约，美国 (© GummyBone/Getty Images)](https://cn.bing.com/th?id=OHR.BearHoleBrook_ZH-CN6855885557_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-07-15 —— 卡斯泰尔梅扎诺，意大利 (© Rudy Balasko/Shutterstock)
 ![卡斯泰尔梅扎诺，意大利 (© Rudy Balasko/Shutterstock)](https://cn.bing.com/th?id=OHR.CastelmazzanoSunrise_ZH-CN6733875019_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
