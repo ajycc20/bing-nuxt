@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-07-19 —— 敦煌月牙泉，甘肃省，中国 (© R7 Photo/Shutterstock)
+![敦煌月牙泉，甘肃省，中国 (© R7 Photo/Shutterstock)](https://cn.bing.com/th?id=OHR.CrescentLake_ZH-CN8294493832_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-07-18 —— 双角犀鸟，考艾国家公园，泰国 (© kajornyot wildlife photography/Shutterstock)
 ![双角犀鸟，考艾国家公园，泰国 (© kajornyot wildlife photography/Shutterstock)](https://cn.bing.com/th?id=OHR.BucerosBicornis_ZH-CN7795050230_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
