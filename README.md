@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-07-21 —— 斯托尔桑德特大桥，挪威 (© Morten Falch Sortland/Getty Images)
+![斯托尔桑德特大桥，挪威 (© Morten Falch Sortland/Getty Images)](https://cn.bing.com/th?id=OHR.BridgeNorway_ZH-CN9063814637_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-07-20 —— 从美国宇航局猎户座飞船上看到的月球 (© NASA)
 ![从美国宇航局猎户座飞船上看到的月球 (© NASA)](https://cn.bing.com/th?id=OHR.MoonDayArtemis_ZH-CN8743374853_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
