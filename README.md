@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-08-06 —— 镜池，长野，日本 (© Shoji Fujita/Getty Images)
+![镜池，长野，日本 (© Shoji Fujita/Getty Images)](https://cn.bing.com/th?id=OHR.NaganoPond_ZH-CN8794832798_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-08-05 —— 大西洋海鹦，冰岛 (© Peter Hering/Minden Pictures)
 ![大西洋海鹦，冰岛 (© Peter Hering/Minden Pictures)](https://cn.bing.com/th?id=OHR.AtlanticPuffin_ZH-CN8523220989_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
