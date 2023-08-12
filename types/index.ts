@@ -38,6 +38,7 @@ export interface ImageInfo {
 
 interface CustomImageInfo {
   urlLink: string
+  UHDUrlLink: string
   imageKey?: string
 }
 

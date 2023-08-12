@@ -29,6 +29,17 @@ function generateBingFull(imageInfo: ImageInfoBase, currentDate: string): ImageI
   return {
     ...imageInfo,
     urlLink: `${BING_DOMAIN}${bingImageUrl}`,
+    UHDUrlLink: getUHDUrlLink(bingImageUrl),
     imageKey: currentDate,
   }
+}
+
+function getUHDUrlLink(baseImageUrl: string = ''): string {
+  const flag = '1920x1080.jpg'
+  const flagIndex = baseImageUrl.indexOf(flag)
+  let resUrl = ''
+
+  if (flagIndex !== -1)
+    resUrl = `${BING_DOMAIN}${baseImageUrl.substring(0, flagIndex)}UHD.jpg&qlt=100`
+  return resUrl
 }
