@@ -10,11 +10,12 @@ export default defineEventHandler(async () => {
 
   if (!todayData) {
     const dayInfo = (await $fetch(BING_API)) as ImageInfo
+
     const imageInfo = dayInfo.images?.[0]
     const imageInfoFull = generateBingFull(imageInfo, currentDate)
 
     // 数据一致则不写入，直到获取到新的数据
-    if (imageInfoFull.urlLink !== yesterDayData.urlLink)
+    if (imageInfoFull.urlLink !== yesterDayData?.urlLink)
       await kv.set(currentDate, imageInfoFull)
 
     return imageInfoFull

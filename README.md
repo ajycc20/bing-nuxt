@@ -1,9 +1,6 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
-### 2023-08-12 —— undefined
-![undefined](undefined)
-
 ### 2023-08-06 —— 镜池，长野，日本 (© Shoji Fujita/Getty Images)
 ![镜池，长野，日本 (© Shoji Fujita/Getty Images)](https://cn.bing.com/th?id=OHR.NaganoPond_ZH-CN8794832798_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 

@@ -5,8 +5,15 @@ definePageMeta({
   layout: 'default',
 })
 const { data: imageInfo } = await useFetch('/api/bing')
-const avatarUrl = imageInfo.value!.urlLink
-const copyright = imageInfo.value!.copyright
+const { data: randomImageInfo } = await useFetch('/api/random')
+
+let avatarUrl = imageInfo.value?.urlLink ?? ''
+let copyright = imageInfo.value?.copyright ?? ''
+
+if (!avatarUrl || !copyright) {
+  avatarUrl = randomImageInfo.value!.urlLink
+  copyright = randomImageInfo.value!.copyright
+}
 
 const tabs = computed<NavigationOption[]>(() => [
   {
