@@ -1,7 +1,7 @@
 import fs from 'fs-extra'
 import fetch from 'node-fetch'
+import { getTodayAndYesterdayDate } from '../utils/date'
 import type { ImageInfoFull } from '~/types'
-import { getTodayAndYesterdayDate } from '~/utils/date'
 
 interface BaseImageReadmeData {
   todayDate: string

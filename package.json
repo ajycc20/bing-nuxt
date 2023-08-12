@@ -26,7 +26,7 @@
     "@iconify/json": "^2.2.98",
     "@nuxt/devtools": "^0.7.5",
     "@types/fs-extra": "^11.0.1",
-    "@types/node": "^20",
+    "@types/node": "^18",
     "@unocss/nuxt": "^0.54.1",
     "@vueuse/core": "^10.3.0",
     "@vueuse/nuxt": "^10.3.0",
