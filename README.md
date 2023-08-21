@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-08-21 —— 翡翠湖，加拿大育空地区 (© artherng/Getty Images)
+![翡翠湖，加拿大育空地区 (© artherng/Getty Images)](https://cn.bing.com/th?id=OHR.EmeraldLakeYukon_ZH-CN4281156537_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-08-20 —— 起点灯塔，德文郡，英国 (© Guy Edwardes/Minden Pictures)
 ![起点灯塔，德文郡，英国 (© Guy Edwardes/Minden Pictures)](https://cn.bing.com/th?id=OHR.StartPointLight_ZH-CN4021540566_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
