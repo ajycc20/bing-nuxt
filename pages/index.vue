@@ -11,20 +11,28 @@ let avatarUrl = imageInfo.value?.urlLink ?? ''
 let copyright = imageInfo.value?.copyright ?? ''
 
 if (!avatarUrl || !copyright) {
-  avatarUrl = randomImageInfo.value!.urlLink
-  copyright = randomImageInfo.value!.copyright
+  if (randomImageInfo?.value) {
+    avatarUrl = randomImageInfo.value.urlLink
+    copyright = randomImageInfo.value.copyright
+  }
+  else {
+    avatarUrl = ''
+    copyright = ''
+  }
 }
 
-const tabs = computed<NavigationOption[]>(() => [
-  {
-    to: '/',
-    name: 'Home',
-  },
-  {
-    to: '/random',
-    name: 'Random',
-  },
-])
+const tabs = computed<NavigationOption[]>(() => {
+  return [
+    {
+      to: '/',
+      name: 'Home',
+    },
+    {
+      to: '/random',
+      name: 'Random',
+    },
+  ]
+})
 // TODO: maybe keep layout for index page
 </script>
 
