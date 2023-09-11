@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-09-11 —— 波尔多葡萄园的日出，法国 (© Esperanza33/Getty Images)
+![波尔多葡萄园的日出，法国 (© Esperanza33/Getty Images)](https://cn.bing.com/th?id=OHR.MarathonMedoc_ZH-CN6649798028_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-09-10 —— 斯瓦尔巴群岛海上的一对海象，挪威 (© Mark Smith/Getty Images)
 ![斯瓦尔巴群岛海上的一对海象，挪威 (© Mark Smith/Getty Images)](https://cn.bing.com/th?id=OHR.WalrusSvalbard_ZH-CN6343458320_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
