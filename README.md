@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-09-22 —— 马尔萨拉盐田，意大利 (© javarman3/Getty Images)
+![马尔萨拉盐田，意大利 (© javarman3/Getty Images)](https://cn.bing.com/th?id=OHR.MarsalaSalt_ZH-CN4943158328_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-09-21 —— 诺贝尔和平中心内部，奥斯陆，挪威 (© Ilyas Ayub/Alamy)
 ![诺贝尔和平中心内部，奥斯陆，挪威 (© Ilyas Ayub/Alamy)](https://cn.bing.com/th?id=OHR.NobelNorway_ZH-CN9824054026_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
