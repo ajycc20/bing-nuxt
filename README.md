@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-10-15 —— 躲在树皮中欧洲刺猬，苏塞克斯，英国 (© Jules Cox/Minden Pictures)
+![躲在树皮中欧洲刺猬，苏塞克斯，英国 (© Jules Cox/Minden Pictures)](https://cn.bing.com/th?id=OHR.AutumnHedgehog_ZH-CN7309314630_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-10-14 —— "火环”日环食，多哈，卡特尔 (© Sorin Furcoi/Getty Images)
 !["火环”日环食，多哈，卡特尔 (© Sorin Furcoi/Getty Images)](https://cn.bing.com/th?id=OHR.RingEclipse_ZH-CN7063841581_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
