@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-10-31 —— 万圣节南瓜灯 (© Bing Image Creator)
+![万圣节南瓜灯 (© Bing Image Creator)](https://cn.bing.com/th?id=OHR.HalloweenCuteAI_ZH-CN1079713117_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-10-30 —— 普通乌鸦坐在树枝上 (© WildMedia/Shutterstock)
 ![普通乌鸦坐在树枝上 (© WildMedia/Shutterstock)](https://cn.bing.com/th?id=OHR.AutumnRaven_ZH-CN7897841947_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
