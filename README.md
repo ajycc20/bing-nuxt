@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-11-09 —— 秋天的白桦树，德拉门，挪威 (© Baac3nes/Getty Images)
+![秋天的白桦树，德拉门，挪威 (© Baac3nes/Getty Images)](https://cn.bing.com/th?id=OHR.NorwayBirch_ZH-CN5482311438_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-11-08 —— 黄山的日落，安徽省，中国 (© Nantapon Pattamakijsakul/Getty Images)
 ![黄山的日落，安徽省，中国 (© Nantapon Pattamakijsakul/Getty Images)](https://cn.bing.com/th?id=OHR.LiDong2023_ZH-CN7689731997_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
