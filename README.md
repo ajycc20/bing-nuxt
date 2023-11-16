@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-11-16 —— 雅典和卫城，希腊 (© Mlenny/Getty Images)
+![雅典和卫城，希腊 (© Mlenny/Getty Images)](https://cn.bing.com/th?id=OHR.AthensAcropolis_ZH-CN9942357439_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-11-15 —— 萨雷克国家公园的拉帕谷，瑞典 (© Hans Strand/Getty Images)
 ![萨雷克国家公园的拉帕谷，瑞典 (© Hans Strand/Getty Images)](https://cn.bing.com/th?id=OHR.SarekSweden_ZH-CN9728518595_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
