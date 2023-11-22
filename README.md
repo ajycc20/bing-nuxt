@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-11-22 —— 大提顿国家公园，怀俄明州，美国 (© Westend61/Getty Images)
+![大提顿国家公园，怀俄明州，美国 (© Westend61/Getty Images)](https://cn.bing.com/th?id=OHR.SnakeRiverTeton_ZH-CN1213535303_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-11-21 —— 英国诺福克海滩上的灰海豹幼崽 (© Vince Burton/Minden Pictures)
 ![英国诺福克海滩上的灰海豹幼崽 (© Vince Burton/Minden Pictures)](https://cn.bing.com/th?id=OHR.HelloSeal_ZH-CN1064568368_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
