@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-11-27 —— 内格罗河，亚马逊河流域，巴西 (© Timothy Allen/Getty Images)
+![内格罗河，亚马逊河流域，巴西 (© Timothy Allen/Getty Images)](https://cn.bing.com/th?id=OHR.RioNegro_ZH-CN2121977810_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-11-26 —— 布拉德盖特公园的小鹿，莱斯特郡，英国 (© Chris Bainbridge/Alamy)
 ![布拉德盖特公园的小鹿，莱斯特郡，英国 (© Chris Bainbridge/Alamy)](https://cn.bing.com/th?id=OHR.BradgateFallow_ZH-CN1852334581_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
