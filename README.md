@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-11-28 —— 阿西尼博因山省级公园，加拿大 (© matt macpherson/500px/Getty Images)
+![阿西尼博因山省级公园，加拿大 (© matt macpherson/500px/Getty Images)](https://cn.bing.com/th?id=OHR.AssiniboineProvincialPark_ZH-CN2270275151_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-11-27 —— 内格罗河，亚马逊河流域，巴西 (© Timothy Allen/Getty Images)
 ![内格罗河，亚马逊河流域，巴西 (© Timothy Allen/Getty Images)](https://cn.bing.com/th?id=OHR.RioNegro_ZH-CN2121977810_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
