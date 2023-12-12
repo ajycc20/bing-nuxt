@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-12-12 —— 一品红 (© Yarygin/Getty Images)
+![一品红 (© Yarygin/Getty Images)](https://cn.bing.com/th?id=OHR.Poinsettia_ZH-CN7255902344_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-12-11 —— 黄山的冬天，中国 (© Hung Chung Chih/Shutterstock)
 ![黄山的冬天，中国 (© Hung Chung Chih/Shutterstock)](https://cn.bing.com/th?id=OHR.MountainDayChina_ZH-CN6894169616_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
