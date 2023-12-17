@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-12-17 —— 波西米亚太平鸟栖息在树枝上，加拿大 (© Jim Cumming/Shutterstock)
+![波西米亚太平鸟栖息在树枝上，加拿大 (© Jim Cumming/Shutterstock)](https://cn.bing.com/th?id=OHR.WinterWaxwings_ZH-CN9274297835_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-12-16 —— 大广场，布鲁塞尔，比利时 (© Richard Taylor/Sime/eStock Photo)
 ![大广场，布鲁塞尔，比利时 (© Richard Taylor/Sime/eStock Photo)](https://cn.bing.com/th?id=OHR.GrandPlaceXmas_ZH-CN8299342316_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
