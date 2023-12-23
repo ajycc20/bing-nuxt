@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-12-23 —— 帽带企鹅，南桑威奇群岛，南大西洋 (© Jan Vermeer/Minden Pictures)
+![帽带企鹅，南桑威奇群岛，南大西洋 (© Jan Vermeer/Minden Pictures)](https://cn.bing.com/th?id=OHR.FestivusPenguins_ZH-CN5191348531_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-12-22 —— 天鹅泉湿地公园，伊犁，新疆，中国 (© 500px Asia/Getty images)
 ![天鹅泉湿地公园，伊犁，新疆，中国 (© 500px Asia/Getty images)](https://cn.bing.com/th?id=OHR.WinterSolstice2023_ZH-CN4450201916_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
