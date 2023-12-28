@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-12-28 —— 座头鲸，迪斯科湾，格陵兰 (© Paul Souders/DanitaDelimont.com)
+![座头鲸，迪斯科湾，格陵兰 (© Paul Souders/DanitaDelimont.com)](https://cn.bing.com/th?id=OHR.GreenlandHumpback_ZH-CN8145852053_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-12-27 —— 教堂山，斯奈山半岛，冰岛 (© Ratnakorn Piyasirisorost/Getty Images)
 ![教堂山，斯奈山半岛，冰岛 (© Ratnakorn Piyasirisorost/Getty Images)](https://cn.bing.com/th?id=OHR.KirkjufellAurora_ZH-CN7878752057_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
