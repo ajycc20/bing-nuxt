@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2023-12-29 —— 旧西街区，阿姆斯特丹 ，荷兰 (© George Pachantouris/Getty Images)
+![旧西街区，阿姆斯特丹 ，荷兰 (© George Pachantouris/Getty Images)](https://cn.bing.com/th?id=OHR.BlueAmsterdam_ZH-CN0483591394_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2023-12-28 —— 座头鲸，迪斯科湾，格陵兰 (© Paul Souders/DanitaDelimont.com)
 ![座头鲸，迪斯科湾，格陵兰 (© Paul Souders/DanitaDelimont.com)](https://cn.bing.com/th?id=OHR.GreenlandHumpback_ZH-CN8145852053_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
