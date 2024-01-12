@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-12 —— 北汉山国立公园，韩国 (© TRAVEL TAKE PHOTOS/Shutterstock)
+![北汉山国立公园，韩国 (© TRAVEL TAKE PHOTOS/Shutterstock)](https://cn.bing.com/th?id=OHR.BukhansanSeoul_ZH-CN8002920750_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-11 —— 雪中的欧亚猞猁 (© Jan Stria/Shutterstock)
 ![雪中的欧亚猞猁 (© Jan Stria/Shutterstock)](https://cn.bing.com/th?id=OHR.LynxSnow_ZH-CN8908082275_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
