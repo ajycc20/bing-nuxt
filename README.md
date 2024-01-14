@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-14 —— 屈斜路湖的天鹅，日本 (© Darrell Gulin/DanitaDelimont.com)
+![屈斜路湖的天鹅，日本 (© Darrell Gulin/DanitaDelimont.com)](https://cn.bing.com/th?id=OHR.HokkaidoSwans_ZH-CN8733312972_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-13 —— 哈纳之路，毛伊岛，夏威夷，美国 (© Matteo Colombo/Getty Images)
 ![哈纳之路，毛伊岛，夏威夷，美国 (© Matteo Colombo/Getty Images)](https://cn.bing.com/th?id=OHR.HanaHighway_ZH-CN8601588011_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
