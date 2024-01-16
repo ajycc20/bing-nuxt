@@ -36,12 +36,13 @@ async function start(): Promise<void> {
 async function getCurrentRenderText({ todayDate, todayImageData, baseImageText, rendererImage }: BaseImageReadmeData): Promise<string> {
   const { currentDate, previousDate } = getTodayAndYesterdayDate('YYYY-MM')
   let currentRenderText
-  console.log(currentDate, previousDate, todayDate, 'ab')
+  console.log(currentDate, previousDate, todayDate, 'currentDate, previousDate, todayDate')
   if (currentDate !== previousDate) {
+    await createArchivedFile(`docs/${previousDate}.md`, baseImageText)
+
     if (currentDate.substring(0, 4) !== previousDate.substring(0, 4))
       await moveFileToYearDir()
 
-    await createArchivedFile(`docs/${previousDate}.md`, baseImageText)
     currentRenderText = `### ${todayDate} —— ${todayImageData.copyright}\n${rendererImage}\n`
   }
   else {
