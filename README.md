@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-19 —— 十六湖国家公园，克罗地亚 (© Massimo_S8/Getty Images)
+![十六湖国家公园，克罗地亚 (© Massimo_S8/Getty Images)](https://cn.bing.com/th?id=OHR.PlitviceWinter_ZH-CN0407572344_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-18 —— 黄昏时分的亚历山大三世桥，巴黎，法国 (© Sizun Eye/Getty Images)
 ![黄昏时分的亚历山大三世桥，巴黎，法国 (© Sizun Eye/Getty Images)](https://cn.bing.com/th?id=OHR.ParisBridge_ZH-CN0173421630_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
