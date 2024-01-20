@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-20 —— 马可罗尼企鹅，德雷克海峡，智利 (© Paul Souders/Getty Images)
+![马可罗尼企鹅，德雷克海峡，智利 (© Paul Souders/Getty Images)](https://cn.bing.com/th?id=OHR.MacaroniPenguins_ZH-CN0600867997_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-19 —— 十六湖国家公园，克罗地亚 (© Massimo_S8/Getty Images)
 ![十六湖国家公园，克罗地亚 (© Massimo_S8/Getty Images)](https://cn.bing.com/th?id=OHR.PlitviceWinter_ZH-CN0407572344_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
