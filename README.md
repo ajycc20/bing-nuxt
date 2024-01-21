@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-21 —— 欧亚红松鼠，荷兰 (© Ernst Dirksen/Minden Pictures)
+![欧亚红松鼠，荷兰 (© Ernst Dirksen/Minden Pictures)](https://cn.bing.com/th?id=OHR.SquirrelNetherlands_ZH-CN0757138587_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-20 —— 马可罗尼企鹅，德雷克海峡，智利 (© Paul Souders/Getty Images)
 ![马可罗尼企鹅，德雷克海峡，智利 (© Paul Souders/Getty Images)](https://cn.bing.com/th?id=OHR.MacaroniPenguins_ZH-CN0600867997_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
