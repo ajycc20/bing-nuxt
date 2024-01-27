@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-01-27 —— 点嘴小巨嘴鸟，大西洋森林，巴西 (© aaprophoto/Getty Images)
+![点嘴小巨嘴鸟，大西洋森林，巴西 (© aaprophoto/Getty Images)](https://cn.bing.com/th?id=OHR.ToucanetEmpoleirado_ZH-CN8520861326_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-01-26 —— 北鹰鸮 (© Remo Savisaar/Alamy Stock Photo)
 ![北鹰鸮 (© Remo Savisaar/Alamy Stock Photo)](https://cn.bing.com/th?id=OHR.HawkOwl_ZH-CN3401920167_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
