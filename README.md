@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-02-09 —— 灯光秀点亮夜幕中的西安城墙，中国春节 (© Eastimages/Getty Images)
+![灯光秀点亮夜幕中的西安城墙，中国春节 (© Eastimages/Getty Images)](https://cn.bing.com/th?id=OHR.ChineseNewYearEve2024_ZH-CN7153418405_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-02-08 —— 胡德山，俄勒冈州，美国 (© Inigo Cia/Getty Images)
 ![胡德山，俄勒冈州，美国 (© Inigo Cia/Getty Images)](https://cn.bing.com/th?id=OHR.MtHoodOregon_ZH-CN6068357532_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
