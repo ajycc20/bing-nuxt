@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-02-10 —— 中国舞狮，大年初一 (© SENEZ/Getty Images)
+![中国舞狮，大年初一 (© SENEZ/Getty Images)](https://cn.bing.com/th?id=OHR.SpringFestival2024_ZH-CN7514007541_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-02-09 —— 灯光秀点亮夜幕中的西安城墙，中国春节 (© Eastimages/Getty Images)
 ![灯光秀点亮夜幕中的西安城墙，中国春节 (© Eastimages/Getty Images)](https://cn.bing.com/th?id=OHR.ChineseNewYearEve2024_ZH-CN7153418405_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
