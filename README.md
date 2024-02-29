@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-02-29 —— 欧亚红松鼠 (© Westend61/Getty Images)
+![欧亚红松鼠 (© Westend61/Getty Images)](https://cn.bing.com/th?id=OHR.LeapingSquirrel_ZH-CN9112090462_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-02-28 —— 班堡城堡，诺森伯兰郡，英格兰 (© Blackbeck/Getty Images)
 ![班堡城堡，诺森伯兰郡，英格兰 (© Blackbeck/Getty Images)](https://cn.bing.com/th?id=OHR.BamburghCastleUK_ZH-CN3201531782_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
