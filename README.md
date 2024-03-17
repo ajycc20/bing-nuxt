@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-03-17 —— 圣菲尼安湾，凯里郡，爱尔兰 (© Atlantide Phototravel/Getty Images)
+![圣菲尼安湾，凯里郡，爱尔兰 (© Atlantide Phototravel/Getty Images)](https://cn.bing.com/th?id=OHR.StFiniansBay_ZH-CN8655586052_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-03-16 —— 正在吃竹子的大熊猫，中国成都 (© Suzi Eszterhas/Minden Pictures)
 ![正在吃竹子的大熊猫，中国成都 (© Suzi Eszterhas/Minden Pictures)](https://cn.bing.com/th?id=OHR.BambooPanda_ZH-CN8455481760_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
