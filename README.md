@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-03-18 —— 大象岩，古城欧拉，沙特阿拉伯 (© Lubo Ivanko/Shutterstock)
+![大象岩，古城欧拉，沙特阿拉伯 (© Lubo Ivanko/Shutterstock)](https://cn.bing.com/th?id=OHR.ElephantRock_ZH-CN9293300383_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-03-17 —— 圣菲尼安湾，凯里郡，爱尔兰 (© Atlantide Phototravel/Getty Images)
 ![圣菲尼安湾，凯里郡，爱尔兰 (© Atlantide Phototravel/Getty Images)](https://cn.bing.com/th?id=OHR.StFiniansBay_ZH-CN8655586052_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
