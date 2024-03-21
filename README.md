@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-03-21 —— 布恩迪国家公园，乌干达 (© Art Wolfe/DanitaDelimont.com)
+![布恩迪国家公园，乌干达 (© Art Wolfe/DanitaDelimont.com)](https://cn.bing.com/th?id=OHR.BwindiNationalForest_ZH-CN0436137473_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-03-20 —— 鸟瞰春日盛开的樱花，中国 (© outcast85/Getty images)
 ![鸟瞰春日盛开的樱花，中国 (© outcast85/Getty images)](https://cn.bing.com/th?id=OHR.Springequinox2024_ZH-CN5647214924_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
