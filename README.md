@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-03-24 —— 樱花树枝上的灰胸绣眼鸟，韩国 (© TigerSeo/Getty Images)
+![樱花树枝上的灰胸绣眼鸟，韩国 (© TigerSeo/Getty Images)](https://cn.bing.com/th?id=OHR.WhiteEyes_ZH-CN1130380430_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-03-23 —— 巴西亚马逊上空巨大的砧状云 (© NASA)
 ![巴西亚马逊上空巨大的砧状云 (© NASA)](https://cn.bing.com/th?id=OHR.AmazonClouds_ZH-CN0578911147_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
