@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-04-06 —— 姬路城，姫路，兵库县，日本 (© Julian Elliott Photography/Getty Images)
+![姬路城，姫路，兵库县，日本 (© Julian Elliott Photography/Getty Images)](https://cn.bing.com/th?id=OHR.JapanHimeji_ZH-CN8344654166_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-04-05 —— 从国际空间站拍摄的巴哈马群岛 (© NASA)
 ![从国际空间站拍摄的巴哈马群岛 (© NASA)](https://cn.bing.com/th?id=OHR.BahamasSpace_ZH-CN8053657656_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
