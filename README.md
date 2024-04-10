@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-04-10 —— 洞穴附近的穴小鸮雏鸟，怀俄明州，美国 (© Danita Delimont/Getty Images)
+![洞穴附近的穴小鸮雏鸟，怀俄明州，美国 (© Danita Delimont/Getty Images)](https://cn.bing.com/th?id=OHR.OwlSiblings_ZH-CN9441687518_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-04-09 —— 郁金香田，斯卡吉特山谷，华盛顿州，美国 (© Claudia Cooper/Getty Images)
 ![郁金香田，斯卡吉特山谷，华盛顿州，美国 (© Claudia Cooper/Getty Images)](https://cn.bing.com/th?id=OHR.SkagitValleyTulips_ZH-CN9034120306_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
