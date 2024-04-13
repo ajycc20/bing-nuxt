@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-04-13 —— 春天的苹果树，德国 (© Smileus/Getty Images)
+![春天的苹果树，德国 (© Smileus/Getty Images)](https://cn.bing.com/th?id=OHR.SpringApple_ZH-CN0101917345_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-04-12 —— 拱门国家公园，犹他州，美国 (© Anthony Heflin/Shutterstock)
 ![拱门国家公园，犹他州，美国 (© Anthony Heflin/Shutterstock)](https://cn.bing.com/th?id=OHR.SunsetArchesNP_ZH-CN9875945974_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
