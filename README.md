@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-04-16 —— 暮色中的曼哈顿下城联合广场，纽约，美国 (© Sean Pavone/Getty Images)
+![暮色中的曼哈顿下城联合广场，纽约，美国 (© Sean Pavone/Getty Images)](https://cn.bing.com/th?id=OHR.UnionSquareNYC_ZH-CN1533018653_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-04-15 —— 香波城堡，中央-卢瓦尔河谷大区，法国 (© Susanne Kremer/eStock Photo)
 ![香波城堡，中央-卢瓦尔河谷大区，法国 (© Susanne Kremer/eStock Photo)](https://cn.bing.com/th?id=OHR.ChambordCastle_ZH-CN0930093515_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
