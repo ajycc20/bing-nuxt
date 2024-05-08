@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-05-08 —— 伊夫堡，马赛，法国 (© Sergii Figurnyi/Alamy)
+![伊夫堡，马赛，法国 (© Sergii Figurnyi/Alamy)](https://cn.bing.com/th?id=OHR.PortMarseille_ZH-CN3194394496_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-05-07 —— 一只小鸭子在水草地上游泳，萨福克郡，英国 (© Nick Hurst/Getty Images)
 ![一只小鸭子在水草地上游泳，萨福克郡，英国 (© Nick Hurst/Getty Images)](https://cn.bing.com/th?id=OHR.LittleDuckling_ZH-CN2922471258_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
