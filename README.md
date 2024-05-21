@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-05-21 —— 卡梅隆高地茶园，马来西亚 (© alex cheong/Getty Images)
+![卡梅隆高地茶园，马来西亚 (© alex cheong/Getty Images)](https://cn.bing.com/th?id=OHR.MalaysiaTea_ZH-CN6758939415_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-05-20 —— 蜜蜂照料蜂巢 (© Simun Ascic/Alamy Stock Photo)
 ![蜜蜂照料蜂巢 (© Simun Ascic/Alamy Stock Photo)](https://cn.bing.com/th?id=OHR.HoneycombBee_ZH-CN6572760814_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
