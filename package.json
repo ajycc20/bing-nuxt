@@ -21,7 +21,7 @@
     "lint:lint-staged": "lint-staged"
   },
   "dependencies": {
-    "@vercel/kv": "^0.2.2",
+    "@vercel/kv": "^2.0.0",
     "node-fetch": "^3.3.2"
   },
   "devDependencies": {
@@ -40,7 +40,9 @@
     "lint-staged": "^13.2.3",
     "nuxt": "^3.11.2",
     "postcss": "^8.4.27",
-    "turbo": "^1.10.12"
+    "tsx": "^4.11.0",
+    "turbo": "^1.10.12",
+    "typescript": "^5.4.5"
   },
   "lint-staged": {
     "*": "eslint --fix"
