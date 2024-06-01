@@ -3,7 +3,7 @@ import { START_DATE } from '~/constants'
 import { formatDate, getRandomDate } from '~/utils/date'
 import type { ImageInfoFull } from '~/types'
 
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async () => {
   const randomData = await getRandomImageInfo()
 
   return randomData
