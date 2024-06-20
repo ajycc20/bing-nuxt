@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-06-20 —— 科基诺，古代巨石观测站，北马其顿 (© stoimilov/Shutterstock)
+![科基诺，古代巨石观测站，北马其顿 (© stoimilov/Shutterstock)](https://cn.bing.com/th?id=OHR.KokinoMacedonia_ZH-CN6029529601_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-06-19 —— 库克斯港的水塔，德国 (© Andreas Vogel/Alamy)
 ![库克斯港的水塔，德国 (© Andreas Vogel/Alamy)](https://cn.bing.com/th?id=OHR.CuxhavenTower_ZH-CN5580118944_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
