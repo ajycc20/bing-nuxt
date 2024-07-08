@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-07-08 —— 野生蓝莓 (© Baac3nes/Getty Images)
+![野生蓝莓 (© Baac3nes/Getty Images)](https://cn.bing.com/th?id=OHR.NorwayBlueberries_ZH-CN7643097235_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-07-07 —— 越南安沛省木仓寨的水稻梯田 (© Kiatanan Sugsompian/Getty Images)
 ![越南安沛省木仓寨的水稻梯田 (© Kiatanan Sugsompian/Getty Images)](https://cn.bing.com/th?id=OHR.YenBaiTerraces_ZH-CN7224453501_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
