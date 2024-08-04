@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-08-04 —— 黑斑羚和红嘴牛椋鸟，南非 (© Matrishva Vyas/Getty Images)
+![黑斑羚和红嘴牛椋鸟，南非 (© Matrishva Vyas/Getty Images)](https://cn.bing.com/th?id=OHR.ImpalaOxpecker_ZH-CN9652434873_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-08-03 —— 天生三桥，重庆武隆岩溶国家地质公园，中国 (© Pav-Pro Photography Ltd/Shutterstock)
 ![天生三桥，重庆武隆岩溶国家地质公园，中国 (© Pav-Pro Photography Ltd/Shutterstock)](https://cn.bing.com/th?id=OHR.WulongKarst_ZH-CN9386528384_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
