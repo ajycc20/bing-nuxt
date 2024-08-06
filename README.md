@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-08-06 —— 莫洛基尼，毛伊岛，夏威夷，美国 (© Douglas Peebles/eStock Photo)
+![莫洛基尼，毛伊岛，夏威夷，美国 (© Douglas Peebles/eStock Photo)](https://cn.bing.com/th?id=OHR.MolokiniHawaii_ZH-CN0375050872_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-08-05 —— 薰衣草田，赫特福德郡 ，英格兰，英国 (© George W Johnson/Getty Images)
 ![薰衣草田，赫特福德郡 ，英格兰，英国 (© George W Johnson/Getty Images)](https://cn.bing.com/th?id=OHR.HertfordshireLavender_ZH-CN9771886404_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
