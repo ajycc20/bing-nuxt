@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-08-15 —— 韩松洞，风牙者榜国家公园，越南 (© Geng Xu/Getty Images)
+![韩松洞，风牙者榜国家公园，越南 (© Geng Xu/Getty Images)](https://cn.bing.com/th?id=OHR.HangCave_ZH-CN9217507365_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-08-14 —— 澳洲魔蜥，瓦塔卡国家公园，澳大利亚 (© Yva Momatiuk and John Eastcott/Minden Pictures)
 ![澳洲魔蜥，瓦塔卡国家公园，澳大利亚 (© Yva Momatiuk and John Eastcott/Minden Pictures)](https://cn.bing.com/th?id=OHR.WatarrkaLizard_ZH-CN7974623468_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
