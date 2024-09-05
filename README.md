@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-09-05 —— 多伦多城市天际线,加拿大 (© Roberto Machado Noa/Getty Images)
+![多伦多城市天际线,加拿大 (© Roberto Machado Noa/Getty Images)](https://cn.bing.com/th?id=OHR.TIFF2024_ZH-CN4896695918_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-09-04 —— 乌雕鸮，巴基斯坦 (© zahoor salmi/Getty Images)
 ![乌雕鸮，巴基斯坦 (© zahoor salmi/Getty Images)](https://cn.bing.com/th?id=OHR.DuskyOwls_ZH-CN4729762831_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
