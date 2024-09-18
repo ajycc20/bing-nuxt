@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-09-18 —— 郡上八幡城，岐阜县，日本 (© ta2funk ito/500px/Getty Images)
+![郡上八幡城，岐阜县，日本 (© ta2funk ito/500px/Getty Images)](https://cn.bing.com/th?id=OHR.GujoHachiman_ZH-CN9192289658_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-09-17 —— 月圆之夜的豫园，上海，中国 (© zyxeos30/Gettyimages)
 ![月圆之夜的豫园，上海，中国 (© zyxeos30/Gettyimages)](https://cn.bing.com/th?id=OHR.MidAutumnFestival2024_ZH-CN9096556094_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
