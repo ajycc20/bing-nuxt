@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-10-08 —— 索拉诺，托斯卡纳，意大利 (© Luigi Vaccarella/eStock Photo)
+![索拉诺，托斯卡纳，意大利 (© Luigi Vaccarella/eStock Photo)](https://cn.bing.com/th?id=OHR.SoranoItaly_ZH-CN1190725201_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-10-07 —— 法属波利尼西亚波拉波拉岛的鸟瞰图 (© GLF Media/Shutterstock)
 ![法属波利尼西亚波拉波拉岛的鸟瞰图 (© GLF Media/Shutterstock)](https://cn.bing.com/th?id=OHR.BoraPapeete_ZH-CN1991283465_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
