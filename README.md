@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-10-13 —— 塞维利亚王宫少女庭院，西班牙 (© Danny Lehman/Getty Images)
+![塞维利亚王宫少女庭院，西班牙 (© Danny Lehman/Getty Images)](https://cn.bing.com/th?id=OHR.AlcazarSeville_ZH-CN5581795099_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-10-12 —— 林鸳鸯，魁北克省，加拿大 (© Maxime Riendeau/Getty Images)
 ![林鸳鸯，魁北克省，加拿大 (© Maxime Riendeau/Getty Images)](https://cn.bing.com/th?id=OHR.QuebecDuck_ZH-CN0588954873_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
