@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-10-15 —— 马拉河的角马大迁徙，肯尼亚 (© Ayzenstayn/Getty Images)
+![马拉河的角马大迁徙，肯尼亚 (© Ayzenstayn/Getty Images)](https://cn.bing.com/th?id=OHR.MaraMigration_ZH-CN8215566853_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-10-14 —— 可可海滩上的渔船，果阿邦，印度 (© Abhinav Sah/Shutterstock)
 ![可可海滩上的渔船，果阿邦，印度 (© Abhinav Sah/Shutterstock)](https://cn.bing.com/th?id=OHR.CocoBeach_ZH-CN7503553722_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
