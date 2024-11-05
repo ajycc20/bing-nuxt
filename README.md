@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-11-05 —— 马拉赫塞斯国家公园，马拉尼昂州,巴西 (© thanosquest/Shutterstock)
+![马拉赫塞斯国家公园，马拉尼昂州,巴西 (© thanosquest/Shutterstock)](https://cn.bing.com/th?id=OHR.LencoisMaranhao_ZH-CN8194406488_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-11-04 —— 坎布里亚湖区，格拉斯米尔，英格兰 (© Thomas Molyneux/Getty Images)
 ![坎布里亚湖区，格拉斯米尔，英格兰 (© Thomas Molyneux/Getty Images)](https://cn.bing.com/th?id=OHR.CumbriaAutumn_ZH-CN7697251216_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
