@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-11-09 —— 银河，阿伊特本哈杜杜，摩洛哥 (© Cavan Images/Getty Images)
+![银河，阿伊特本哈杜杜，摩洛哥 (© Cavan Images/Getty Images)](https://cn.bing.com/th?id=OHR.MoroccoMilkyWay_ZH-CN3544344290_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-11-08 —— 冰岛冰川河流鸟瞰图 (© rybarmarekk/Shutterstock)
 ![冰岛冰川河流鸟瞰图 (© rybarmarekk/Shutterstock)](https://cn.bing.com/th?id=OHR.GlacialRivers_ZH-CN0260507556_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
