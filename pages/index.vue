@@ -1,40 +1,18 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'default',
+  prerender: true,
 })
-const { data: imageInfo } = await useFetch('/api/bing')
-const { data: randomImageInfo } = await useFetch('/api/random')
 
-let avatarUrl = imageInfo.value?.urlLink ?? ''
-let copyright = imageInfo.value?.copyright ?? ''
-
-if (!avatarUrl || !copyright) {
-  if (randomImageInfo?.value) {
-    avatarUrl = randomImageInfo.value.urlLink
-    copyright = randomImageInfo.value.copyright
-  }
-  else {
-    avatarUrl = ''
-    copyright = ''
-  }
-}
-
-// const tabs = computed<NavigationOption[]>(() => {
-//   return [
-//     {
-//       to: '/',
-//       name: 'Home',
-//     },
-//     {
-//       to: '/random',
-//       name: 'Random',
-//     },
-//   ]
-// })
-// TODO: maybe keep layout for index page
+const { avatarUrl, copyright } = useImageInfo({
+  api: '/api/bing',
+  key: 'homeImage',
+})
 </script>
 
 <template>
-  <!-- <Navigation :options="tabs" /> -->
-  <DefaultPage :avatar-url="avatarUrl" :copyright="copyright" />
+  <DefaultPage
+    :avatar-url="avatarUrl"
+    :copyright="copyright"
+  />
 </template>

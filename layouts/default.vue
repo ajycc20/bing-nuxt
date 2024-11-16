@@ -1,9 +1,10 @@
 <script setup lang="ts">
-// TODO: main layout
+import { navigationItems } from '~/config/navigation'
 </script>
 
 <template>
-  <main class="w-fit h-fit">
+  <div>
+    <NavHeader :items="navigationItems" />
     <slot />
-  </main>
+  </div>
 </template>
