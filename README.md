@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-12-15 —— 米苏里纳湖，多洛米蒂山脉，意大利 (© Marco Bottigelli/Getty Images)
+![米苏里纳湖，多洛米蒂山脉，意大利 (© Marco Bottigelli/Getty Images)](https://cn.bing.com/th?id=OHR.MisurinaLake_ZH-CN0744434715_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-12-14 —— 猛鸮，加拿大 (© pchoui/Getty Images)
 ![猛鸮，加拿大 (© pchoui/Getty Images)](https://cn.bing.com/th?id=OHR.NorthernHawkOwl_ZH-CN8408027305_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
