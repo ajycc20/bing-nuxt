@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-12-16 —— 萨尔茨堡，奥地利 (© bluejayphoto/Getty Images)
+![萨尔茨堡，奥地利 (© bluejayphoto/Getty Images)](https://cn.bing.com/th?id=OHR.SalzburgSnow_ZH-CN0964131994_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-12-15 —— 米苏里纳湖，多洛米蒂山脉，意大利 (© Marco Bottigelli/Getty Images)
 ![米苏里纳湖，多洛米蒂山脉，意大利 (© Marco Bottigelli/Getty Images)](https://cn.bing.com/th?id=OHR.MisurinaLake_ZH-CN0744434715_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
