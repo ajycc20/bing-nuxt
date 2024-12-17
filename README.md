@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-12-17 —— 传统红色渔民小屋，雷讷峡湾岸边，挪威 (© Pilat666/Getty Images)
+![传统红色渔民小屋，雷讷峡湾岸边，挪威 (© Pilat666/Getty Images)](https://cn.bing.com/th?id=OHR.ReinefjordenNorway_ZH-CN1198843758_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-12-16 —— 萨尔茨堡，奥地利 (© bluejayphoto/Getty Images)
 ![萨尔茨堡，奥地利 (© bluejayphoto/Getty Images)](https://cn.bing.com/th?id=OHR.SalzburgSnow_ZH-CN0964131994_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
