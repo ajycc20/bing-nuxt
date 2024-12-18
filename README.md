@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2024-12-18 —— 印度吉姆科比特国家公园的大象，印度 (© ABHILASH VISWA PICASSO/Shutterstock)
+![印度吉姆科比特国家公园的大象，印度 (© ABHILASH VISWA PICASSO/Shutterstock)](https://cn.bing.com/th?id=OHR.MorningElephants_ZH-CN1418579765_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2024-12-17 —— 传统红色渔民小屋，雷讷峡湾岸边，挪威 (© Pilat666/Getty Images)
 ![传统红色渔民小屋，雷讷峡湾岸边，挪威 (© Pilat666/Getty Images)](https://cn.bing.com/th?id=OHR.ReinefjordenNorway_ZH-CN1198843758_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
