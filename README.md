@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2025-01-15 —— Pointe du Diable，圣皮埃尔，留尼汪岛 (© MONTICO Lionel/Alamy)
+![Pointe du Diable，圣皮埃尔，留尼汪岛 (© MONTICO Lionel/Alamy)](https://cn.bing.com/th?id=OHR.PointeDiable_ZH-CN0610493136_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2025-01-14 —— Village of Zahara de la Sierra, Cádiz province, Spain (© SEN LI/Getty Images)
 ![Village of Zahara de la Sierra, Cádiz province, Spain (© SEN LI/Getty Images)](https://cn.bing.com/th?id=OHR.CadizSpain_ZH-CN0032172399_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
