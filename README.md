@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2025-01-24 —— 冰岛的史托克间歇泉 (© John and Tina Reid/Getty Images)
+![冰岛的史托克间歇泉 (© John and Tina Reid/Getty Images)](https://cn.bing.com/th?id=OHR.IcelandGeyser_ZH-CN2136665867_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2025-01-23 —— 黄昏时的鹿谷，帕克城，犹他州，美国 (© Adventure_Photo/Getty Images)
 ![黄昏时的鹿谷，帕克城，犹他州，美国 (© Adventure_Photo/Getty Images)](https://cn.bing.com/th?id=OHR.DeerValley_ZH-CN6029262704_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
