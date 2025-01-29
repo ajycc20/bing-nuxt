@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2025-01-29 —— 南京夫子庙的春节许愿牌，江苏省，中国 (© lazy dragon/Shutterstock)
+![南京夫子庙的春节许愿牌，江苏省，中国 (© lazy dragon/Shutterstock)](https://cn.bing.com/th?id=OHR.SpringFestival25Y_ZH-CN6133182159_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2025-01-28 —— 夜空中的烟花表演，长沙，湖南省，中国 (© Sino Images/Getty Images)
 ![夜空中的烟花表演，长沙，湖南省，中国 (© Sino Images/Getty Images)](https://cn.bing.com/th?id=OHR.LunarNewYearEve25Y_ZH-CN6059625695_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
