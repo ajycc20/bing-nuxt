@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2025-01-30 —— 罗兰多山口，奥德萨和佩迪多山国家公园，西班牙 (© Inaki Relanzon/Nature Picture Library/Alamy Stock Photo)
+![罗兰多山口，奥德萨和佩迪多山国家公园，西班牙 (© Inaki Relanzon/Nature Picture Library/Alamy Stock Photo)](https://cn.bing.com/th?id=OHR.OrdesaSpain_ZH-CN1445868068_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2025-01-29 —— 南京夫子庙的春节许愿牌，江苏省，中国 (© lazy dragon/Shutterstock)
 ![南京夫子庙的春节许愿牌，江苏省，中国 (© lazy dragon/Shutterstock)](https://cn.bing.com/th?id=OHR.SpringFestival25Y_ZH-CN6133182159_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
