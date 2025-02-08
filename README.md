@@ -1,6 +1,24 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2025-02-08 —— 梅斯蒂亚的中世纪塔楼，上斯瓦涅季，格鲁吉亚 (© photoaliona/Getty Images)
+![梅斯蒂亚的中世纪塔楼，上斯瓦涅季，格鲁吉亚 (© photoaliona/Getty Images)](https://cn.bing.com/th?id=OHR.SnowySvaneti_ZH-CN7626153023_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+### 2025-02-07 —— 特隆赫姆的蓝色时刻，挪威 (© Jeanny Mueller/Getty Images)
+![特隆赫姆的蓝色时刻，挪威 (© Jeanny Mueller/Getty Images)](https://cn.bing.com/th?id=OHR.BlueNorway_ZH-CN4865816873_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+### 2025-02-06 —— 拱门群岛，瓦拉里基海滩，南岛，新西兰 (© Francesco Vaninetti/AWL/plainpicture)
+![拱门群岛，瓦拉里基海滩，南岛，新西兰 (© Francesco Vaninetti/AWL/plainpicture)](https://cn.bing.com/th?id=OHR.WhararikiBeach_ZH-CN7232913389_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+### 2025-02-05 —— 年苏格兰黑脸羊，阿伯丁郡，苏格兰 (© Mike Powles/Getty Images)
+![苏格兰黑脸羊，阿伯丁郡，苏格兰 (© Mike Powles/Getty Images)](https://cn.bing.com/th?id=OHR.ScottishSheep_ZH-CN7122848634_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+### 2025-02-04 —— 金桥，巴拿山，岘港，越南 (© Hien Phung Thu/Shutterstock)
+![金桥，巴拿山，岘港，越南 (© Hien Phung Thu/Shutterstock)](https://cn.bing.com/th?id=OHR.GoldenBridge_ZH-CN2910740727_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+### 2025-02-02 —— 盛开的樱花树上的红头长尾山雀 (© Haitong Yu/Getty Images)
+![盛开的樱花树上的红头长尾山雀 (© Haitong Yu/Getty Images)](https://cn.bing.com/th?id=OHR.BeginningofSpring25Y_ZH-CN7356156800_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2025-02-02 —— 年幼的高山土拨鼠 (© Jonas Fichtner-Pflaum/Getty Images)
 ![年幼的高山土拨鼠 (© Jonas Fichtner-Pflaum/Getty Images)](https://cn.bing.com/th?id=OHR.AustriaMarmot_ZH-CN2303743586_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
