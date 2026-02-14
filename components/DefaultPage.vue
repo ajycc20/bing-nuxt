@@ -6,20 +6,20 @@ defineProps<{
 </script>
 
 <template>
-  <div class="relative w-screen h-screen font-serif sm:text-xl md:text-2xl">
+  <div class="relative h-screen w-screen font-serif md:text-2xl sm:text-xl">
     <!-- 背景图片 -->
     <div class="absolute inset-0 z-50">
       <img
         v-if="avatarUrl"
         :src="avatarUrl"
         alt="background"
-        class="w-full h-full object-cover"
+        class="h-full w-full object-cover"
       >
     </div>
 
     <!-- 版权信息 -->
     <div class="absolute inset-0 z-[52] flex items-center justify-center">
-      <span class="px-6 py-3 mix-blend-difference text-white text-shadow-md">
+      <span class="px-6 py-3 text-white text-shadow-md mix-blend-difference">
         {{ copyright }}
       </span>
     </div>

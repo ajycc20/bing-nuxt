@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import type { NavigationItem } from '~/config/navigation'
+import { ref } from 'vue'
 
 defineProps<{
   items: NavigationItem[]
@@ -19,12 +19,12 @@ function handleMouseLeave() {
 
 <template>
   <header
-    class="fixed top-0 left-0 right-0 h-16 z-[60]"
+    class="fixed left-0 right-0 top-0 z-[60] h-16"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
   >
     <nav
-      class="max-w-7xl mx-auto px-4 h-full flex items-center justify-end transition-opacity duration-300"
+      class="w-full h-full flex items-center justify-end px-4 transition-opacity duration-300"
       :class="{
         'opacity-100': mouseInHeader,
         'opacity-0': !mouseInHeader,
@@ -36,7 +36,7 @@ function handleMouseLeave() {
           :key="item.to"
           :to="item.to"
           :prefetch="true"
-          class="px-4 py-2 rounded-lg transition-colors text-white mix-blend-difference"
+          class="rounded-lg px-4 py-2 text-white mix-blend-difference transition-colors"
           active-class="text-primary-500"
         >
           <div class="flex items-center space-x-2">

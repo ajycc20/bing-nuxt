@@ -1,8 +1,8 @@
+import type { ImageInfo, ImageInfoFull } from '~/types'
 import fs from 'fs-extra'
 import fetch from 'node-fetch'
-import { getTodayAndYesterdayDate } from '../utils/date'
-import type { ImageInfoFull, ImageInfo } from '~/types'
 import { BING_API, BING_DOMAIN } from '../constants'
+import { getTodayAndYesterdayDate } from '../utils/date'
 
 interface BaseImageReadmeData {
   todayDate: string
@@ -34,10 +34,12 @@ async function start(): Promise<void> {
         `<!-- events start -->\n${currentRenderText}<!-- events end -->`,
       )
       await writeFile('README.md', newReadme)
-    } else {
+    }
+    else {
       console.error('Could not find events section in README.md')
     }
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Error in start function:', error)
   }
 }
@@ -82,7 +84,8 @@ async function getRendererImageAndBaseInfo(): Promise<WriteTodayImageToReadme> {
       throw new Error(`API response failed with status ${response.status}`)
     }
     todayImageData = (await response.json()) as ImageInfoFull
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Failed to fetch from deployed API, trying direct Bing API:', error)
     // 备选方案：直接从Bing官方API获取数据
     try {
@@ -92,7 +95,8 @@ async function getRendererImageAndBaseInfo(): Promise<WriteTodayImageToReadme> {
         throw new Error('No image data from Bing API')
       }
       todayImageData = generateBingFull(imageInfo, todayDate)
-    } catch (bingError) {
+    }
+    catch (bingError) {
       console.error('Failed to fetch from Bing API:', bingError)
       // 如果所有API都失败，使用默认数据
       todayImageData = {
@@ -109,7 +113,7 @@ async function getRendererImageAndBaseInfo(): Promise<WriteTodayImageToReadme> {
         bot: 0,
         urlLink: '',
         UHDUrlLink: '',
-        imageKey: todayDate
+        imageKey: todayDate,
       }
     }
   }
@@ -172,18 +176,20 @@ async function moveFileToYearDir(): Promise<void> {
           if (file.startsWith(dir)) {
             const currentPath = `docs/${file}`
             const targetPath = `${dirPath}/${file}`
-            
+
             // 确保源文件存在且目标文件不存在
             if (await fs.pathExists(currentPath) && !(await fs.pathExists(targetPath))) {
               await moveFile(currentPath, targetPath)
             }
           }
         }
-      } catch (error) {
+      }
+      catch (error) {
         console.error(`Error processing directory ${dirPath}:`, error)
       }
     }
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Error in moveFileToYearDir function:', error)
   }
 }
@@ -203,7 +209,8 @@ async function createArchivedFile(path: string, rendererText: string): Promise<v
 
     await fs.outputFile(path, rendererText)
     console.log(`Create ${path} Success!`)
-  } catch (error) {
+  }
+  catch (error) {
     console.error(`Create ${path} Archived Error:`, error)
   }
 }
