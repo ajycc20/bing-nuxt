@@ -1,9 +1,15 @@
-import type { ImageInfo, ImageInfoBase, ImageInfoFull } from '~/types'
 import { kv } from '@vercel/kv'
 import { BING_API, BING_DOMAIN } from '~/constants'
+import type { ImageInfo, ImageInfoBase, ImageInfoFull } from '~/types'
 import { getTodayAndYesterdayDate } from '~/utils/date'
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+  // 设置 Edge Cache 缓存头，缓存4小时
+  setResponseHeaders(event, {
+    'Cache-Control': 's-maxage=14400, stale-while-revalidate=1800',
+    'Vercel-CDN-Cache-Control': 's-maxage=14400'
+  })
+
   const { currentDate, previousDate } = getTodayAndYesterdayDate('YYYY-MM-DD')
   const todayData = (await kv.get(currentDate)) as ImageInfoFull
   const yesterDayData = (await kv.get(previousDate)) as ImageInfoFull
