@@ -123,7 +123,7 @@ onMounted(() => {
                 <option v-for="year in years" :key="year" :value="year">{{ year }}年</option>
               </select>
               <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <Icon name="chevron-down" class="w-5 h-5 text-gray-400" />
+                <div class="i-material-symbols:expand-more w-5 h-5 text-gray-400" />
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ onMounted(() => {
                 <option v-for="month in months" :key="month.value" :value="month.value">{{ month.label }}</option>
               </select>
               <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <Icon name="chevron-down" class="w-5 h-5 text-gray-400" />
+                <div class="i-material-symbols:expand-more w-5 h-5 text-gray-400" />
               </div>
             </div>
           </div>
@@ -150,7 +150,7 @@ onMounted(() => {
           <div class="space-y-2">
             <label class="block text-sm text-gray-300 font-medium">搜索</label>
             <div class="relative">
-              <Icon name="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors" />
+              <div class="i-material-symbols:search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors" />
               <input
                 v-model="searchQuery"
                 type="text"
@@ -202,7 +202,7 @@ onMounted(() => {
       
       <!-- 空状态 -->
       <div v-if="!loading && filteredImages.length === 0" class="text-center py-20 text-gray-400 animate-fade-in">
-        <Icon name="image" class="w-20 h-20 mx-auto mb-6 opacity-50" />
+        <div class="i-material-symbols:photo w-20 h-20 mx-auto mb-6 opacity-50" />
         <p class="text-xl">暂无壁纸数据</p>
         <p class="mt-2">请尝试选择不同的年份和月份</p>
       </div>
@@ -220,7 +220,7 @@ onMounted(() => {
           class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center text-white hover:bg-white/30 transition-colors z-10 transform hover:scale-110"
           @click="closeImagePreview"
         >
-          <Icon name="x" class="w-6 h-6" />
+          <div class="i-material-symbols:close w-6 h-6" />
         </button>
         
         <!-- 图片 -->
@@ -245,7 +245,7 @@ onMounted(() => {
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
             >
-              <Icon name="download" class="w-5 h-5" />
+              <div class="i-material-symbols:download w-5 h-5" />
               下载壁纸
             </a>
             <a
@@ -254,7 +254,7 @@ onMounted(() => {
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
             >
-              <Icon name="external-link" class="w-5 h-5" />
+              <div class="i-material-symbols:open-in-new w-5 h-5" />
               查看原图
             </a>
           </div>

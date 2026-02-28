@@ -8,21 +8,21 @@ export const navigationItems: NavigationItem[] = [
   {
     to: '/',
     name: 'Home',
-    icon: 'material-symbols:home',
+    icon: 'i-material-symbols:home',
   },
   {
     to: '/random',
     name: 'Random',
-    icon: 'material-symbols:shuffle',
+    icon: 'i-material-symbols:shuffle',
   },
   {
     to: '/gallery',
     name: 'Gallery',
-    icon: 'material-symbols:grid-on',
+    icon: 'i-material-symbols:grid-on',
   },
   {
     to: '/about',
     name: 'About',
-    icon: 'material-symbols:info',
+    icon: 'i-material-symbols:info',
   },
 ]

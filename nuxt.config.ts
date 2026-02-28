@@ -13,7 +13,5 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
-
-
   compatibilityDate: '2025-02-08',
 })
