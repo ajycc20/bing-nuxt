@@ -12,6 +12,7 @@ const selectedMonth = ref('')
 const images = ref<ImageInfoFull[]>([])
 const loading = ref(false)
 const selectedImage = ref<ImageInfoFull | null>(null)
+const searchQuery = ref('')
 
 // 生成年份选项（从2020到当前年份）
 const currentYear = new Date().getFullYear()
@@ -39,6 +40,18 @@ const months = [
   { value: '12', label: '12月' },
 ]
 
+// 过滤后的图片
+const filteredImages = computed(() => {
+  if (!searchQuery.value) {
+    return images.value
+  }
+  const query = searchQuery.value.toLowerCase()
+  return images.value.filter(image => 
+    image.copyright?.toLowerCase().includes(query) ||
+    image.imageKey?.toLowerCase().includes(query)
+  )
+})
+
 // 加载图片数据
 const loadImages = async () => {
   loading.value = true
@@ -65,11 +78,15 @@ const handleFilterChange = () => {
 // 打开图片预览
 const openImagePreview = (image: ImageInfoFull) => {
   selectedImage.value = image
+  // 禁用背景滚动
+  document.body.style.overflow = 'hidden'
 }
 
 // 关闭图片预览
 const closeImagePreview = () => {
   selectedImage.value = null
+  // 启用背景滚动
+  document.body.style.overflow = 'auto'
 }
 
 // 初始加载
@@ -81,72 +98,102 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen py-16 px-4">
+  <div class="min-h-screen py-20 px-4 bg-gradient-to-b from-black/80 to-black/90">
     <div class="max-w-7xl mx-auto">
       <!-- 页面标题 -->
-      <h1 class="text-4xl font-serif font-bold mb-8 text-center text-white">壁纸画廊</h1>
+      <div class="text-center mb-12 animate-fade-in">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">壁纸画廊</h1>
+        <p class="text-lg text-gray-300">探索和下载精美的 Bing 每日壁纸</p>
+      </div>
       
       <!-- 筛选区域 -->
-      <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-8 border border-white/20">
-        <h2 class="text-xl font-serif mb-4 text-white">筛选</h2>
-        <div class="flex flex-col sm:flex-row gap-4">
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-10 border border-white/20 shadow-xl animate-slide-up filter-container">
+        <h2 class="text-xl font-serif mb-6 text-white">筛选</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- 年份选择 -->
-          <div class="flex-1">
-            <label class="block text-sm text-gray-300 mb-2">年份</label>
-            <select
-              v-model="selectedYear"
-              @change="handleFilterChange"
-              class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">选择年份</option>
-              <option v-for="year in years" :key="year" :value="year">{{ year }}年</option>
-            </select>
+          <div class="space-y-2">
+            <label class="block text-sm text-gray-300 font-medium">年份</label>
+            <div class="relative">
+              <select
+                v-model="selectedYear"
+                @change="handleFilterChange"
+                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
+              >
+                <option value="">选择年份</option>
+                <option v-for="year in years" :key="year" :value="year">{{ year }}年</option>
+              </select>
+              <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <Icon name="chevron-down" class="w-5 h-5 text-gray-400" />
+              </div>
+            </div>
           </div>
           
           <!-- 月份选择 -->
-          <div class="flex-1">
-            <label class="block text-sm text-gray-300 mb-2">月份</label>
-            <select
-              v-model="selectedMonth"
-              @change="handleFilterChange"
-              class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">选择月份</option>
-              <option v-for="month in months" :key="month.value" :value="month.value">{{ month.label }}</option>
-            </select>
+          <div class="space-y-2">
+            <label class="block text-sm text-gray-300 font-medium">月份</label>
+            <div class="relative">
+              <select
+                v-model="selectedMonth"
+                @change="handleFilterChange"
+                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
+              >
+                <option value="">选择月份</option>
+                <option v-for="month in months" :key="month.value" :value="month.value">{{ month.label }}</option>
+              </select>
+              <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <Icon name="chevron-down" class="w-5 h-5 text-gray-400" />
+              </div>
+            </div>
+          </div>
+          
+          <!-- 搜索框 -->
+          <div class="space-y-2">
+            <label class="block text-sm text-gray-300 font-medium">搜索</label>
+            <div class="relative">
+              <Icon name="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors" />
+              <input
+                v-model="searchQuery"
+                type="text"
+                placeholder="搜索壁纸..."
+                class="w-full bg-white/10 border border-white/20 rounded-lg pl-10 pr-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30"
+              >
+            </div>
           </div>
         </div>
       </div>
       
       <!-- 加载状态 -->
-      <div v-if="loading" class="flex justify-center items-center py-16">
-        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+      <div v-if="loading" class="flex flex-col items-center justify-center py-20 animate-pulse">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-400 mb-4"></div>
+        <p class="text-white text-lg">加载中...</p>
       </div>
       
       <!-- 图片网格 -->
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         <div
-          v-for="(image, index) in images"
+          v-for="(image, index) in filteredImages"
           :key="index"
-          class="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl"
+          class="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-fade-in"
+          :style="{ animationDelay: `${index * 0.1}s` }"
           @click="openImagePreview(image)"
         >
           <!-- 图片 -->
           <img
             :src="image.urlLink"
             :alt="image.copyright"
-            class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+            class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          >
           
           <!-- 图片信息 -->
-          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white transition-all duration-300 group-hover:bg-gradient-to-t from-black/90 to-transparent">
             <h3 class="font-medium truncate">{{ image.copyright }}</h3>
-            <p class="text-sm text-gray-300">{{ image.imageKey }}</p>
+            <p class="text-sm text-gray-300 mt-1">{{ image.imageKey }}</p>
           </div>
           
           <!-- 查看按钮 -->
           <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <button class="bg-white text-black px-4 py-2 rounded-full font-medium hover:bg-gray-200 transition-colors">
+            <button class="bg-white text-black px-6 py-2 rounded-full font-medium hover:bg-gray-200 transition-all transform scale-95 group-hover:scale-100">
               查看大图
             </button>
           </div>
@@ -154,8 +201,8 @@ onMounted(() => {
       </div>
       
       <!-- 空状态 -->
-      <div v-if="!loading && images.length === 0" class="text-center py-16 text-gray-400">
-        <Icon name="image" class="w-16 h-16 mx-auto mb-4" />
+      <div v-if="!loading && filteredImages.length === 0" class="text-center py-20 text-gray-400 animate-fade-in">
+        <Icon name="image" class="w-20 h-20 mx-auto mb-6 opacity-50" />
         <p class="text-xl">暂无壁纸数据</p>
         <p class="mt-2">请尝试选择不同的年份和月份</p>
       </div>
@@ -164,43 +211,130 @@ onMounted(() => {
     <!-- 图片预览模态框 -->
     <div
       v-if="selectedImage"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 animate-fade-in"
       @click="closeImagePreview"
     >
-      <div class="relative max-w-4xl max-h-[90vh]" @click.stop>
+      <div class="relative max-w-5xl max-h-[90vh] w-full" @click.stop>
         <!-- 关闭按钮 -->
         <button
-          class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center text-white hover:bg-white/30 transition-colors z-10"
+          class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center text-white hover:bg-white/30 transition-colors z-10 transform hover:scale-110"
           @click="closeImagePreview"
         >
           <Icon name="x" class="w-6 h-6" />
         </button>
         
         <!-- 图片 -->
-        <img
-          :src="selectedImage.urlLink"
-          :alt="selectedImage.copyright"
-          class="max-w-full max-h-[80vh] object-contain rounded-lg"
-        />
+        <div class="relative">
+          <img
+            :src="selectedImage.urlLink"
+            :alt="selectedImage.copyright"
+            class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+          >
+        </div>
         
         <!-- 图片信息 -->
-        <div class="mt-4 text-white">
-          <h3 class="text-xl font-medium">{{ selectedImage.copyright }}</h3>
-          <p class="text-gray-300 mt-1">{{ selectedImage.imageKey }}</p>
+        <div class="mt-6 text-white bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+          <h3 class="text-xl font-medium mb-2">{{ selectedImage.copyright }}</h3>
+          <p class="text-gray-300 mb-4">{{ selectedImage.imageKey }}</p>
           
-          <!-- 下载链接 -->
-          <a
-            :href="selectedImage.urlLink"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-colors"
-          >
-            <Icon name="download" class="w-5 h-5" />
-            下载壁纸
-          </a>
+          <!-- 操作按钮 -->
+          <div class="flex flex-wrap gap-4">
+            <a
+              :href="selectedImage.urlLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
+            >
+              <Icon name="download" class="w-5 h-5" />
+              下载壁纸
+            </a>
+            <a
+              :href="selectedImage.urlLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
+            >
+              <Icon name="external-link" class="w-5 h-5" />
+              查看原图
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* 自定义下拉菜单样式 */
+select {
+  /* 移除默认箭头 */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+  cursor: pointer;
+}
+
+/* 下拉菜单选项样式 */
+select option {
+  background-color: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  padding: 8px 12px;
+  border: none;
+}
+
+/* 下拉菜单悬停和选中样式 */
+select option:hover,
+select option:checked {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #f8fafc;
+}
+
+/* 搜索框焦点效果 */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* 筛选器容器样式 */
+.filter-container {
+  transition: all 0.3s ease;
+}
+
+.filter-container:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+</style>
 
