@@ -74,7 +74,7 @@ async function getRendererImageAndBaseInfo(): Promise<WriteTodayImageToReadme> {
   const { currentDate: todayDate } = getTodayAndYesterdayDate('YYYY-MM-DD', new Date())
   const regMatchImageInfo = /<!-- events start -->([\s\S]*?)<!-- events end -->/
   const matchResult = baseREADME.match(regMatchImageInfo)
-  const baseImageText = matchResult ? matchResult[1] : ''
+  const baseImageText: string = matchResult && matchResult[1] ? matchResult[1] : ''
 
   let todayImageData: ImageInfoFull
   try {
@@ -111,9 +111,13 @@ async function getRendererImageAndBaseInfo(): Promise<WriteTodayImageToReadme> {
         drk: 0,
         top: 0,
         bot: 0,
+        startdate: '',
+        fullstartdate: '',
+        enddate: '',
+        hs: [],
         urlLink: '',
         UHDUrlLink: '',
-        imageKey: todayDate,
+        imageKey: todayDate
       }
     }
   }

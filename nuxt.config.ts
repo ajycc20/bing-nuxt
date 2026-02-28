@@ -13,11 +13,7 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
-  eslint: {
-    config: {
-      standalone: false,
-    },
-  },
+
 
   compatibilityDate: '2025-02-08',
 })

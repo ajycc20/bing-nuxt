@@ -3,13 +3,7 @@ import { START_DATE } from '~/constants'
 import { formatDate, getRandomDate } from '~/utils/date'
 import type { ImageInfoFull } from '~/types'
 
-export default defineEventHandler(async (event) => {
-  // 设置 Edge Cache 缓存头，缓存4小时
-  setResponseHeaders(event, {
-    'Cache-Control': 's-maxage=14400, stale-while-revalidate=1800',
-    'Vercel-CDN-Cache-Control': 's-maxage=14400'
-  })
-
+export default defineEventHandler(async () => {
   const randomData = await getRandomImageInfo()
 
   return randomData
@@ -21,7 +15,7 @@ async function getRandomImageInfo(): Promise<ImageInfoFull> {
 
   const randomData = (await kv.get(randomDate)) as ImageInfoFull
 
-  if (!randomData.urlLink)
+  if (!randomData || !randomData.urlLink)
     return getRandomImageInfo()
 
   return randomData

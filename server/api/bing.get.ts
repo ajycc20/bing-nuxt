@@ -18,6 +18,28 @@ export default defineEventHandler(async (event) => {
     const dayInfo = (await $fetch(BING_API)) as ImageInfo
 
     const imageInfo = dayInfo.images?.[0]
+    if (!imageInfo) {
+      return {
+        url: '',
+        urlbase: '',
+        copyright: '',
+        copyrightlink: '',
+        title: '',
+        quiz: '',
+        wp: false,
+        hsh: '',
+        drk: 0,
+        top: 0,
+        bot: 0,
+        startdate: '',
+        fullstartdate: '',
+        enddate: '',
+        hs: [],
+        urlLink: '',
+        UHDUrlLink: '',
+        imageKey: currentDate
+      }
+    }
     const imageInfoFull = generateBingFull(imageInfo, currentDate)
 
     // 数据一致则不写入，直到获取到新的数据
