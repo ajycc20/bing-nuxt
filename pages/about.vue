@@ -24,7 +24,7 @@
           style="animation-delay: 0.4s"
         >
           <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-            <div class="i-material-symbols:github w-5 h-5 text-gray-300 group-hover:text-white transition-colors" />
+            <div class="i-grommet-icons:github w-5 h-5 text-gray-300 group-hover:text-white transition-colors" />
           </div>
           <span class="text-white">Github主页</span>
           <div class="i-material-symbols:open-in-new w-4 h-4 text-gray-400 ml-auto group-hover:text-gray-300 transition-colors" />
