@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-03-05 —— 格雷梅的傍晚, 卡帕多西亚, 土耳其 (© ONNAJA/Getty Images)
+![格雷梅的傍晚, 卡帕多西亚, 土耳其 (© ONNAJA/Getty Images)](https://cn.bing.com/th?id=OHR.GoremeTwilight_ZH-CN3731931947_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-03-04 —— 紫番红花, 里拉七湖, 保加利亚 (© Maya Karkalicheva/Getty Images)
 ![紫番红花, 里拉七湖, 保加利亚 (© Maya Karkalicheva/Getty Images)](https://cn.bing.com/th?id=OHR.RilaCrocuses_ZH-CN3650360951_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
