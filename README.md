@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-03-17 —— 艾利赫格里安南环形堡，多内加尔，爱尔兰 (© Lukassek/Getty Images)
+![艾利赫格里安南环形堡，多内加尔，爱尔兰 (© Lukassek/Getty Images)](https://cn.bing.com/th?id=OHR.DonegalFort_ZH-CN0718842170_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-03-16 —— 正在吃竹子的大熊猫，中国 (© Entwicklungsknecht/Getty Images)
 ![正在吃竹子的大熊猫，中国 (© Entwicklungsknecht/Getty Images)](https://cn.bing.com/th?id=OHR.PandaForest_ZH-CN0545156080_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
