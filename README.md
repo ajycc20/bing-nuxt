@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-03-27 —— 纽约市的无线电城音乐厅, 美国 (© Clarence Holmes Photography/Alamy)
+![纽约市的无线电城音乐厅, 美国 (© Clarence Holmes Photography/Alamy)](https://cn.bing.com/th?id=OHR.RadioCityHall_ZH-CN5492649461_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-03-26 —— 洛根溪吊桥，西海岸步道，加拿大 (© Tandem Stock/Adobe Stock)
 ![洛根溪吊桥，西海岸步道，加拿大 (© Tandem Stock/Adobe Stock)](https://cn.bing.com/th?id=OHR.LoganCreek_ZH-CN5372283365_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
