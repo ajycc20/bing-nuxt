@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-04-08 —— 西雅图，华盛顿州，美国 (© Jim Patterson/Tandem Stills + Motion)
+![西雅图，华盛顿州，美国 (© Jim Patterson/Tandem Stills + Motion)](https://cn.bing.com/th?id=OHR.SeattleSunrise_ZH-CN2884575647_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-04-07 —— 河狸，德国 (© Andyworks/Getty Images)
 ![河狸，德国 (© Andyworks/Getty Images)](https://cn.bing.com/th?id=OHR.BeaverPortrait_ZH-CN4700069789_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
