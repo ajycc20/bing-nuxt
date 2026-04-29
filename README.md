@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-04-29 —— 塔霍河岸边的贝伦塔, 里斯本, 葡萄牙 (© f9photos/Getty Images)
+![塔霍河岸边的贝伦塔, 里斯本, 葡萄牙 (© f9photos/Getty Images)](https://cn.bing.com/th?id=OHR.BelemTowerBank_ZH-CN6235906597_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-04-28 —— 眼镜熊在树上休息, 厄瓜多尔 (© Andy Rouse/Nature Picture Library)
 ![眼镜熊在树上休息, 厄瓜多尔 (© Andy Rouse/Nature Picture Library)](https://cn.bing.com/th?id=OHR.AndeanBear_ZH-CN6152330738_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
