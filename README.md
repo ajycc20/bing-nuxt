@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-06-15 —— 大烟山国家公园，田纳西州，美国 (© Mint Images/Getty Images)
+![大烟山国家公园，田纳西州，美国 (© Mint Images/Getty Images)](https://cn.bing.com/th?id=OHR.ParkEstd_ZH-CN3419035151_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-06-14 —— 绿头鸭 (© Philippe Paternolli/Getty Images)
 ![绿头鸭 (© Philippe Paternolli/Getty Images)](https://cn.bing.com/th?id=OHR.DuckPond_ZH-CN1683101997_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
