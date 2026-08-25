@@ -1,6 +1,9 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-08-25 —— 红木国家与州立公园的日出，加利福尼亚州，美国 (© HadelProductions/Getty Images)
+![红木国家与州立公园的日出，加利福尼亚州，美国 (© HadelProductions/Getty Images)](https://cn.bing.com/th?id=OHR.RedwoodPark_ZH-CN9513051062_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
 ### 2026-08-24 —— 布鲁克林大桥，纽约市，美国 (© shayes17/Getty Images)
 ![布鲁克林大桥，纽约市，美国 (© shayes17/Getty Images)](https://cn.bing.com/th?id=OHR.BKBridge_ZH-CN3870511222_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
