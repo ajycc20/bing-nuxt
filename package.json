@@ -20,6 +20,7 @@
     "lint:fix": "eslint . --fix",
     "postinstall": "nuxt prepare",
     "initdesc": "tsx scripts/generate.ts",
+    "build:index": "tsx scripts/build-index.ts",
     "lint:lint-staged": "lint-staged"
   },
   "dependencies": {
