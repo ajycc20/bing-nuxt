@@ -18,5 +18,22 @@ export default defineNuxtConfig({
     },
   },
 
+  // 服务端函数级缓存：在 Vercel 上转为带过期时间的 ISR（SWR 语义）。
+  // 用 allowQuery 显式声明参与缓存键的参数，未声明的查询串不产生额外缓存副本。
+  nitro: {
+    routeRules: {
+      '/api/gallery': {
+        isr: { expiration: 60, allowQuery: ['year', 'month'] },
+      },
+      '/api/date': {
+        isr: { expiration: 60, allowQuery: ['day'] },
+      },
+      // 随机接口不做 ISR：每次都应给出不同结果，避免缓存命中导致重复
+      '/api/random': {
+        cache: false,
+      },
+    },
+  },
+
   compatibilityDate: '2025-02-08',
 })
