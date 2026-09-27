@@ -3,19 +3,17 @@ definePageMeta({
   layout: 'default',
 })
 
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { ImageInfoFull } from '~/types'
 
-// 状态管理
-const selectedYear = ref('')
+// 筛选状态：年份默认初始化为当前年份，使服务端首屏即可带参直出
+const currentYear = new Date().getFullYear()
+const selectedYear = ref(currentYear.toString())
 const selectedMonth = ref('')
-const images = ref<ImageInfoFull[]>([])
-const loading = ref(false)
 const selectedImage = ref<ImageInfoFull | null>(null)
 const searchQuery = ref('')
 
 // 生成年份选项（从2020到当前年份）
-const currentYear = new Date().getFullYear()
 const years = computed(() => {
   const yearList: string[] = []
   for (let year = 2020; year <= currentYear; year++) {
@@ -40,40 +38,35 @@ const months = [
   { value: '12', label: '12月' },
 ]
 
-// 过滤后的图片
-const filteredImages = computed(() => {
-  if (!searchQuery.value) {
-    return images.value
-  }
-  const query = searchQuery.value.toLowerCase()
-  return images.value.filter(image => 
-    image.copyright?.toLowerCase().includes(query) ||
-    image.imageKey?.toLowerCase().includes(query)
-  )
+// SSR 首屏直出：setup 顶层 await，数据随 HTML 输出并写入 payload，
+// hydration 时直接复用 payload，无二次请求
+const { data: images, pending: loading, error, refresh } = await useAsyncData<ImageInfoFull[]>(
+  'gallery',
+  () => $fetch<ImageInfoFull[]>('/api/gallery', {
+    params: {
+      year: selectedYear.value,
+      month: selectedMonth.value,
+    },
+  }),
+)
+
+// 筛选变化时重新请求（v-model 已更新状态，无需再监听 change 事件）
+watch([selectedYear, selectedMonth], () => {
+  refresh()
 })
 
-// 加载图片数据
-const loadImages = async () => {
-  loading.value = true
-  try {
-    const { data } = await useFetch<ImageInfoFull[]>('/api/gallery', {
-      params: {
-        year: selectedYear.value,
-        month: selectedMonth.value,
-      },
-    })
-    images.value = data.value || []
-  } catch (error) {
-    console.error('Failed to load images:', error)
-  } finally {
-    loading.value = false
+// 过滤后的图片
+const filteredImages = computed(() => {
+  const list = images.value || []
+  if (!searchQuery.value) {
+    return list
   }
-}
-
-// 处理年份和月份变化
-const handleFilterChange = () => {
-  loadImages()
-}
+  const query = searchQuery.value.toLowerCase()
+  return list.filter(image =>
+    image.copyright?.toLowerCase().includes(query)
+    || image.imageKey?.toLowerCase().includes(query),
+  )
+})
 
 // 打开图片预览
 const openImagePreview = (image: ImageInfoFull) => {
@@ -88,13 +81,6 @@ const closeImagePreview = () => {
   // 启用背景滚动
   document.body.style.overflow = 'auto'
 }
-
-// 初始加载
-onMounted(() => {
-  // 默认选择当前年份
-  selectedYear.value = currentYear.toString()
-  loadImages()
-})
 </script>
 
 <template>
@@ -116,7 +102,6 @@ onMounted(() => {
             <div class="relative">
               <select
                 v-model="selectedYear"
-                @change="handleFilterChange"
                 class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
               >
                 <option value="">选择年份</option>
@@ -134,7 +119,6 @@ onMounted(() => {
             <div class="relative">
               <select
                 v-model="selectedMonth"
-                @change="handleFilterChange"
                 class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
               >
                 <option value="">选择月份</option>
@@ -162,14 +146,26 @@ onMounted(() => {
         </div>
       </div>
       
+      <!-- 错误状态 -->
+      <div v-if="error" class="text-center py-20 text-red-300 animate-fade-in">
+        <div class="i-material-symbols:error-outline w-20 h-20 mx-auto mb-6 opacity-70" />
+        <p class="text-xl">壁纸加载失败</p>
+        <button
+          class="mt-6 px-6 py-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
+          @click="refresh"
+        >
+          重试
+        </button>
+      </div>
+
       <!-- 加载状态 -->
-      <div v-if="loading" class="flex flex-col items-center justify-center py-20 animate-pulse">
+      <div v-else-if="loading" class="flex flex-col items-center justify-center py-20 animate-pulse">
         <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-400 mb-4"></div>
         <p class="text-white text-lg">加载中...</p>
       </div>
       
       <!-- 图片网格 -->
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div v-else-if="filteredImages.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         <div
           v-for="(image, index) in filteredImages"
           :key="index"
@@ -201,7 +197,7 @@ onMounted(() => {
       </div>
       
       <!-- 空状态 -->
-      <div v-if="!loading && filteredImages.length === 0" class="text-center py-20 text-gray-400 animate-fade-in">
+      <div v-else class="text-center py-20 text-gray-400 animate-fade-in">
         <div class="i-material-symbols:photo w-20 h-20 mx-auto mb-6 opacity-50" />
         <p class="text-xl">暂无壁纸数据</p>
         <p class="mt-2">请尝试选择不同的年份和月份</p>
