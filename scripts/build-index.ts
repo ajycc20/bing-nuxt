@@ -1,3 +1,5 @@
+import type { ImageInfoFull } from '~/types'
+import process from 'node:process'
 /**
  * 一次性索引迁移脚本（T1.1）
  *
@@ -15,7 +17,6 @@
  * 凭据：从环境读取 KV_REST_API_URL / KV_REST_API_TOKEN（.env 自动加载）
  */
 import { kv } from '@vercel/kv'
-import type { ImageInfoFull } from '~/types'
 
 const INDEX_ZSET = 'wall:index'
 const DATES_SET = 'wall:dates'

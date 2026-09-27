@@ -39,7 +39,7 @@ export function parseMonth(value: unknown): number {
   if (!raw)
     return 0
 
-  if (!/^(0?[1-9]|1[0-2])$/.test(raw)) {
+  if (!/^(?:0?[1-9]|1[0-2])$/.test(raw)) {
     throw createError({
       statusCode: 400,
       statusMessage: '参数 month 格式应为 01 到 12',

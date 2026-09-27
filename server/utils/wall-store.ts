@@ -1,5 +1,5 @@
-import { kv } from '@vercel/kv'
 import type { ImageInfoFull } from '~/types'
+import { kv } from '@vercel/kv'
 
 /** 全量日期索引：member = YYYY-MM-DD，score = YYYYMMDD 整数 */
 export const WALL_INDEX_KEY = 'wall:index'

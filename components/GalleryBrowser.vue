@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
 import type { ImageInfoFull } from '~/types'
+import { computed, ref, watch } from 'vue'
 
 // 每页条数
 const PAGE_SIZE = 24
@@ -70,7 +70,7 @@ watch([selectedYear, selectedMonth], () => {
 // 翻页滚动管理：点击分页链接回顶；浏览器前进/后退时不干预，
 // 交给 Nuxt 原生 scrollBehavior 恢复历史滚动位置。
 const isPaging = ref(false)
-const markPaging = () => {
+function markPaging() {
   isPaging.value = true
 }
 watch(() => route.params.page, () => {
@@ -133,14 +133,14 @@ const pageNumbers = computed(() => {
 const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) || image.imageKey || image.hsh
 
 // 打开图片预览
-const openImagePreview = (image: ImageInfoFull) => {
+function openImagePreview(image: ImageInfoFull) {
   selectedImage.value = image
   // 禁用背景滚动
   document.body.style.overflow = 'hidden'
 }
 
 // 关闭图片预览
-const closeImagePreview = () => {
+function closeImagePreview() {
   selectedImage.value = null
   // 启用背景滚动
   document.body.style.overflow = 'auto'
@@ -171,64 +171,76 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen py-20 px-4 bg-gradient-to-b from-black/80 to-black/90">
-    <div class="max-w-7xl mx-auto">
+  <div class="px-4 py-20 min-h-screen from-black/80 to-black/90 bg-gradient-to-b">
+    <div class="mx-auto max-w-7xl">
       <!-- 页面标题 -->
-      <div class="text-center mb-12 animate-fade-in">
-        <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">壁纸画廊</h1>
-        <p class="text-lg text-gray-300">探索和下载精美的 Bing 每日壁纸</p>
+      <div class="mb-12 text-center animate-fade-in">
+        <h1 class="text-4xl text-white font-bold font-serif mb-4 md:text-5xl">
+          壁纸画廊
+        </h1>
+        <p class="text-lg text-gray-300">
+          探索和下载精美的 Bing 每日壁纸
+        </p>
       </div>
 
       <!-- 筛选区域 -->
-      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-10 border border-white/20 shadow-xl animate-slide-up filter-container">
-        <h2 class="text-xl font-serif mb-6 text-white">筛选</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="animate-slide-up filter-container mb-10 p-6 border border-white/20 rounded-2xl bg-white/10 shadow-xl backdrop-blur-sm">
+        <h2 class="text-xl text-white font-serif mb-6">
+          筛选
+        </h2>
+        <div class="gap-6 grid grid-cols-1 md:grid-cols-3">
           <!-- 年份选择 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium" for="gallery-year">年份</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-year">年份</label>
             <div class="relative">
               <select
                 id="gallery-year"
                 v-model="selectedYear"
-                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
+                class="text-white px-4 py-3 appearance-none border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
-                <option v-for="year in years" :key="year" :value="year">{{ year }}年</option>
+                <option v-for="year in years" :key="year" :value="year">
+                  {{ year }}年
+                </option>
               </select>
-              <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <div class="i-material-symbols:expand-more w-5 h-5 text-gray-400" />
+              <div class="pointer-events-none transform right-4 top-1/2 absolute -translate-y-1/2">
+                <div class="i-material-symbols:expand-more text-gray-400 h-5 w-5" />
               </div>
             </div>
           </div>
 
           <!-- 月份选择 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium" for="gallery-month">月份</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-month">月份</label>
             <div class="relative">
               <select
                 id="gallery-month"
                 v-model="selectedMonth"
-                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
+                class="text-white px-4 py-3 appearance-none border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
-                <option value="">全年</option>
-                <option v-for="month in months" :key="month.value" :value="month.value">{{ month.label }}</option>
+                <option value="">
+                  全年
+                </option>
+                <option v-for="month in months" :key="month.value" :value="month.value">
+                  {{ month.label }}
+                </option>
               </select>
-              <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <div class="i-material-symbols:expand-more w-5 h-5 text-gray-400" />
+              <div class="pointer-events-none transform right-4 top-1/2 absolute -translate-y-1/2">
+                <div class="i-material-symbols:expand-more text-gray-400 h-5 w-5" />
               </div>
             </div>
           </div>
 
           <!-- 搜索框 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium" for="gallery-search">搜索</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-search">搜索</label>
             <div class="relative">
-              <div class="i-material-symbols:search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors" />
+              <div class="i-material-symbols:search text-gray-400 transform transition-colors left-4 top-1/2 absolute -translate-y-1/2" />
               <input
                 id="gallery-search"
                 v-model="searchQuery"
                 type="text"
                 placeholder="搜索壁纸..."
-                class="w-full bg-white/10 border border-white/20 rounded-lg pl-10 pr-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30"
+                class="text-white py-3 pl-10 pr-4 border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
             </div>
           </div>
@@ -236,33 +248,37 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- 错误状态 -->
-      <div v-if="error" class="text-center py-20 text-red-300 animate-fade-in">
-        <div class="i-material-symbols:error-outline w-20 h-20 mx-auto mb-6 opacity-70" />
-        <p class="text-xl">壁纸加载失败</p>
+      <div v-if="error" class="text-red-300 py-20 text-center animate-fade-in">
+        <div class="i-material-symbols:error-outline mx-auto mb-6 opacity-70 h-20 w-20" />
+        <p class="text-xl">
+          壁纸加载失败
+        </p>
         <button
-          class="mt-6 px-6 py-2 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
-          @click="refresh"
+          class="text-white mt-6 px-6 py-2 rounded-full bg-white/20 transition-colors hover:bg-white/30"
+          @click="() => refresh()"
         >
           重试
         </button>
       </div>
 
       <!-- 加载状态 -->
-      <div v-else-if="loading" class="flex flex-col items-center justify-center py-20 animate-pulse">
-        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-400 mb-4"></div>
-        <p class="text-white text-lg">加载中...</p>
+      <div v-else-if="loading" class="py-20 flex flex-col items-center justify-center animate-pulse">
+        <div class="mb-4 border-b-2 border-t-2 border-blue-400 rounded-full h-16 w-16 animate-spin" />
+        <p class="text-lg text-white">
+          加载中...
+        </p>
       </div>
 
       <template v-else>
         <!-- 图片网格 -->
-        <div v-if="pagedImages.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div v-if="pagedImages.length > 0" class="gap-6 grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2">
           <div
             v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
             role="button"
             tabindex="0"
             :aria-label="`查看大图：${image.copyright || image.imageKey}`"
-            class="group relative overflow-hidden rounded-xl cursor-pointer bg-black/30 [aspect-ratio:16/9] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            class="group rounded-xl bg-black/30 cursor-pointer transition-all duration-300 [aspect-ratio:16/9] relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black hover:shadow-2xl hover:-translate-y-1"
             @click="openImagePreview(image)"
             @keydown.enter.prevent="openImagePreview(image)"
             @keydown.space.prevent="openImagePreview(image)"
@@ -276,18 +292,22 @@ onBeforeUnmount(() => {
               :alt="image.copyright"
               :loading="index < EAGER_IMAGE_COUNT ? 'eager' : 'lazy'"
               decoding="async"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              class="h-full w-full transition-transform duration-700 object-cover group-hover:scale-110"
             >
 
             <!-- 图片信息 -->
-            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white transition-all duration-300 group-hover:bg-gradient-to-t from-black/90 to-transparent">
-              <h3 class="font-medium truncate">{{ image.copyright }}</h3>
-              <p class="text-sm text-gray-300 mt-1">{{ image.imageKey }}</p>
+            <div class="text-white p-4 transition-all duration-300 bottom-0 left-0 right-0 absolute from-black/80 from-black/90 to-transparent to-transparent bg-gradient-to-t group-hover:bg-gradient-to-t">
+              <h3 class="font-medium truncate">
+                {{ image.copyright }}
+              </h3>
+              <p class="text-sm text-gray-300 mt-1">
+                {{ image.imageKey }}
+              </p>
             </div>
 
             <!-- 悬浮提示：纯视觉徽标，不再嵌套可点击按钮，避免交互元素嵌套 -->
-            <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none">
-              <span class="bg-white text-black px-6 py-2 rounded-full font-medium transform scale-95 group-hover:scale-100 transition-transform">
+            <div class="bg-black/50 opacity-0 flex pointer-events-none transition-opacity duration-300 items-center inset-0 justify-center absolute group-focus-within:opacity-100 group-hover:opacity-100">
+              <span class="text-black font-medium px-6 py-2 rounded-full bg-white scale-95 transform transition-transform group-hover:scale-100">
                 查看大图
               </span>
             </div>
@@ -295,34 +315,38 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 空状态 -->
-        <div v-else class="text-center py-20 text-gray-400 animate-fade-in">
-          <div class="i-material-symbols:photo w-20 h-20 mx-auto mb-6 opacity-50" />
-          <p class="text-xl">暂无壁纸数据</p>
-          <p class="mt-2">请尝试选择不同的年份和月份</p>
+        <div v-else class="text-gray-400 py-20 text-center animate-fade-in">
+          <div class="i-material-symbols:photo mx-auto mb-6 opacity-50 h-20 w-20" />
+          <p class="text-xl">
+            暂无壁纸数据
+          </p>
+          <p class="mt-2">
+            请尝试选择不同的年份和月份
+          </p>
         </div>
 
         <!-- 分页 -->
         <nav
           v-if="totalPages > 1"
-          class="mt-12 flex items-center justify-center gap-2 flex-wrap"
+          class="mt-12 flex flex-wrap gap-2 items-center justify-center"
           aria-label="画廊分页"
         >
           <NuxtLink
             :to="`/gallery/${Math.max(1, safePage - 1)}`"
-            class="px-3 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors disabled-link"
+            class="disabled-link text-white px-3 py-2 rounded-lg bg-white/10 transition-colors hover:bg-white/20"
             :class="{ 'pointer-events-none opacity-40': safePage === 1 }"
             aria-label="上一页"
             @click="markPaging"
           >
-            <div class="i-material-symbols:chevron-left w-5 h-5" />
+            <div class="i-material-symbols:chevron-left h-5 w-5" />
           </NuxtLink>
 
           <template v-for="item in pageNumbers" :key="String(item)">
-            <span v-if="item === 'gap-l' || item === 'gap-r'" class="px-2 text-gray-400">…</span>
+            <span v-if="item === 'gap-l' || item === 'gap-r'" class="text-gray-400 px-2">…</span>
             <NuxtLink
               v-else
               :to="`/gallery/${item}`"
-              class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-lg transition-colors"
+              class="px-3 rounded-lg inline-flex h-10 min-w-10 transition-colors items-center justify-center"
               :class="item === safePage
                 ? 'bg-blue-500 text-white font-medium'
                 : 'bg-white/10 text-white hover:bg-white/20'"
@@ -334,12 +358,12 @@ onBeforeUnmount(() => {
 
           <NuxtLink
             :to="`/gallery/${Math.min(totalPages, safePage + 1)}`"
-            class="px-3 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
+            class="text-white px-3 py-2 rounded-lg bg-white/10 transition-colors hover:bg-white/20"
             :class="{ 'pointer-events-none opacity-40': safePage === totalPages }"
             aria-label="下一页"
             @click="markPaging"
           >
-            <div class="i-material-symbols:chevron-right w-5 h-5" />
+            <div class="i-material-symbols:chevron-right h-5 w-5" />
           </NuxtLink>
         </nav>
       </template>
@@ -351,17 +375,17 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       :aria-label="`壁纸预览：${selectedImage.copyright || selectedImage.imageKey}`"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 animate-fade-in"
+      class="p-4 bg-black/95 flex items-center inset-0 justify-center fixed z-50 animate-fade-in"
       @click="closeImagePreview"
     >
-      <div class="relative max-w-5xl max-h-[90vh] w-full" @click.stop>
+      <div class="max-h-[90vh] max-w-5xl w-full relative" @click.stop>
         <!-- 关闭按钮 -->
         <button
-          class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center text-white hover:bg-white/30 transition-colors z-10 transform hover:scale-110"
+          class="text-white rounded-full bg-white/20 flex h-12 w-12 transform transition-colors items-center right-4 top-4 justify-center absolute z-10 backdrop-blur-sm hover:bg-white/30 hover:scale-110"
           aria-label="关闭预览"
           @click="closeImagePreview"
         >
-          <div class="i-material-symbols:close w-6 h-6" />
+          <div class="i-material-symbols:close h-6 w-6" />
         </button>
 
         <!-- 图片：优先 UHD 超分版，缺失时工具函数内部退回全尺寸 -->
@@ -370,14 +394,18 @@ onBeforeUnmount(() => {
             :src="getPreviewSrc(selectedImage)"
             :alt="selectedImage.copyright"
             decoding="async"
-            class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+            class="rounded-lg max-h-[80vh] max-w-full shadow-2xl object-contain"
           >
         </div>
 
         <!-- 图片信息 -->
-        <div class="mt-6 text-white bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/10">
-          <h3 class="text-xl font-medium mb-2">{{ selectedImage.copyright }}</h3>
-          <p class="text-gray-300 mb-4">{{ selectedImage.imageKey }}</p>
+        <div class="text-white mt-6 p-6 border border-white/10 rounded-xl bg-black/30 backdrop-blur-sm">
+          <h3 class="text-xl font-medium mb-2">
+            {{ selectedImage.copyright }}
+          </h3>
+          <p class="text-gray-300 mb-4">
+            {{ selectedImage.imageKey }}
+          </p>
 
           <!-- 操作按钮 -->
           <div class="flex flex-wrap gap-4">
@@ -385,18 +413,18 @@ onBeforeUnmount(() => {
               :href="getPreviewSrc(selectedImage)"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
+              class="px-6 py-3 rounded-lg bg-white/20 inline-flex gap-2 transform transition-all items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
             >
-              <div class="i-material-symbols:download w-5 h-5" />
+              <div class="i-material-symbols:download h-5 w-5" />
               下载壁纸
             </a>
             <a
               :href="getPreviewSrc(selectedImage)"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
+              class="px-6 py-3 rounded-lg bg-white/20 inline-flex gap-2 transform transition-all items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
             >
-              <div class="i-material-symbols:open-in-new w-5 h-5" />
+              <div class="i-material-symbols:open-in-new h-5 w-5" />
               查看原图
             </a>
           </div>

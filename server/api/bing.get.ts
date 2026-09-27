@@ -1,6 +1,7 @@
+import type { ImageInfo, ImageInfoFull } from '~/types'
 import { kv } from '@vercel/kv'
-import { BING_API, BING_DOMAIN } from '~/constants'
-import type { ImageInfo, ImageInfoBase, ImageInfoFull } from '~/types'
+import { BING_API } from '~/constants'
+import { generateBingFull } from '~/utils/bing-url'
 import { getTodayAndYesterdayDate } from '~/utils/date'
 
 /** 拉取 Bing 接口的超时时间 */
@@ -83,24 +84,4 @@ async function fetchTodayImage(currentDate: string): Promise<ImageInfoFull> {
 
 function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms))
-}
-
-function generateBingFull(imageInfo: ImageInfoBase, currentDate: string): ImageInfoFull {
-  const bingImageUrl = imageInfo.url
-  return {
-    ...imageInfo,
-    urlLink: `${BING_DOMAIN}${bingImageUrl}`,
-    UHDUrlLink: getUHDUrlLink(bingImageUrl),
-    imageKey: currentDate,
-  }
-}
-
-function getUHDUrlLink(baseImageUrl: string = ''): string {
-  const flag = '1920x1080.jpg'
-  const flagIndex = baseImageUrl.indexOf(flag)
-  let resUrl = ''
-
-  if (flagIndex !== -1)
-    resUrl = `${BING_DOMAIN}${baseImageUrl.substring(0, flagIndex)}UHD.jpg&qlt=100`
-  return resUrl
 }

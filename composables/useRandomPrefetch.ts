@@ -14,7 +14,7 @@ interface UseRandomPrefetchReturn {
 // random 页"预取一张、点击即换"逻辑（纯客户端）。
 // 首图 SSR 直出由页面自身的顶层 await useFetch 负责，本函数只管理后续换图：
 // 后台预取下一张并预加载图片，点击时消费已就绪结果，零等待切换。
-export function useRandomPrefetch(current: Ref<ImageInfoFull | null>): UseRandomPrefetchReturn {
+export function useRandomPrefetch(current: Ref<ImageInfoFull | null | undefined>): UseRandomPrefetchReturn {
   // 已预取、等待消费的下一张（null 表示尚无就绪结果）
   const prefetched = ref<ImageInfoFull | null>(null)
   // 是否正在后台预取

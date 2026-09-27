@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NavigationItem } from '~/config/navigation'
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 defineProps<{
   items: NavigationItem[]
@@ -12,14 +12,15 @@ const lastScrollY = ref(0)
 // 处理滚动事件
 function handleScroll() {
   const currentScrollY = window.scrollY
-  
+
   // 当滚动到顶部或向上滚动时显示导航栏
   if (currentScrollY < 100 || currentScrollY < lastScrollY.value) {
     isVisible.value = true
-  } else {
+  }
+  else {
     isVisible.value = false
   }
-  
+
   lastScrollY.value = currentScrollY
 }
 
@@ -36,7 +37,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed left-0 right-0 top-0 z-[60] h-16 transition-all duration-300"
+    class="h-16 transition-all duration-300 left-0 right-0 top-0 fixed z-[60]"
     :class="{
       'transform-none opacity-100': isVisible,
       'transform-y-[-100%] opacity-0': !isVisible,
@@ -44,15 +45,15 @@ onUnmounted(() => {
   >
     <nav
       aria-label="主导航"
-      class="w-full h-full flex items-center justify-between px-6 backdrop-blur-lg bg-black/20 border-b border-white/10"
+      class="px-6 border-b border-white/10 bg-black/20 flex h-full w-full items-center justify-between backdrop-blur-lg"
     >
       <!-- 左侧 Logo -->
       <div class="flex items-center">
-        <NuxtLink to="/" class="text-2xl font-serif font-bold text-white">
+        <NuxtLink to="/" class="text-2xl text-white font-bold font-serif">
           Bing 壁纸
         </NuxtLink>
       </div>
-      
+
       <!-- 右侧导航项 -->
       <div class="flex items-center space-x-6">
         <NuxtLink
@@ -61,10 +62,10 @@ onUnmounted(() => {
           :to="item.to"
           :prefetch="true"
           :aria-label="item.name"
-          class="flex items-center space-x-2 px-4 py-2 rounded-full text-white transition-all duration-300 hover:bg-white/10 hover:scale-105"
+          class="text-white px-4 py-2 rounded-full flex transition-all duration-300 items-center space-x-2 hover:bg-white/10 hover:scale-105"
           active-class="bg-white/10 font-medium"
         >
-          <Icon :name="item.icon" class="w-5 h-5" aria-hidden="true" />
+          <Icon :name="item.icon" class="h-5 w-5" aria-hidden="true" />
           <span class="hidden md:inline">{{ item.name }}</span>
         </NuxtLink>
       </div>

@@ -14,9 +14,9 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="relative h-screen w-full overflow-hidden font-serif">
+  <div class="font-serif h-screen w-full relative overflow-hidden">
     <!-- 背景图片 -->
-    <div class="absolute inset-0 z-0">
+    <div class="inset-0 absolute z-0">
       <img
         v-if="avatarUrl"
         :src="avatarUrl"
@@ -24,37 +24,37 @@ useHead(() => ({
         fetchpriority="high"
         loading="eager"
         decoding="async"
-        class="h-full w-full object-cover transition-transform duration-10000 ease-in-out hover:scale-105"
+        class="h-full w-full transition-transform duration-10000 ease-in-out object-cover hover:scale-105"
       >
       <!-- 渐变叠加层 -->
-      <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/40"></div>
+      <div class="inset-0 absolute from-black/30 to-black/40 via-black/10 bg-gradient-to-b" />
     </div>
 
     <!-- 内容容器 -->
-    <div class="relative z-10 h-full flex flex-col items-center justify-center px-4">
+    <div class="px-4 flex flex-col h-full items-center justify-center relative z-10">
       <!-- 标题 -->
-      <div class="text-center mb-8 animate-fade-in">
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 text-shadow-lg">
+      <div class="mb-8 text-center animate-fade-in">
+        <h1 class="text-4xl text-white font-bold text-shadow-lg mb-4 lg:text-7xl md:text-6xl">
           Bing 每日壁纸
         </h1>
-        <p class="text-xl md:text-2xl text-gray-200 text-shadow-md">
+        <p class="text-xl text-gray-200 text-shadow-md md:text-2xl">
           探索世界各地的美丽风景
         </p>
       </div>
 
       <!-- 版权信息 -->
-      <div class="absolute bottom-8 left-0 right-0 text-center animate-slide-up">
-        <div class="inline-block px-6 py-3 bg-black/30 backdrop-blur-sm rounded-full border border-white/20 text-white text-shadow-md transition-all duration-300 hover:bg-black/50 hover:scale-105">
+      <div class="animate-slide-up text-center bottom-8 left-0 right-0 absolute">
+        <div class="text-white text-shadow-md px-6 py-3 border border-white/20 rounded-full bg-black/30 inline-block transition-all duration-300 backdrop-blur-sm hover:bg-black/50 hover:scale-105">
           {{ copyright }}
         </div>
       </div>
 
       <!-- 底部操作按钮：默认"浏览画廊"，页面可通过 actions 插槽追加自定义操作 -->
-      <div class="absolute bottom-24 left-0 right-0 flex justify-center gap-4 animate-slide-up-delay">
+      <div class="animate-slide-up-delay flex gap-4 bottom-24 left-0 right-0 justify-center absolute">
         <slot name="actions">
           <NuxtLink
             to="/gallery"
-            class="px-8 py-3 bg-white/20 backdrop-blur-sm rounded-full border border-white/30 text-white font-medium transition-all duration-300 hover:bg-white/30 hover:scale-105 hover:shadow-lg"
+            class="text-white font-medium px-8 py-3 border border-white/30 rounded-full bg-white/20 transition-all duration-300 backdrop-blur-sm hover:bg-white/30 hover:shadow-lg hover:scale-105"
           >
             浏览画廊
           </NuxtLink>

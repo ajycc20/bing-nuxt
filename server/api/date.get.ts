@@ -1,5 +1,5 @@
-import { kv } from '@vercel/kv'
 import type { ImageInfoFull } from '~/types'
+import { kv } from '@vercel/kv'
 
 export default defineEventHandler(async (event) => {
   // 设置 Edge Cache 缓存头，缓存4小时

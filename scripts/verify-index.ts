@@ -1,5 +1,6 @@
-import { kv } from '@vercel/kv'
 import type { ImageInfoFull } from '~/types'
+import process from 'node:process'
+import { kv } from '@vercel/kv'
 
 /**
  * T1.5 影子校验：对同一范围用两种方式取数并比对。
@@ -45,7 +46,7 @@ async function newWay(year: number, month: number): Promise<ImageInfoFull[]> {
   const dateKeys = await kv.zrange('wall:index', minScore, maxScore, { byScore: true })
   const rows: ImageInfoFull[] = []
   for (let i = 0; i < dateKeys.length; i += BATCH_MGET) {
-    const part = await kv.mget<(ImageInfoFull | null)[]>(...dateKeys.slice(i, i + BATCH_MGET))
+    const part = await kv.mget<(ImageInfoFull | null)[]>(...(dateKeys.slice(i, i + BATCH_MGET) as string[]))
     for (const item of part) {
       if (item?.urlLink)
         rows.push(item)
@@ -62,8 +63,8 @@ function compare(scope: string, oldRows: ImageInfoFull[], newRows: ImageInfoFull
   }
 
   for (let i = 0; i < oldRows.length; i++) {
-    const o = oldRows[i]
-    const n = newRows[i]
+    const o = oldRows[i]!
+    const n = newRows[i]!
     if (o.imageKey !== n.imageKey) {
       issues.push({ scope, reason: `第 ${i} 条日期不同 old=${o.imageKey} new=${n.imageKey}` })
     }
