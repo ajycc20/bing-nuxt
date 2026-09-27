@@ -3,6 +3,14 @@ export default defineNuxtConfig({
   modules: ['@vueuse/nuxt', '@unocss/nuxt', '@nuxt/icon'],
   css: ['@unocss/reset/tailwind.css', '~/assets/css/main.css'],
 
+  app: {
+    // 全局语言与默认标题：避免 html 缺 lang、页面缺 title 的可访问性问题
+    head: {
+      htmlAttrs: { lang: 'zh-CN' },
+      title: 'Bing 每日壁纸',
+    },
+  },
+
   postcss: {
     plugins: {
       autoprefixer: {},

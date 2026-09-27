@@ -43,6 +43,7 @@ onUnmounted(() => {
     }"
   >
     <nav
+      aria-label="主导航"
       class="w-full h-full flex items-center justify-between px-6 backdrop-blur-lg bg-black/20 border-b border-white/10"
     >
       <!-- 左侧 Logo -->
@@ -59,10 +60,11 @@ onUnmounted(() => {
           :key="item.to"
           :to="item.to"
           :prefetch="true"
+          :aria-label="item.name"
           class="flex items-center space-x-2 px-4 py-2 rounded-full text-white transition-all duration-300 hover:bg-white/10 hover:scale-105"
           active-class="bg-white/10 font-medium"
         >
-          <Icon :name="item.icon" class="w-5 h-5" />
+          <Icon :name="item.icon" class="w-5 h-5" aria-hidden="true" />
           <span class="hidden md:inline">{{ item.name }}</span>
         </NuxtLink>
       </div>

@@ -145,6 +145,29 @@ const closeImagePreview = () => {
   // 启用背景滚动
   document.body.style.overflow = 'auto'
 }
+
+// Esc 关闭预览：模态框打开期间监听，关闭即移除。
+// 聚焦弹窗本身，保证屏幕阅读器进入对话框上下文。
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    closeImagePreview()
+  }
+}
+
+watch(selectedImage, (image) => {
+  if (import.meta.client) {
+    if (image) {
+      window.addEventListener('keydown', handleKeydown)
+    }
+    else {
+      window.removeEventListener('keydown', handleKeydown)
+    }
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <template>
@@ -236,8 +259,13 @@ const closeImagePreview = () => {
           <div
             v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
-            class="group relative overflow-hidden rounded-xl cursor-pointer bg-black/30 [aspect-ratio:16/9] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+            role="button"
+            tabindex="0"
+            :aria-label="`查看大图：${image.copyright || image.imageKey}`"
+            class="group relative overflow-hidden rounded-xl cursor-pointer bg-black/30 [aspect-ratio:16/9] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             @click="openImagePreview(image)"
+            @keydown.enter.prevent="openImagePreview(image)"
+            @keydown.space.prevent="openImagePreview(image)"
           >
             <!-- 图片：容器 aspect-ratio 预留高度消除 CLS；
                  首屏前 4 张立即加载，其余懒加载；srcset 按视口选档 -->
@@ -257,11 +285,11 @@ const closeImagePreview = () => {
               <p class="text-sm text-gray-300 mt-1">{{ image.imageKey }}</p>
             </div>
 
-            <!-- 查看按钮 -->
-            <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <button class="bg-white text-black px-6 py-2 rounded-full font-medium hover:bg-gray-200 transition-all transform scale-95 group-hover:scale-100">
+            <!-- 悬浮提示：纯视觉徽标，不再嵌套可点击按钮，避免交互元素嵌套 -->
+            <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none">
+              <span class="bg-white text-black px-6 py-2 rounded-full font-medium transform scale-95 group-hover:scale-100 transition-transform">
                 查看大图
-              </button>
+              </span>
             </div>
           </div>
         </div>
@@ -320,6 +348,9 @@ const closeImagePreview = () => {
     <!-- 图片预览模态框 -->
     <div
       v-if="selectedImage"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="`壁纸预览：${selectedImage.copyright || selectedImage.imageKey}`"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 animate-fade-in"
       @click="closeImagePreview"
     >

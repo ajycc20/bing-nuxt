@@ -1,18 +1,29 @@
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   avatarUrl: string
   copyright: string
 }>()
+
+// 英雄图是首屏 LCP 元素：在 head 中预加载，让浏览器尽早发起请求，
+// 不与 JS 解析/水合争抢发现时机。图片跨域取自 cn.bing.com，需带 crossorigin。
+useHead(() => ({
+  link: props.avatarUrl
+    ? [{ rel: 'preload', as: 'image', href: props.avatarUrl, crossorigin: '' }]
+    : [],
+}))
 </script>
 
 <template>
-  <div class="relative h-screen w-screen font-serif">
+  <div class="relative h-screen w-full overflow-hidden font-serif">
     <!-- 背景图片 -->
     <div class="absolute inset-0 z-0">
       <img
         v-if="avatarUrl"
         :src="avatarUrl"
-        alt="background"
+        :alt="copyright || 'Bing 每日壁纸'"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
         class="h-full w-full object-cover transition-transform duration-10000 ease-in-out hover:scale-105"
       >
       <!-- 渐变叠加层 -->
