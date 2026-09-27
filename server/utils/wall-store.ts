@@ -14,6 +14,46 @@ function dateToScore(dateKey: string): number {
 }
 
 /**
+ * 取某个时间范围内实际存在数据的日期键（升序）。
+ * 直接走 ZSET 索引，返回的都是有数据的日期，调用方无需再按日历枚举。
+ *
+ * @param minScore 形如 YYYYMMDD 的整数下界（含）
+ * @param maxScore 形如 YYYYMMDD 的整数上界（含）
+ */
+export async function getDateKeysByScoreRange(minScore: number, maxScore: number): Promise<string[]> {
+  return kv.zrange(WALL_INDEX_KEY, minScore, maxScore, { byScore: true })
+}
+
+/**
+ * 按日期键批量取壁纸数据并过滤掉无效项（一次 MGET）。
+ */
+export async function mgetWallImages(dateKeys: string[]): Promise<ImageInfoFull[]> {
+  if (dateKeys.length === 0)
+    return []
+
+  const rows = await kv.mget<(ImageInfoFull | null)[]>(...dateKeys)
+  return rows.filter((item): item is ImageInfoFull => Boolean(item?.urlLink))
+}
+
+/**
+ * 随机取一条壁纸数据：先用 SET 索引取随机日期，再读数据。
+ * 索引中的日期均为有效数据，正常情况下一次命中。
+ *
+ * @param maxAttempts 极端不一致时的重试上限
+ */
+export async function getRandomWallImage(maxAttempts = 3): Promise<ImageInfoFull | null> {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const dateKey = await kv.srandmember(WALL_DATES_KEY)
+    if (typeof dateKey !== 'string')
+      continue
+    const data = (await kv.get(dateKey)) as ImageInfoFull | null
+    if (data?.urlLink)
+      return data
+  }
+  return null
+}
+
+/**
  * 统一写入收口：写入某日壁纸数据，并同步维护索引（ZSET + SET）。
  *
  * - 数据本体不加 TTL，历史数据长期保留；

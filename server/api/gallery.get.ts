@@ -1,6 +1,3 @@
-import { kv } from '@vercel/kv'
-import type { ImageInfoFull } from '~/types'
-
 export default defineEventHandler(async (event) => {
   // 设置 Edge Cache 缓存头，缓存4小时
   setResponseHeaders(event, {
@@ -12,39 +9,14 @@ export default defineEventHandler(async (event) => {
   const year = parseYear(query.year)
   const month = parseMonth(query.month)
 
-  // 生成目标范围（指定月或整年）内的所有日期键
-  const dates = buildDateKeys(year, month)
+  // 从 ZSET 索引取该范围内「实际有数据」的日期键
+  const minScore = month > 0 ? year * 10000 + month * 100 + 1 : year * 10000 + 101
+  const maxScore = month > 0
+    ? year * 10000 + month * 100 + daysInMonth(year, month)
+    : year * 10000 + 1231
 
-  // 一次 MGET 取回，整月/整年均只产生 1 条 Redis 命令
-  const rows = (await kv.mget<ImageInfoFull[]>(...dates)).filter(
-    (item): item is ImageInfoFull => Boolean(item?.urlLink),
-  )
+  const dateKeys = await getDateKeysByScoreRange(minScore, maxScore)
 
-  return rows
+  // 一次 MGET 取回，整条链路固定 2 条 Redis 命令（ZRANGE + MGET）
+  return mgetWallImages(dateKeys)
 })
-
-function buildDateKeys(year: number, month: number): string[] {
-  const keys: string[] = []
-
-  if (month > 0) {
-    const total = daysInMonth(year, month)
-    for (let day = 1; day <= total; day++) {
-      keys.push(formatKey(year, month, day))
-    }
-    return keys
-  }
-
-  for (let m = 1; m <= 12; m++) {
-    const total = daysInMonth(year, m)
-    for (let day = 1; day <= total; day++) {
-      keys.push(formatKey(year, m, day))
-    }
-  }
-  return keys
-}
-
-function formatKey(year: number, month: number, day: number): string {
-  const mm = `${month}`.padStart(2, '0')
-  const dd = `${day}`.padStart(2, '0')
-  return `${year}-${mm}-${dd}`
-}
