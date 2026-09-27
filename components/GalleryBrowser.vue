@@ -1,10 +1,15 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: 'default',
-})
-
 import { ref, computed, watch } from 'vue'
 import type { ImageInfoFull } from '~/types'
+
+// 每页条数
+const PAGE_SIZE = 24
+
+// 路由页码：/gallery/[page]
+const route = useRoute()
+const router = useRouter()
+const rawPage = computed(() => Number(route.params.page))
+const currentPage = computed(() => (Number.isInteger(rawPage.value) && rawPage.value >= 1 ? rawPage.value : 1))
 
 // 筛选状态：年份默认初始化为当前年份，使服务端首屏即可带参直出
 const currentYear = new Date().getFullYear()
@@ -39,7 +44,8 @@ const months = [
 ]
 
 // SSR 首屏直出：setup 顶层 await，数据随 HTML 输出并写入 payload，
-// hydration 时直接复用 payload，无二次请求
+// hydration 时直接复用 payload，无二次请求。
+// key 不含页码：翻页仅前端切片，不触发重新取数。
 const { data: images, pending: loading, error, refresh } = await useAsyncData<ImageInfoFull[]>(
   'gallery',
   () => $fetch<ImageInfoFull[]>('/api/gallery', {
@@ -50,12 +56,28 @@ const { data: images, pending: loading, error, refresh } = await useAsyncData<Im
   }),
 )
 
-// 筛选变化时重新请求（v-model 已更新状态，无需再监听 change 事件）
+// 筛选变化：回到第 1 页并重新请求
 watch([selectedYear, selectedMonth], () => {
   refresh()
+  if (currentPage.value !== 1) {
+    router.replace('/gallery/1')
+  }
 })
 
-// 过滤后的图片
+// 翻页滚动管理：点击分页链接回顶；浏览器前进/后退时不干预，
+// 交给 Nuxt 原生 scrollBehavior 恢复历史滚动位置。
+const isPaging = ref(false)
+const markPaging = () => {
+  isPaging.value = true
+}
+watch(() => route.params.page, () => {
+  if (import.meta.client && isPaging.value) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+  }
+  isPaging.value = false
+})
+
+// 关键字过滤（作用于当前筛选下的全部图片）
 const filteredImages = computed(() => {
   const list = images.value || []
   if (!searchQuery.value) {
@@ -67,6 +89,45 @@ const filteredImages = computed(() => {
     || image.imageKey?.toLowerCase().includes(query),
   )
 })
+
+// 分页
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredImages.value.length / PAGE_SIZE)))
+const safePage = computed(() => Math.min(currentPage.value, totalPages.value))
+const pagedImages = computed(() => {
+  const start = (safePage.value - 1) * PAGE_SIZE
+  return filteredImages.value.slice(start, start + PAGE_SIZE)
+})
+
+// 页码列表（最多显示 7 个，含首尾与当前页相邻）
+const pageNumbers = computed(() => {
+  const total = totalPages.value
+  const current = safePage.value
+  const delta = 1
+  const range: number[] = []
+  const left = Math.max(2, current - delta)
+  const right = Math.min(total - 1, current + delta)
+  range.push(1)
+  for (let p = left; p <= right; p++) {
+    range.push(p)
+  }
+  if (total > 1) {
+    range.push(total)
+  }
+  // 去重并插入省略标记
+  const result: Array<number | 'gap-l' | 'gap-r'> = []
+  let prev = 0
+  for (const p of range) {
+    if (p - prev > 1) {
+      result.push(prev === 0 ? 'gap-l' : 'gap-r')
+    }
+    result.push(p)
+    prev = p
+  }
+  return result
+})
+
+// 稳定 key：优先用日期，其次 imageKey，避免整表重渲染闪烁
+const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) || image.imageKey || image.hsh
 
 // 打开图片预览
 const openImagePreview = (image: ImageInfoFull) => {
@@ -91,20 +152,20 @@ const closeImagePreview = () => {
         <h1 class="text-4xl md:text-5xl font-serif font-bold mb-4 text-white">壁纸画廊</h1>
         <p class="text-lg text-gray-300">探索和下载精美的 Bing 每日壁纸</p>
       </div>
-      
+
       <!-- 筛选区域 -->
       <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-10 border border-white/20 shadow-xl animate-slide-up filter-container">
         <h2 class="text-xl font-serif mb-6 text-white">筛选</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- 年份选择 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium">年份</label>
+            <label class="block text-sm text-gray-300 font-medium" for="gallery-year">年份</label>
             <div class="relative">
               <select
+                id="gallery-year"
                 v-model="selectedYear"
                 class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
               >
-                <option value="">选择年份</option>
                 <option v-for="year in years" :key="year" :value="year">{{ year }}年</option>
               </select>
               <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
@@ -112,16 +173,17 @@ const closeImagePreview = () => {
               </div>
             </div>
           </div>
-          
+
           <!-- 月份选择 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium">月份</label>
+            <label class="block text-sm text-gray-300 font-medium" for="gallery-month">月份</label>
             <div class="relative">
               <select
+                id="gallery-month"
                 v-model="selectedMonth"
                 class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all hover:border-white/30 appearance-none"
               >
-                <option value="">选择月份</option>
+                <option value="">全年</option>
                 <option v-for="month in months" :key="month.value" :value="month.value">{{ month.label }}</option>
               </select>
               <div class="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
@@ -129,13 +191,14 @@ const closeImagePreview = () => {
               </div>
             </div>
           </div>
-          
+
           <!-- 搜索框 -->
           <div class="space-y-2">
-            <label class="block text-sm text-gray-300 font-medium">搜索</label>
+            <label class="block text-sm text-gray-300 font-medium" for="gallery-search">搜索</label>
             <div class="relative">
               <div class="i-material-symbols:search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors" />
               <input
+                id="gallery-search"
                 v-model="searchQuery"
                 type="text"
                 placeholder="搜索壁纸..."
@@ -145,7 +208,7 @@ const closeImagePreview = () => {
           </div>
         </div>
       </div>
-      
+
       <!-- 错误状态 -->
       <div v-if="error" class="text-center py-20 text-red-300 animate-fade-in">
         <div class="i-material-symbols:error-outline w-20 h-20 mx-auto mb-6 opacity-70" />
@@ -163,47 +226,90 @@ const closeImagePreview = () => {
         <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-400 mb-4"></div>
         <p class="text-white text-lg">加载中...</p>
       </div>
-      
-      <!-- 图片网格 -->
-      <div v-else-if="filteredImages.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        <div
-          v-for="(image, index) in filteredImages"
-          :key="index"
-          class="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-fade-in"
-          :style="{ animationDelay: `${index * 0.1}s` }"
-          @click="openImagePreview(image)"
-        >
-          <!-- 图片 -->
-          <img
-            :src="image.urlLink"
-            :alt="image.copyright"
-            class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-            loading="lazy"
+
+      <template v-else>
+        <!-- 图片网格 -->
+        <div v-if="pagedImages.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div
+            v-for="image in pagedImages"
+            :key="imageKeyOf(image)"
+            class="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+            @click="openImagePreview(image)"
           >
-          
-          <!-- 图片信息 -->
-          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white transition-all duration-300 group-hover:bg-gradient-to-t from-black/90 to-transparent">
-            <h3 class="font-medium truncate">{{ image.copyright }}</h3>
-            <p class="text-sm text-gray-300 mt-1">{{ image.imageKey }}</p>
-          </div>
-          
-          <!-- 查看按钮 -->
-          <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <button class="bg-white text-black px-6 py-2 rounded-full font-medium hover:bg-gray-200 transition-all transform scale-95 group-hover:scale-100">
-              查看大图
-            </button>
+            <!-- 图片 -->
+            <img
+              :src="image.urlLink"
+              :alt="image.copyright"
+              class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            >
+
+            <!-- 图片信息 -->
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white transition-all duration-300 group-hover:bg-gradient-to-t from-black/90 to-transparent">
+              <h3 class="font-medium truncate">{{ image.copyright }}</h3>
+              <p class="text-sm text-gray-300 mt-1">{{ image.imageKey }}</p>
+            </div>
+
+            <!-- 查看按钮 -->
+            <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <button class="bg-white text-black px-6 py-2 rounded-full font-medium hover:bg-gray-200 transition-all transform scale-95 group-hover:scale-100">
+                查看大图
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-      
-      <!-- 空状态 -->
-      <div v-else class="text-center py-20 text-gray-400 animate-fade-in">
-        <div class="i-material-symbols:photo w-20 h-20 mx-auto mb-6 opacity-50" />
-        <p class="text-xl">暂无壁纸数据</p>
-        <p class="mt-2">请尝试选择不同的年份和月份</p>
-      </div>
+
+        <!-- 空状态 -->
+        <div v-else class="text-center py-20 text-gray-400 animate-fade-in">
+          <div class="i-material-symbols:photo w-20 h-20 mx-auto mb-6 opacity-50" />
+          <p class="text-xl">暂无壁纸数据</p>
+          <p class="mt-2">请尝试选择不同的年份和月份</p>
+        </div>
+
+        <!-- 分页 -->
+        <nav
+          v-if="totalPages > 1"
+          class="mt-12 flex items-center justify-center gap-2 flex-wrap"
+          aria-label="画廊分页"
+        >
+          <NuxtLink
+            :to="`/gallery/${Math.max(1, safePage - 1)}`"
+            class="px-3 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors disabled-link"
+            :class="{ 'pointer-events-none opacity-40': safePage === 1 }"
+            aria-label="上一页"
+            @click="markPaging"
+          >
+            <div class="i-material-symbols:chevron-left w-5 h-5" />
+          </NuxtLink>
+
+          <template v-for="item in pageNumbers" :key="String(item)">
+            <span v-if="item === 'gap-l' || item === 'gap-r'" class="px-2 text-gray-400">…</span>
+            <NuxtLink
+              v-else
+              :to="`/gallery/${item}`"
+              class="min-w-10 h-10 px-3 inline-flex items-center justify-center rounded-lg transition-colors"
+              :class="item === safePage
+                ? 'bg-blue-500 text-white font-medium'
+                : 'bg-white/10 text-white hover:bg-white/20'"
+              @click="markPaging"
+            >
+              {{ item }}
+            </NuxtLink>
+          </template>
+
+          <NuxtLink
+            :to="`/gallery/${Math.min(totalPages, safePage + 1)}`"
+            class="px-3 py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
+            :class="{ 'pointer-events-none opacity-40': safePage === totalPages }"
+            aria-label="下一页"
+            @click="markPaging"
+          >
+            <div class="i-material-symbols:chevron-right w-5 h-5" />
+          </NuxtLink>
+        </nav>
+      </template>
     </div>
-    
+
     <!-- 图片预览模态框 -->
     <div
       v-if="selectedImage"
@@ -214,11 +320,12 @@ const closeImagePreview = () => {
         <!-- 关闭按钮 -->
         <button
           class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full w-12 h-12 flex items-center justify-center text-white hover:bg-white/30 transition-colors z-10 transform hover:scale-110"
+          aria-label="关闭预览"
           @click="closeImagePreview"
         >
           <div class="i-material-symbols:close w-6 h-6" />
         </button>
-        
+
         <!-- 图片 -->
         <div class="relative">
           <img
@@ -227,12 +334,12 @@ const closeImagePreview = () => {
             class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
           >
         </div>
-        
+
         <!-- 图片信息 -->
         <div class="mt-6 text-white bg-black/30 backdrop-blur-sm rounded-xl p-6 border border-white/10">
           <h3 class="text-xl font-medium mb-2">{{ selectedImage.copyright }}</h3>
           <p class="text-gray-300 mb-4">{{ selectedImage.imageKey }}</p>
-          
+
           <!-- 操作按钮 -->
           <div class="flex flex-wrap gap-4">
             <a
@@ -333,4 +440,3 @@ input:focus {
   transform: translateY(-1px);
 }
 </style>
-

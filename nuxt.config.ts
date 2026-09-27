@@ -22,6 +22,10 @@ export default defineNuxtConfig({
   // 用 allowQuery 显式声明参与缓存键的参数，未声明的查询串不产生额外缓存副本。
   nitro: {
     routeRules: {
+      // /gallery 统一收口到第 1 页，保证分页地址唯一
+      '/gallery': {
+        redirect: '/gallery/1',
+      },
       '/api/gallery': {
         isr: { expiration: 60, allowQuery: ['year', 'month'] },
       },
