@@ -11,3 +11,7 @@ dist
 .vercel
 *.tsbuildinfo
 .vscode
+
+# 本地方案报告与分享资源（非代码交付）
+bing-nuxt-optimization-plan/
+.trae-html-share-packages/
