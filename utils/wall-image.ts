@@ -42,6 +42,13 @@ export function getPreviewSrc(image: ImageInfoFull): string {
   return image.UHDUrlLink || image.urlLink
 }
 
+// 社交分享图配图：固定用 1920x1080 全尺寸（约 200-500KB）。
+// UHD 原图可达 5MB，og 渲染器服务端拉取大图既慢又可能触发尺寸上限，
+// 分享场景 1200px 宽的画布用 1080p 源图已足够清晰。
+export function getOgImageSrc(image: ImageInfoFull): string {
+  return image.urlLink
+}
+
 /**
  * 运行时判断一个值是否为非空字符串。
  * KV 中可能存在历史脏数据或缺字段，TS 类型无法在运行时保证结构，需显式校验。

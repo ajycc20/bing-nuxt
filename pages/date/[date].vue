@@ -33,6 +33,9 @@ const nextDateKey = computed(() => data.value?.nextDateKey ?? null)
 // 主图：优先 UHD，缺失时退回全尺寸
 const previewSrc = computed(() => (image.value ? getPreviewSrc(image.value) : ''))
 
+// og 分享图固定用 1080p 全尺寸，避免拉取 5MB 的 UHD 原图
+const ogImageSrc = computed(() => (image.value ? getOgImageSrc(image.value) : ''))
+
 // 中文日期展示：2024年3月15日
 const displayDate = computed(() => {
   const date = new Date(`${dateKey.value}T00:00:00`)
@@ -48,8 +51,18 @@ const pageDescription = computed(() => `Bing 每日壁纸 ${displayDate.value}�
 const { canonical } = useSiteSeo({
   title: pageTitle,
   description: pageDescription,
-  image: previewSrc,
   type: 'article',
+})
+
+// 社交分享图：复用 SSR 已取到的当日主图与标题，defineOgImage 自动注入
+// og:image / twitter:image（故 useSiteSeo 不再传 image，避免重复标签）。
+// 同首页：SSR 顶层 await 后数据已就绪，直接取值传入，props 随 URL 编码
+defineOgImage('Detail.takumi', {
+  imageSrc: ogImageSrc.value,
+  title: pageTitle.value,
+  dateLabel: displayDate.value,
+}, {
+  cacheMaxAgeSeconds: 86400,
 })
 
 // JSON-LD：CollectionPage 承载 ImageObject，供 Rich Results 校验
