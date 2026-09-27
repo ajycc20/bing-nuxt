@@ -41,3 +41,40 @@ export const GALLERY_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw,
 export function getPreviewSrc(image: ImageInfoFull): string {
   return image.UHDUrlLink || image.urlLink
 }
+
+/**
+ * 运行时判断一个值是否为非空字符串。
+ * KV 中可能存在历史脏数据或缺字段，TS 类型无法在运行时保证结构，需显式校验。
+ */
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+/**
+ * 校验并归一化一条壁纸数据。
+ *
+ * - `urlLink` 是图片能否展示的唯一硬指标，缺失或非字符串即判定为无效数据，返回 null；
+ * - 其余展示字段缺失时补空串兜底，避免模板读取到 undefined。
+ *
+ * 客户端与 SSR 均可使用（不依赖任何浏览器/服务端专有 API）。
+ */
+export function normalizeWallImage(input: unknown): ImageInfoFull | null {
+  if (typeof input !== 'object' || input === null) {
+    return null
+  }
+  const raw = input as Record<string, unknown>
+  if (!isNonEmptyString(raw.urlLink)) {
+    return null
+  }
+
+  const str = (value: unknown): string => (isNonEmptyString(value) ? value : '')
+
+  return {
+    ...(raw as Partial<ImageInfoFull>),
+    urlLink: raw.urlLink,
+    UHDUrlLink: str(raw.UHDUrlLink),
+    copyright: str(raw.copyright),
+    title: str(raw.title),
+    imageKey: str(raw.imageKey),
+  } as ImageInfoFull
+}
