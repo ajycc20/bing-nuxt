@@ -85,8 +85,22 @@ useSeoMeta({
         >
       </div>
 
-      <!-- 操作区：下载能力将在 T4.2 落到详情页 -->
+      <!-- 操作区：下载走 /download 代理（302 到 Bing CDN，带规范文件名） -->
       <div class="mt-6 flex flex-wrap gap-4 items-center justify-center">
+        <a
+          :href="`/download/${dateKey}`"
+          class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
+        >
+          <div class="i-material-symbols:desktop-windows h-5 w-5" />
+          下载横版 UHD
+        </a>
+        <a
+          :href="`/download/${dateKey}?orientation=portrait`"
+          class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
+        >
+          <div class="i-material-symbols:smartphone h-5 w-5" />
+          下载竖版
+        </a>
         <a
           v-if="image"
           :href="getPreviewSrc(image)"
