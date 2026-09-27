@@ -10,6 +10,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'zh-CN' },
       title: 'Bing 每日壁纸',
+      // RSS 订阅发现：浏览器 / 阅读器可在任意页面感知到 /feed.xml
+      link: [
+        { rel: 'alternate', type: 'application/rss+xml', title: 'Bing 每日壁纸', href: '/feed.xml' },
+      ],
     },
   },
 

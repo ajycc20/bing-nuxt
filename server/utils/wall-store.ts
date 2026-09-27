@@ -82,6 +82,22 @@ export async function getAdjacentDateKeys(dateKey: string): Promise<{
 }
 
 /**
+ * 取索引中最新的若干条壁纸（RSS / 聚合场景）：
+ * ZREVRANGE 按排名倒序取日期键（1 命令）+ MGET 批量读数据（1 命令），固定 2 条命令。
+ * 返回结果按日期从新到旧，已过滤无效数据。
+ */
+export async function getRecentWallImages(limit: number): Promise<ImageInfoFull[]> {
+  if (limit <= 0)
+    return []
+
+  const dateKeys = await kv.zrange<string[]>(WALL_INDEX_KEY, 0, limit - 1, { rev: true })
+  const images = await mgetWallImages(dateKeys)
+
+  // mgetWallImages 不保证原顺序，按日期键重新降序排齐
+  return images.sort((a, b) => (a.imageKey! < b.imageKey! ? 1 : -1))
+}
+
+/**
  * 随机取一条壁纸数据：先用 SET 索引取随机日期，再读数据。
  * 索引中的日期均为有效数据，正常情况下一次命中。
  *
