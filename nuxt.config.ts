@@ -10,10 +10,11 @@ export default defineNuxtConfig({
   },
 
   devtools: {
-    enabled: true,
+    // 仅本地开发启用，生产环境关闭以减少注入体积与信息暴露
+    enabled: process.env.NODE_ENV === 'development',
 
     timeline: {
-      enabled: true,
+      enabled: process.env.NODE_ENV === 'development',
     },
   },
 

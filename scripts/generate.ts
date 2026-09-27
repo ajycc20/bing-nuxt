@@ -41,6 +41,7 @@ async function start(): Promise<void> {
   }
   catch (error) {
     console.error('Error in start function:', error)
+    process.exitCode = 1
   }
 }
 
@@ -51,7 +52,6 @@ async function start(): Promise<void> {
 async function getCurrentRenderText({ todayDate, todayImageData, baseImageText, rendererImage }: BaseImageReadmeData): Promise<string> {
   const { currentDate, previousDate } = getTodayAndYesterdayDate('YYYY-MM')
   let currentRenderText
-  console.log(currentDate, previousDate, todayDate, 'currentDate, previousDate, todayDate')
   if (currentDate !== previousDate) {
     await createArchivedFile(`docs/${previousDate}.md`, baseImageText)
 

@@ -1,45 +1,50 @@
 import { kv } from '@vercel/kv'
-import type { ImageInfoFull, ObjType } from '~/types'
-import { formatDate } from '~/utils/date'
+import type { ImageInfoFull } from '~/types'
 
 export default defineEventHandler(async (event) => {
   // 设置 Edge Cache 缓存头，缓存4小时
   setResponseHeaders(event, {
     'Cache-Control': 's-maxage=14400, stale-while-revalidate=1800',
-    'Vercel-CDN-Cache-Control': 's-maxage=14400'
+    'Vercel-CDN-Cache-Control': 's-maxage=14400',
   })
 
-  const query = getQuery(event) as unknown as ObjType
-  const year = query.year as string
-  const month = query.month as string
+  const query = getQuery(event)
+  const year = parseYear(query.year)
+  const month = parseMonth(query.month)
 
-  // 生成指定年份和月份的所有日期
-  const dates: string[] = []
-  if (year && month) {
-    const daysInMonth = new Date(parseInt(year), parseInt(month), 0).getDate()
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dateStr = `${year}-${month.padStart(2, '0')}-${day.toString().padStart(2, '0')}`
-      dates.push(dateStr)
-    }
-  } else if (year) {
-    // 如果只提供了年份，生成该年份的所有月份
-    for (let month = 1; month <= 12; month++) {
-      const daysInMonth = new Date(parseInt(year), month, 0).getDate()
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`
-        dates.push(dateStr)
-      }
-    }
-  }
+  // 生成目标范围（指定月或整年）内的所有日期键
+  const dates = buildDateKeys(year, month)
 
-  // 从KV中获取所有日期的壁纸数据
-  const images: ImageInfoFull[] = []
-  for (const date of dates) {
-    const imageData = (await kv.get(date)) as ImageInfoFull
-    if (imageData && imageData.urlLink) {
-      images.push(imageData)
-    }
-  }
+  // 一次 MGET 取回，整月/整年均只产生 1 条 Redis 命令
+  const rows = (await kv.mget<ImageInfoFull[]>(...dates)).filter(
+    (item): item is ImageInfoFull => Boolean(item?.urlLink),
+  )
 
-  return images
+  return rows
 })
+
+function buildDateKeys(year: number, month: number): string[] {
+  const keys: string[] = []
+
+  if (month > 0) {
+    const total = daysInMonth(year, month)
+    for (let day = 1; day <= total; day++) {
+      keys.push(formatKey(year, month, day))
+    }
+    return keys
+  }
+
+  for (let m = 1; m <= 12; m++) {
+    const total = daysInMonth(year, m)
+    for (let day = 1; day <= total; day++) {
+      keys.push(formatKey(year, m, day))
+    }
+  }
+  return keys
+}
+
+function formatKey(year: number, month: number, day: number): string {
+  const mm = `${month}`.padStart(2, '0')
+  const dd = `${day}`.padStart(2, '0')
+  return `${year}-${mm}-${dd}`
+}
