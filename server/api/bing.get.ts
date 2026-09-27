@@ -41,10 +41,11 @@ export default defineEventHandler(async (event) => {
   try {
     const imageInfoFull = await fetchTodayImage(currentDate)
 
-    // 数据与昨日一致则不写入，直到获取到新数据
+    // 数据与昨日一致则不写入，直到获取到新数据；
+    // 写入统一收口到 saveWallImage，同步维护 ZSET/SET 索引
     const yesterDayData = (await kv.get(previousDate)) as ImageInfoFull | null
     if (imageInfoFull.urlLink !== yesterDayData?.urlLink)
-      await kv.set(currentDate, imageInfoFull)
+      await saveWallImage(currentDate, imageInfoFull)
 
     return imageInfoFull
   }
