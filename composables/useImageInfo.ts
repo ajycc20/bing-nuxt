@@ -1,34 +1,14 @@
 interface UseImageInfoOptions {
   api: string
   key?: string
-  useCache?: boolean
 }
 
+// 首页数据获取：SSR 直出当日壁纸，客户端复用 payload。
+// 数据结构的兜底与容错在 T2.5 统一处理。
 export function useImageInfo(options: UseImageInfoOptions) {
-  const { api, useCache = false } = options
-
-  const getCachedImage = () => {
-    if (process.client) {
-      const cached = localStorage.getItem('preloadedImage')
-      if (cached) {
-        return JSON.parse(cached)
-      }
-    }
-    return null
-  }
-
-  const {
-    data,
-    refresh,
-  } = useFetch(api, {
+  const { data, refresh } = useFetch(options.api, {
     key: options.key,
     default: () => ({ urlLink: '', copyright: '' }),
-    transform: (response) => {
-      if (useCache && getCachedImage()) {
-        return getCachedImage()
-      }
-      return response
-    },
   })
 
   const avatarUrl = computed(() => data.value?.urlLink || '')

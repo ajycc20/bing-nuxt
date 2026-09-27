@@ -38,14 +38,16 @@ defineProps<{
         </div>
       </div>
 
-      <!-- 底部操作按钮 -->
-      <div class="absolute bottom-24 left-0 right-0 flex justify-center animate-slide-up-delay">
-        <NuxtLink
-          to="/gallery"
-          class="px-8 py-3 bg-white/20 backdrop-blur-sm rounded-full border border-white/30 text-white font-medium transition-all duration-300 hover:bg-white/30 hover:scale-105 hover:shadow-lg"
-        >
-          浏览画廊
-        </NuxtLink>
+      <!-- 底部操作按钮：默认"浏览画廊"，页面可通过 actions 插槽追加自定义操作 -->
+      <div class="absolute bottom-24 left-0 right-0 flex justify-center gap-4 animate-slide-up-delay">
+        <slot name="actions">
+          <NuxtLink
+            to="/gallery"
+            class="px-8 py-3 bg-white/20 backdrop-blur-sm rounded-full border border-white/30 text-white font-medium transition-all duration-300 hover:bg-white/30 hover:scale-105 hover:shadow-lg"
+          >
+            浏览画廊
+          </NuxtLink>
+        </slot>
       </div>
     </div>
   </div>
