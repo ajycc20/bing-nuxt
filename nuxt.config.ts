@@ -56,6 +56,10 @@ export default defineNuxtConfig({
       // CDN 命中时 0 条 KV 命令
       '/api/date/**': { isr: 86400 },
       '/date/**': { isr: 86400 },
+      // 月历：每个月份路径独立、单命令聚合，接口与页面均 ISR 一天；
+      // /calendar 入口即时 302 到当月，不做缓存
+      '/api/calendar/**': { isr: 86400 },
+      '/calendar/**': { isr: 86400 },
       // 下载代理只产生 302，按 orientation 区分缓存键，ISR 一天
       '/download/**': { isr: { expiration: 86400, allowQuery: ['orientation'] } },
       // 随机接口不做 ISR：每次都应给出不同结果，避免缓存命中导致重复

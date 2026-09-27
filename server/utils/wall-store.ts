@@ -90,6 +90,16 @@ export async function getAllDateKeys(): Promise<string[]> {
 }
 
 /**
+ * 取某月实际有数据的日期键（升序），供月历视图使用。
+ * 单条 ZRANGEBYSCORE 命令；只返回有图日，前端按自然日渲染时缺图日自然留空。
+ */
+export async function getDateKeysByMonth(year: number, month: number): Promise<string[]> {
+  const minScore = year * 10000 + month * 100 + 1
+  const maxScore = year * 10000 + month * 100 + new Date(year, month, 0).getDate()
+  return kv.zrange<string[]>(WALL_INDEX_KEY, minScore, maxScore, { byScore: true })
+}
+
+/**
  * 取索引中最新的若干条壁纸（RSS / 聚合场景）：
  * ZREVRANGE 按排名倒序取日期键（1 命令）+ MGET 批量读数据（1 命令），固定 2 条命令。
  * 返回结果按日期从新到旧，已过滤无效数据。

@@ -111,3 +111,29 @@ export function isValidDateKey(value: unknown, now: Date = new Date()): value is
 export function daysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate()
 }
+
+/**
+ * 严格判定一个值是否为合法、未晚于本月且不早于支持下限的月份键（YYYY-MM）。
+ * 供月历接口「非法即 404」语义使用；合法但无数据的月份仅返回空数组。
+ *
+ * 按 UTC 月末时刻比较：日期键本身没有时区语义，且服务器运行时区不固定，
+ * 若用本地月初比较，在月初前后会把当月误判为未来月。
+ */
+export function isValidMonthKey(value: unknown, now: Date = new Date()): value is string {
+  const raw = typeof value === 'string' ? value.trim() : ''
+  const match = /^(\d{4})-(\d{2})$/.exec(raw)
+  if (!match)
+    return false
+
+  const year = Number(match[1])
+  const month = Number(match[2])
+  if (month < 1 || month > 12)
+    return false
+  if (year < MIN_YEAR)
+    return false
+
+  // 与当前 UTC 年月比较：日期键本身无时区语义，不依赖服务器运行时区
+  const currentYear = now.getUTCFullYear()
+  const currentMonth = now.getUTCMonth() + 1
+  return year < currentYear || (year === currentYear && month <= currentMonth)
+}

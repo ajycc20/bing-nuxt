@@ -7,22 +7,27 @@ export interface NavigationItem {
 export const navigationItems: NavigationItem[] = [
   {
     to: '/',
-    name: 'Home',
+    name: '首页',
     icon: 'i-material-symbols:home',
   },
   {
     to: '/random',
-    name: 'Random',
+    name: '随机',
     icon: 'i-material-symbols:shuffle',
   },
   {
     to: '/gallery',
-    name: 'Gallery',
+    name: '画廊',
     icon: 'i-material-symbols:grid-on',
   },
   {
+    to: '/calendar',
+    name: '月历',
+    icon: 'i-material-symbols:calendar-month',
+  },
+  {
     to: '/about',
-    name: 'About',
+    name: '关于',
     icon: 'i-material-symbols:info',
   },
 ]
