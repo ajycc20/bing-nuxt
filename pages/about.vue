@@ -1,3 +1,14 @@
+<script setup lang="ts">
+definePageMeta({
+  layout: 'default',
+})
+
+useSiteSeo({
+  title: '关于',
+  description: '关于 Bing 每日壁纸项目与作者 ajycc20，一个使用 Nuxt 4 构建的高清壁纸归档站点。',
+})
+</script>
+
 <template>
   <div class="px-4 py-20 flex flex-col min-h-screen items-center justify-center from-black/80 to-black/90 bg-gradient-to-b">
     <div class="p-8 border border-white/20 rounded-2xl bg-white/10 max-w-md w-full shadow-xl animate-fade-in backdrop-blur-sm">

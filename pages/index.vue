@@ -4,9 +4,15 @@ definePageMeta({
   prerender: true,
 })
 
-const { avatarUrl, copyright, error, pending, refresh } = useImageInfo({
+const { image, avatarUrl, copyright, error, pending, refresh } = useImageInfo({
   api: '/api/bing',
   key: 'homeImage',
+})
+
+useSiteSeo({
+  title: '',
+  description: computed(() => (copyright.value ? `今日 Bing 每日壁纸：${copyright.value}` : '')),
+  image: computed(() => image.value ? getPreviewSrc(image.value) : ''),
 })
 
 async function retry() {

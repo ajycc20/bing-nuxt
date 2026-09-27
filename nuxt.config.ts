@@ -2,6 +2,15 @@
 import process from 'node:process'
 
 export default defineNuxtConfig({
+  // 生产域名（canonical / sitemap / robots）：
+  // 构建期读 SITE_URL；部署后可用 NUXT_PUBLIC_SITE_URL 运行时覆盖而无需重新构建；
+  // 两者都未设置时回退请求 origin，本地与预览环境自洽。
+  runtimeConfig: {
+    public: {
+      siteUrl: process.env.SITE_URL || '',
+    },
+  },
+
   modules: ['@vueuse/nuxt', '@unocss/nuxt', '@nuxt/icon'],
   css: ['@unocss/reset/tailwind.css', '~/assets/css/main.css'],
 

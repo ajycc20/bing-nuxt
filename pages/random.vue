@@ -11,6 +11,14 @@ const { data } = await useFetch<ImageInfoFull>('/api/random', {
   key: 'randomImage',
 })
 
+// 随机结果不稳定，禁止搜索引擎收录，避免与详情页重复内容竞争
+useSiteSeo({
+  title: '随机壁纸',
+  description: '随机探索一条 Bing 每日壁纸。',
+  image: computed(() => data.value ? getPreviewSrc(data.value) : ''),
+  noindex: true,
+})
+
 // 客户端"预取一张、点击即换"
 const { switching, nextImage } = useRandomPrefetch(data)
 </script>

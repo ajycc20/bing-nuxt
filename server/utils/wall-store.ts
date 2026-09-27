@@ -82,6 +82,14 @@ export async function getAdjacentDateKeys(dateKey: string): Promise<{
 }
 
 /**
+ * 取索引中全部日期键（升序），供站点地图一次性导出。
+ * 单条 ZRANGE 命令；仅日期键、无数据本体，约两千余 member 开销可控。
+ */
+export async function getAllDateKeys(): Promise<string[]> {
+  return kv.zrange<string[]>(WALL_INDEX_KEY, 0, -1)
+}
+
+/**
  * 取索引中最新的若干条壁纸（RSS / 聚合场景）：
  * ZREVRANGE 按排名倒序取日期键（1 命令）+ MGET 批量读数据（1 命令），固定 2 条命令。
  * 返回结果按日期从新到旧，已过滤无效数据。

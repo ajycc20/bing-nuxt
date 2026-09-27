@@ -41,22 +41,37 @@ const displayDate = computed(() => {
   return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
 })
 
-// SEO：标题 / 描述 / 社交卡片
-const pageTitle = computed(() => `${image.value?.copyright || dateKey.value} - Bing 每日壁纸`)
+// SEO：标题 / 描述 / 社交卡片 / canonical 统一收口
+const pageTitle = computed(() => image.value?.copyright || dateKey.value)
 const pageDescription = computed(() => `Bing 每日壁纸 ${displayDate.value}：${image.value?.copyright || ''}`)
 
-useSeoMeta({
+const { canonical } = useSiteSeo({
   title: pageTitle,
   description: pageDescription,
-  ogTitle: pageTitle,
-  ogDescription: pageDescription,
-  ogType: 'article',
-  ogImage: previewSrc,
-  twitterCard: 'summary_large_image',
-  twitterTitle: pageTitle,
-  twitterDescription: pageDescription,
-  twitterImage: previewSrc,
+  image: previewSrc,
+  type: 'article',
 })
+
+// JSON-LD：CollectionPage 承载 ImageObject，供 Rich Results 校验
+const jsonLd = computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  'name': pageTitle.value,
+  'description': pageDescription.value,
+  'url': canonical.value,
+  'inLanguage': 'zh-CN',
+  'mainEntity': {
+    '@type': 'ImageObject',
+    'name': image.value?.copyright || dateKey.value,
+    'caption': image.value?.title || '',
+    'contentUrl': previewSrc.value,
+    'uploadDate': dateKey.value,
+  },
+}))
+
+useHead(() => ({
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(jsonLd.value) }],
+}))
 </script>
 
 <template>
