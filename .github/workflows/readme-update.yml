@@ -1,0 +1,51 @@
+# 每日壁纸 README 更新工作流
+#
+# 由原先 custom-trigger.yml 与 update-readme.yml 两个 95% 重复的工作流合并而来：
+# - schedule：每日 UTC 08:00（北京时间 16:00）自动执行
+# - workflow_dispatch：可在 Actions 页面手动触发
+name: README 更新
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+# 最小权限：默认只读，仅在需要提交推送的 update-readme 任务内单独放开写权限。
+permissions:
+  contents: read
+
+jobs:
+  update-readme:
+    name: 更新 README 与归档
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 启用 pnpm
+        run: corepack enable
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖（冻结锁文件，保证 CI 可复现）
+        run: pnpm install --frozen-lockfile
+
+      - name: 更新 README.md
+        run: pnpm run initdesc
+
+      - name: 提交并推送
+        run: |-
+          git config --global user.email "ajycc20@qq.com"
+          git config --global user.name "ajycc20"
+          git add .
+          git commit -m "docs: 自动更新 README 壁纸归档" --no-verify || exit 0
+          git push
