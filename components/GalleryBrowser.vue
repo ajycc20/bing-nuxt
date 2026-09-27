@@ -5,6 +5,9 @@ import type { ImageInfoFull } from '~/types'
 // 每页条数
 const PAGE_SIZE = 24
 
+// 首屏立即加载的图片数（桌面端首行 4 张），其余懒加载
+const EAGER_IMAGE_COUNT = 4
+
 // 路由页码：/gallery/[page]
 const route = useRoute()
 const router = useRouter()
@@ -231,17 +234,21 @@ const closeImagePreview = () => {
         <!-- 图片网格 -->
         <div v-if="pagedImages.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           <div
-            v-for="image in pagedImages"
+            v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
-            class="group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+            class="group relative overflow-hidden rounded-xl cursor-pointer bg-black/30 [aspect-ratio:16/9] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
             @click="openImagePreview(image)"
           >
-            <!-- 图片 -->
+            <!-- 图片：容器 aspect-ratio 预留高度消除 CLS；
+                 首屏前 4 张立即加载，其余懒加载；srcset 按视口选档 -->
             <img
               :src="image.urlLink"
+              :srcset="getGallerySrcSet(image)"
+              :sizes="GALLERY_SIZES"
               :alt="image.copyright"
-              class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-              loading="lazy"
+              :loading="index < EAGER_IMAGE_COUNT ? 'eager' : 'lazy'"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             >
 
             <!-- 图片信息 -->
@@ -326,11 +333,12 @@ const closeImagePreview = () => {
           <div class="i-material-symbols:close w-6 h-6" />
         </button>
 
-        <!-- 图片 -->
+        <!-- 图片：优先 UHD 超分版，缺失时工具函数内部退回全尺寸 -->
         <div class="relative">
           <img
-            :src="selectedImage.urlLink"
+            :src="getPreviewSrc(selectedImage)"
             :alt="selectedImage.copyright"
+            decoding="async"
             class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
           >
         </div>
@@ -343,7 +351,7 @@ const closeImagePreview = () => {
           <!-- 操作按钮 -->
           <div class="flex flex-wrap gap-4">
             <a
-              :href="selectedImage.urlLink"
+              :href="getPreviewSrc(selectedImage)"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
@@ -352,7 +360,7 @@ const closeImagePreview = () => {
               下载壁纸
             </a>
             <a
-              :href="selectedImage.urlLink"
+              :href="getPreviewSrc(selectedImage)"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-all transform hover:scale-105"
