@@ -85,6 +85,29 @@ export function parseDateKey(value: unknown, now: Date = new Date()): string {
   return raw
 }
 
+/**
+ * 严格判定一个值是否为合法、未晚于今天且不早于支持下限的日期键。
+ * 与 parseDateKey 不同，本函数不抛错，供「非法即 404」语义的路由复用。
+ */
+export function isValidDateKey(value: unknown, now: Date = new Date()): value is string {
+  const raw = typeof value === 'string' ? value.trim() : ''
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw)
+  if (!match)
+    return false
+
+  const [, y, m, d] = match
+  const year = Number(y)
+  const month = Number(m)
+  const day = Number(d)
+
+  if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month))
+    return false
+  if (year < MIN_YEAR)
+    return false
+
+  return new Date(year, month - 1, day).getTime() <= now.getTime()
+}
+
 export function daysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate()
 }

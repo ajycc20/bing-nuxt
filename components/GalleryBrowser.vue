@@ -18,7 +18,6 @@ const currentPage = computed(() => (Number.isInteger(rawPage.value) && rawPage.v
 const currentYear = new Date().getFullYear()
 const selectedYear = ref(currentYear.toString())
 const selectedMonth = ref('')
-const selectedImage = ref<ImageInfoFull | null>(null)
 const searchQuery = ref('')
 
 // 生成年份选项（从2020到当前年份）
@@ -131,43 +130,6 @@ const pageNumbers = computed(() => {
 
 // 稳定 key：优先用日期，其次 imageKey，避免整表重渲染闪烁
 const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) || image.imageKey || image.hsh
-
-// 打开图片预览
-function openImagePreview(image: ImageInfoFull) {
-  selectedImage.value = image
-  // 禁用背景滚动
-  document.body.style.overflow = 'hidden'
-}
-
-// 关闭图片预览
-function closeImagePreview() {
-  selectedImage.value = null
-  // 启用背景滚动
-  document.body.style.overflow = 'auto'
-}
-
-// Esc 关闭预览：模态框打开期间监听，关闭即移除。
-// 聚焦弹窗本身，保证屏幕阅读器进入对话框上下文。
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    closeImagePreview()
-  }
-}
-
-watch(selectedImage, (image) => {
-  if (import.meta.client) {
-    if (image) {
-      window.addEventListener('keydown', handleKeydown)
-    }
-    else {
-      window.removeEventListener('keydown', handleKeydown)
-    }
-  }
-})
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', handleKeydown)
-})
 </script>
 
 <template>
@@ -270,18 +232,15 @@ onBeforeUnmount(() => {
       </div>
 
       <template v-else>
-        <!-- 图片网格 -->
+        <!-- 图片网格：卡片为真实链接，指向历史详情页，
+             中键/右键新标签页打开与搜索引擎抓取均可正常工作 -->
         <div v-if="pagedImages.length > 0" class="gap-6 grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2">
-          <div
+          <NuxtLink
             v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
-            role="button"
-            tabindex="0"
-            :aria-label="`查看大图：${image.copyright || image.imageKey}`"
-            class="group rounded-xl bg-black/30 cursor-pointer transition-all duration-300 [aspect-ratio:16/9] relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black hover:shadow-2xl hover:-translate-y-1"
-            @click="openImagePreview(image)"
-            @keydown.enter.prevent="openImagePreview(image)"
-            @keydown.space.prevent="openImagePreview(image)"
+            :to="`/date/${image.imageKey}`"
+            :aria-label="`查看详情：${image.copyright || image.imageKey}`"
+            class="group rounded-xl bg-black/30 block cursor-pointer transition-all duration-300 [aspect-ratio:16/9] relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black hover:shadow-2xl hover:-translate-y-1"
           >
             <!-- 图片：容器 aspect-ratio 预留高度消除 CLS；
                  首屏前 4 张立即加载，其余懒加载；srcset 按视口选档 -->
@@ -296,7 +255,7 @@ onBeforeUnmount(() => {
             >
 
             <!-- 图片信息 -->
-            <div class="text-white p-4 transition-all duration-300 bottom-0 left-0 right-0 absolute from-black/80 from-black/90 to-transparent to-transparent bg-gradient-to-t group-hover:bg-gradient-to-t">
+            <div class="text-white p-4 transition-all duration-300 bottom-0 left-0 right-0 absolute from-black/90 to-transparent bg-gradient-to-t">
               <h3 class="font-medium truncate">
                 {{ image.copyright }}
               </h3>
@@ -305,13 +264,13 @@ onBeforeUnmount(() => {
               </p>
             </div>
 
-            <!-- 悬浮提示：纯视觉徽标，不再嵌套可点击按钮，避免交互元素嵌套 -->
-            <div class="bg-black/50 opacity-0 flex pointer-events-none transition-opacity duration-300 items-center inset-0 justify-center absolute group-focus-within:opacity-100 group-hover:opacity-100">
+            <!-- 悬浮提示：纯视觉徽标 -->
+            <div class="bg-black/50 opacity-0 flex pointer-events-none transition-opacity duration-300 items-center inset-0 justify-center absolute group-hover:opacity-100">
               <span class="text-black font-medium px-6 py-2 rounded-full bg-white scale-95 transform transition-transform group-hover:scale-100">
-                查看大图
+                查看详情
               </span>
             </div>
-          </div>
+          </NuxtLink>
         </div>
 
         <!-- 空状态 -->
@@ -367,69 +326,6 @@ onBeforeUnmount(() => {
           </NuxtLink>
         </nav>
       </template>
-    </div>
-
-    <!-- 图片预览模态框 -->
-    <div
-      v-if="selectedImage"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="`壁纸预览：${selectedImage.copyright || selectedImage.imageKey}`"
-      class="p-4 bg-black/95 flex items-center inset-0 justify-center fixed z-50 animate-fade-in"
-      @click="closeImagePreview"
-    >
-      <div class="max-h-[90vh] max-w-5xl w-full relative" @click.stop>
-        <!-- 关闭按钮 -->
-        <button
-          class="text-white rounded-full bg-white/20 flex h-12 w-12 transform transition-colors items-center right-4 top-4 justify-center absolute z-10 backdrop-blur-sm hover:bg-white/30 hover:scale-110"
-          aria-label="关闭预览"
-          @click="closeImagePreview"
-        >
-          <div class="i-material-symbols:close h-6 w-6" />
-        </button>
-
-        <!-- 图片：优先 UHD 超分版，缺失时工具函数内部退回全尺寸 -->
-        <div class="relative">
-          <img
-            :src="getPreviewSrc(selectedImage)"
-            :alt="selectedImage.copyright"
-            decoding="async"
-            class="rounded-lg max-h-[80vh] max-w-full shadow-2xl object-contain"
-          >
-        </div>
-
-        <!-- 图片信息 -->
-        <div class="text-white mt-6 p-6 border border-white/10 rounded-xl bg-black/30 backdrop-blur-sm">
-          <h3 class="text-xl font-medium mb-2">
-            {{ selectedImage.copyright }}
-          </h3>
-          <p class="text-gray-300 mb-4">
-            {{ selectedImage.imageKey }}
-          </p>
-
-          <!-- 操作按钮 -->
-          <div class="flex flex-wrap gap-4">
-            <a
-              :href="getPreviewSrc(selectedImage)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-6 py-3 rounded-lg bg-white/20 inline-flex gap-2 transform transition-all items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
-            >
-              <div class="i-material-symbols:download h-5 w-5" />
-              下载壁纸
-            </a>
-            <a
-              :href="getPreviewSrc(selectedImage)"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-6 py-3 rounded-lg bg-white/20 inline-flex gap-2 transform transition-all items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
-            >
-              <div class="i-material-symbols:open-in-new h-5 w-5" />
-              查看原图
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </template>

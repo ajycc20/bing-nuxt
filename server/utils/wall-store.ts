@@ -36,6 +36,52 @@ export async function mgetWallImages(dateKeys: string[]): Promise<ImageInfoFull[
 }
 
 /**
+ * 判断某个日期在索引中是否存在（一次 ZSCORE）。
+ * 仅查索引、不读数据本体，非法或不存在日期都可在 1 条命令内判否。
+ */
+export async function wallImageExists(dateKey: string): Promise<boolean> {
+  const score = await kv.zscore(WALL_INDEX_KEY, dateKey)
+  return score !== null
+}
+
+/**
+ * 按日期键取单条壁纸数据：先 ZSCORE 判存在（1 命令），命中再 GET（1 命令）。
+ * 不存在或数据无效均返回 null，不产生任何废键。
+ */
+export async function getWallImageByDateKey(dateKey: string): Promise<ImageInfoFull | null> {
+  if (!await wallImageExists(dateKey))
+    return null
+
+  const data = (await kv.get(dateKey)) as ImageInfoFull | null
+  return data?.urlLink ? data : null
+}
+
+/**
+ * 取某日在索引中「实际有数据」的上一日 / 下一日日期键。
+ * 走 ZSET 按分数窗口 + LIMIT 1，返回的都是有数据的相邻日期，而非自然日；
+ * 已到索引边界时对应方向返回 null。
+ */
+export async function getAdjacentDateKeys(dateKey: string): Promise<{
+  prevDateKey: string | null
+  nextDateKey: string | null
+}> {
+  const score = dateToScore(dateKey)
+
+  // 日期 score 为 YYYYMMDD 八位整数，99_999_999 恒大于任何合法日期
+  // （Upstash REST 不接受 Infinity 作为 ZRANGE 参数）。
+  // REV 模式下 Upstash 不会自动交换边界，start/stop 需按「高、低」顺序显式传入。
+  const [prevKeys, nextKeys] = await Promise.all([
+    kv.zrange<string[]>(WALL_INDEX_KEY, score - 1, 0, { byScore: true, rev: true, offset: 0, count: 1 }),
+    kv.zrange<string[]>(WALL_INDEX_KEY, score + 1, 99_999_999, { byScore: true, offset: 0, count: 1 }),
+  ])
+
+  return {
+    prevDateKey: prevKeys[0] ?? null,
+    nextDateKey: nextKeys[0] ?? null,
+  }
+}
+
+/**
  * 随机取一条壁纸数据：先用 SET 索引取随机日期，再读数据。
  * 索引中的日期均为有效数据，正常情况下一次命中。
  *

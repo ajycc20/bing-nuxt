@@ -44,6 +44,13 @@ interface CustomImageInfo {
 
 export type ImageInfoFull = ImageInfoBase & CustomImageInfo
 
+/** 历史详情接口 /date/[date] 的响应：壁纸本体 + 索引中实际有数据的相邻日期 */
+export interface DateDetailResponse {
+  image: ImageInfoFull
+  prevDateKey: string | null
+  nextDateKey: string | null
+}
+
 export interface ObjType {
   [key: string]: any
 }

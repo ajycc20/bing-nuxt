@@ -1,0 +1,133 @@
+<script setup lang="ts">
+import type { DateDetailResponse } from '~/types'
+
+definePageMeta({
+  layout: 'default',
+})
+
+// 路由参数：严格日期键，由服务端再次校验
+const route = useRoute()
+const dateKey = computed(() => String(route.params.date || ''))
+
+// SSR 顶层 await：首屏 HTML 直出 UHD 主图与完整元数据，
+// 客户端复用 payload，无二次请求。
+const { data, error } = await useAsyncData<DateDetailResponse>(
+  `date-${dateKey.value}`,
+  () => $fetch<DateDetailResponse>(`/api/date/${dateKey.value}`),
+)
+
+// 非法 / 不存在日期：服务端接口返回 404。这里显式抛出，
+// 使页面本身也以 404 状态码响应，而非 200 外壳里包错误载荷。
+if (error.value || !data.value) {
+  throw createError({
+    statusCode: error.value?.statusCode ?? 404,
+    statusMessage: error.value?.statusMessage || `未找到 ${dateKey.value} 的壁纸`,
+    fatal: true,
+  })
+}
+
+const image = computed(() => data.value?.image ?? null)
+const prevDateKey = computed(() => data.value?.prevDateKey ?? null)
+const nextDateKey = computed(() => data.value?.nextDateKey ?? null)
+
+// 主图：优先 UHD，缺失时退回全尺寸
+const previewSrc = computed(() => (image.value ? getPreviewSrc(image.value) : ''))
+
+// 中文日期展示：2024年3月15日
+const displayDate = computed(() => {
+  const date = new Date(`${dateKey.value}T00:00:00`)
+  if (Number.isNaN(date.getTime()))
+    return dateKey.value
+  return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+})
+
+// SEO：标题 / 描述 / 社交卡片
+const pageTitle = computed(() => `${image.value?.copyright || dateKey.value} - Bing 每日壁纸`)
+const pageDescription = computed(() => `Bing 每日壁纸 ${displayDate.value}：${image.value?.copyright || ''}`)
+
+useSeoMeta({
+  title: pageTitle,
+  description: pageDescription,
+  ogTitle: pageTitle,
+  ogDescription: pageDescription,
+  ogType: 'article',
+  ogImage: previewSrc,
+  twitterCard: 'summary_large_image',
+  twitterTitle: pageTitle,
+  twitterDescription: pageDescription,
+  twitterImage: previewSrc,
+})
+</script>
+
+<template>
+  <div class="px-4 py-20 min-h-screen from-black/80 to-black/90 bg-gradient-to-b">
+    <div class="mx-auto max-w-5xl">
+      <!-- 日期与标题 -->
+      <div class="mb-10 text-center animate-fade-in">
+        <p class="text-blue-300 mb-3">
+          {{ displayDate }}
+        </p>
+        <h1 class="text-3xl text-white font-bold font-serif mb-3 md:text-4xl">
+          {{ image?.copyright || dateKey }}
+        </h1>
+        <p v-if="image?.title" class="text-lg text-gray-300">
+          {{ image.title }}
+        </p>
+      </div>
+
+      <!-- UHD 主图：SSR 直出，带原图链接兜底 -->
+      <div class="rounded-xl bg-black/30 shadow-2xl overflow-hidden">
+        <img
+          :src="previewSrc"
+          :alt="image?.copyright || dateKey"
+          decoding="async"
+          class="w-full object-contain"
+        >
+      </div>
+
+      <!-- 操作区：下载能力将在 T4.2 落到详情页 -->
+      <div class="mt-6 flex flex-wrap gap-4 items-center justify-center">
+        <a
+          v-if="image"
+          :href="getPreviewSrc(image)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
+        >
+          <div class="i-material-symbols:open-in-new h-5 w-5" />
+          查看原图
+        </a>
+        <NuxtLink
+          to="/gallery"
+          class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
+        >
+          <div class="i-material-symbols:grid-view h-5 w-5" />
+          返回画廊
+        </NuxtLink>
+      </div>
+
+      <!-- 上一日 / 下一日：导航到索引中实际有数据的相邻日期 -->
+      <nav class="mt-12 flex gap-4 items-center justify-between" aria-label="日期导航">
+        <NuxtLink
+          v-if="prevDateKey"
+          :to="`/date/${prevDateKey}`"
+          class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
+        >
+          <div class="i-material-symbols:chevron-left h-5 w-5" />
+          {{ prevDateKey }}
+        </NuxtLink>
+        <span v-else class="text-gray-500 px-5 py-3">已是最早</span>
+
+        <NuxtLink
+          v-if="nextDateKey"
+          :to="`/date/${nextDateKey}`"
+          class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
+        >
+          {{ nextDateKey }}
+          <div class="i-material-symbols:chevron-right h-5 w-5" />
+        </NuxtLink>
+        <span v-else class="text-gray-500 px-5 py-3">已是最新</span>
+      </nav>
+    </div>
+  </div>
+</template>
