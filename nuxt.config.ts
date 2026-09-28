@@ -168,12 +168,13 @@ export default defineNuxtConfig({
   },
 
   // 中文字体：og 图默认字体 Inter 不含中文字形。
-  // Noto Sans SC 在构建环境（Vercel）从 Google Fonts 拉取并缓冲进渲染器；
-  // global: true 是 og-image 能读到字体的必要条件；preload: false
-  // 避免在普通页面也预加载（仅 og 渲染时需要）。
+  // Noto Sans SC 在构建环境（Vercel）从 Google Fonts 拉取并缓冲进渲染器。
+  // 刻意不设 global: true：OG 模板（components/OgImage/*.takumi.vue）已显式
+  // 声明 font-family，设了 global 会把 202 个 CJK 子集 @font-face 注入全局
+  // entry CSS（未压缩 +200KB / brotli +40KB），成为所有页面的渲染阻塞资源。
   fonts: {
     families: [
-      { name: 'Noto Sans SC', weights: [400, 700], global: true, preload: false },
+      { name: 'Noto Sans SC', weights: [400, 700], preload: false },
     ],
   },
 
@@ -189,6 +190,10 @@ export default defineNuxtConfig({
   ogImage: {
     // 运行时模式：首次请求由函数生成，Nitro ISR / Vercel CDN 长缓存
     enabled: true,
+    // 渲染器补充字体的子集：默认仅 latin，中文会回落到 Inter 出豆腐块。
+    // 由 fontless 构建期从 Google 下载 Noto Sans SC 的简中子集（TTF/WOF）
+    // 进 _og-static-fonts/，仅服务 OG 图，不进页面 CSS。
+    fontSubsets: ['latin', 'chinese-simplified'],
     // 社交分享图标准尺寸 1200x630（模块默认高度 600，需显式对齐模板）
     defaults: {
       width: 1200,
