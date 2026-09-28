@@ -282,6 +282,10 @@ export default defineNuxtConfig({
       '/api/markets/**': {
         cache: false,
       },
+      // 每日审计端点：每次都要实际巡检并自愈，绝不缓存
+      '/api/audit/**': {
+        cache: false,
+      },
       // og 分享图：v6 运行时路径为 /_og/d（动态）与 /_og/s（预渲染静态），
       // 首次请求生成，之后 CDN 长缓存，0 回源 KV
       '/_og/**': { isr: 86400 },

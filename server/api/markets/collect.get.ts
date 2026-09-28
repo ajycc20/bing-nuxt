@@ -1,7 +1,7 @@
 import process from 'node:process'
 import { kv } from '@vercel/kv'
+import { getCurrentBeijingDate } from '~/server/utils/beijing-date'
 import { collectMissingMarkets } from '~/server/utils/market-fetch'
-import { getTodayAndYesterdayDate } from '~/utils/date'
 
 /** 采集任务单飞锁：多个定时 / 触发点同时调用时只放行一个 */
 const LOCK_TTL_SECONDS = 60
@@ -24,9 +24,10 @@ export default defineEventHandler(async (event) => {
   }
 
   const rawDate = getQuery(event).date
+  // 缺省以权威「当前北京日期」为准，不使用服务器（UTC）时钟
   const dateKey = typeof rawDate === 'string' && isValidDateKey(rawDate)
     ? rawDate
-    : getTodayAndYesterdayDate('YYYY-MM-DD').currentDate
+    : getCurrentBeijingDate()
 
   const lockKey = `lock:markets:${dateKey}`
   const acquired = await kv.set(lockKey, '1', { nx: true, ex: LOCK_TTL_SECONDS })

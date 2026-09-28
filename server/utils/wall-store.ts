@@ -5,6 +5,8 @@ import { kv } from '@vercel/kv'
 export const WALL_INDEX_KEY = 'wall:index'
 /** 全量日期集合：供 SRANDMEMBER 随机取日期 */
 export const WALL_DATES_KEY = 'wall:dates'
+/** 反向索引：field = fullstartdate（yyyyMMddHHmm），value = 北京日期键，用于按图查重 */
+export const WALL_FULLSTART_KEY = 'wall:fullstart'
 
 /**
  * 将日期键（YYYY-MM-DD）转为索引分数（YYYYMMDD）
@@ -42,6 +44,19 @@ export async function mgetWallImages(dateKeys: string[]): Promise<ImageInfoFull[
 export async function wallImageExists(dateKey: string): Promise<boolean> {
   const score = await kv.zscore(WALL_INDEX_KEY, dateKey)
   return score !== null
+}
+
+/**
+ * 按 Bing 的 fullstartdate 反查它是否已经入库、以及存在哪个北京日期键下。
+ * 用于 CN 主链路去重：昨日键缺失时仍能识别「这张图其实已经存过」，
+ * 也能发现旧代码把图误存到错误日期键的历史遗留。
+ * @returns 已存在时返回对应日期键；不存在返回 null
+ */
+export async function findDateKeyByFullStart(fullstartdate: string | undefined): Promise<string | null> {
+  if (!fullstartdate)
+    return null
+  const key = await kv.hget<string>(WALL_FULLSTART_KEY, fullstartdate)
+  return typeof key === 'string' ? key : null
 }
 
 /**
@@ -147,11 +162,14 @@ export async function saveWallImage(dateKey: string, data: ImageInfoFull): Promi
   const score = dateToScore(dateKey)
 
   try {
-    await kv.pipeline()
+    const pipe = kv.pipeline()
       .set(dateKey, data)
       .zadd(WALL_INDEX_KEY, { score, member: dateKey })
       .sadd(WALL_DATES_KEY, dateKey)
-      .exec()
+    // 维护 fullstartdate 反向索引，供按图查重；历史数据若无该字段则跳过
+    if (data.fullstartdate)
+      pipe.hset(WALL_FULLSTART_KEY, { [data.fullstartdate]: dateKey })
+    await pipe.exec()
     return true
   }
   catch (error) {

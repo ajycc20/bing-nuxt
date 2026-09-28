@@ -1,6 +1,7 @@
 import type { MarketConfig } from '~/constants'
 import type { ImageInfo, ImageInfoFull } from '~/types'
-import { MARKETS } from '~/constants'
+import { BING_DOMAIN, MARKETS } from '~/constants'
+import { isInBeijingDateWindow } from '~/server/utils/beijing-date'
 import { getAvailableMarkets, saveMarketWallImage } from '~/server/utils/market-store'
 import { generateBingFull } from '~/utils/bing-url'
 
@@ -14,48 +15,6 @@ const MAX_ON_DEMAND_DAYS = 8
 /** 构造某市场的 Bing HPImageArchive 地址；idx 向回回溯第几天，n 为返回张数 */
 export function buildMarketApiUrl(cfg: MarketConfig, idx = 0, n = 1): string {
   return `${cfg.domain}/HPImageArchive.aspx?format=js&idx=${idx}&n=${n}&mkt=${cfg.mkt}`
-}
-
-/**
- * 把 Bing 的紧凑时间串（yyyyMMddHHmm，UTC）解析为毫秒时间戳；非法返回 NaN。
- */
-function parseBingFullStart(fullstartdate?: string): number {
-  if (!fullstartdate || fullstartdate.length !== 12)
-    return Number.NaN
-  const y = +fullstartdate.slice(0, 4)
-  const mo = +fullstartdate.slice(4, 6)
-  const d = +fullstartdate.slice(6, 8)
-  const h = +fullstartdate.slice(8, 10)
-  const mi = +fullstartdate.slice(10, 12)
-  if ([y, mo, d, h, mi].some(Number.isNaN))
-    return Number.NaN
-  return Date.UTC(y, mo - 1, d, h, mi)
-}
-
-/**
- * 判断图片的 fullstartdate（UTC）是否落在某站点日期键对应的「北京日」窗口内。
- *
- * 站点日期键 D 表示北京日期 D。全球各市场换图时刻各不相同（均约为当地 0 点）：
- * - JP：D-1 15:00 UTC；CN：D-1 16:00 UTC
- * - DE/FR/GB：D-1 22~23:00 UTC；US：D 07:00 UTC
- *
- * 这些时刻都位于北京日窗口 [D-1 12:00, D 12:00) UTC 之内（两侧各留数小时余量），
- * 而相邻日期的图片落在窗口外。用 fullstartdate + 统一窗口匹配，可同时兼容所有
- * 市场，且无需为每个市场硬编码换图时间。
- */
-function isInBeijingDateWindow(fullstartdate: string | undefined, dateKey: string): boolean {
-  const dayStart = Date.parse(`${dateKey}T00:00:00Z`)
-  if (Number.isNaN(dayStart))
-    return false
-  const ms = parseBingFullStart(fullstartdate)
-  if (Number.isNaN(ms))
-    return false
-  // 目标窗口：以 D 00:00 UTC 为中心前后各 12 小时，即 [D-1 12:00, D 12:00) UTC。
-  // 既兜住最早换图的 JP（D-1 15:00）和最晚的 US（D 07:00），又能排除相邻日：
-  // 前一天的 US 在 D-1 07:00、后一天的 JP 在 D 15:00，均落在窗口外。
-  const windowStart = dayStart - 12 * 3_600_000
-  const windowEnd = dayStart + 12 * 3_600_000
-  return ms >= windowStart && ms < windowEnd
 }
 
 /**
@@ -118,6 +77,32 @@ export async function fetchMarketOnDemand(
     return null
 
   return fetchMarketImage(cfg, dateKey)
+}
+
+/** 构造 CN 主市场一次取近 n 张图的地址（idx=0，倒序） */
+function buildCnBatchApiUrl(n: number): string {
+  // BING_API 固定 n=1，这里改为按近窗口批量取
+  return `https://cn.bing.com/HPImageArchive.aspx?format=js&idx=0&n=${n}&mkt=zh-CN`
+}
+
+/**
+ * 回源 CN 主市场在指定北京日期的壁纸（与海外市场同一套窗口匹配）。
+ * 供每日审计对缺失的 CN 日期做自愈；任何异常归一为 null，不抛出。
+ */
+export async function fetchCnImageForDate(dateKey: string): Promise<ImageInfoFull | null> {
+  try {
+    const dayInfo = await $fetch<ImageInfo>(buildCnBatchApiUrl(FETCH_BATCH_SIZE), {
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      retry: 1,
+    })
+    const target = dayInfo.images?.find(img => isInBeijingDateWindow(img.fullstartdate, dateKey))
+    if (!target?.url)
+      return null
+    return generateBingFull(target, dateKey, BING_DOMAIN)
+  }
+  catch {
+    return null
+  }
 }
 
 /**
