@@ -1,6 +1,7 @@
 import process from 'node:process'
 import { kv } from '@vercel/kv'
 import { collectMissingMarkets } from '~/server/utils/market-fetch'
+import { getTodayAndYesterdayDate } from '~/utils/date'
 
 /** 采集任务单飞锁：多个定时 / 触发点同时调用时只放行一个 */
 const LOCK_TTL_SECONDS = 60

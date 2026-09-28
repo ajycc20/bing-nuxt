@@ -1,18 +1,24 @@
 # 多市场壁纸定时采集
 #
-# - schedule：UTC 08:23 / 09:37 各一次，对应北京 16:23 / 17:37。
-#   Bing CN 每日约 16:00（北京）换图，海外各市场换图时间略有先后，
-#   安排两个时间点两轮兜底；GitHub Actions 的 schedule 为 best-effort，
-#   分钟错开整点高峰以降低延迟概率。
-# - 采集端点本身幂等：市场已齐时只有一条索引命令，重复/多点调用安全。
+# - 站点日期键 D 表示「北京日期 D」。全球各市场约在当地 0 点换图，对应 UTC：
+#     JP D-1 15:00 / CN D-1 16:00 / DE·FR D-1 22:00 / GB D-1 23:00 / US D 07:00
+# - schedule 分四轮兜底（均为 UTC，括号内为北京时间）：
+#     16:23 (00:23) JP 已换、CN 刚换
+#     17:07 (01:07) 再兜一轮 CN
+#     00:07 (08:07) DE/FR/GB 已齐
+#     07:37 (15:37) US 已换（US 是当天最晚）
+#   GitHub Actions 的 schedule 为 best-effort，分钟错开整点高峰以降低延迟概率。
+# - 采集端点幂等：市场已齐时只有一条索引命令，重复 / 多点调用安全。
 # - 除定时外，今日 CN 接口在返回时也会发完即走地触发一次采集，
 #   本工作流主要保证低访问日也能稳定补齐。
 name: 多市场壁纸采集
 
 on:
   schedule:
-    - cron: '23 8 * * *'
-    - cron: '37 9 * * *'
+    - cron: '23 16 * * *'
+    - cron: '7 17 * * *'
+    - cron: '7 0 * * *'
+    - cron: '37 7 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -32,10 +38,12 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           INPUT_DATE: ${{ inputs.date }}
         run: |-
-          query=""
+          # 手动触发且指定日期时用该日期；否则按北京日期计算（避免 UTC 跨日取错）
           if [ -n "$INPUT_DATE" ]; then
-            query="?date=$INPUT_DATE"
+            date_key="$INPUT_DATE"
+          else
+            date_key="$(TZ=Asia/Shanghai date +%F)"
           fi
           curl --fail --silent --show-error \
             -H "x-cron-secret: $CRON_SECRET" \
-            "https://bing.ajycc20.top/api/markets/collect$query"
+            "https://bing.ajycc20.top/api/markets/collect?date=$date_key"
