@@ -7,8 +7,10 @@ import { generateBingFull } from '~/utils/bing-url'
 
 /** 单市场回源超时：5 个市场并行，单个慢不拖累整体 */
 const FETCH_TIMEOUT_MS = 8000
-/** 一次拉取近 N 张图，覆盖完整的可回溯窗口（idx 0~7 共 8 张） */
+/** 单页张数：Bing 接口单页最多返回 8 张 */
 const FETCH_BATCH_SIZE = 8
+/** 回源翻页数：两页共近 16 个位次，覆盖 8 个北京日窗口并兜住市场换图错位 */
+const FETCH_PAGE_COUNT = 2
 /** 按需补取的最大回溯天数：超过该窗口 Bing 接口不再返回，只能走第三方归档 */
 const MAX_ON_DEMAND_DAYS = 8
 
@@ -20,9 +22,11 @@ export function buildMarketApiUrl(cfg: MarketConfig, idx = 0, n = 1): string {
 /**
  * 回源某市场在指定站点日期（北京日期）的壁纸。
  *
- * - 一次拉取近 FETCH_BATCH_SIZE 张图，在其中找到 fullstartdate 落入目标北京日
- *   窗口的那张；早换图的市场（JP/CN/欧洲）在北京时间凌晨即可采到，晚换图的
- *   市场（US，约北京 15:00）未换图时窗口内无图，返回 null 交由后续定时任务补采；
+ * - 分 FETCH_PAGE_COUNT 页拉取（idx=0、8，…），共覆盖近 16 个位次：
+ *   北京日窗口以 UTC 00:00 为中心，早换图市场（JP D-1 15:00）的位次会再往前
+ *   偏一位，单页 8 张在第 8 个北京日恰好漏掉 JP，两页即可稳定兜住；
+ * - 在返回中找到 fullstartdate 落入目标北京日窗口的那张；晚换图的市场
+ *   （US，约北京 15:00）未换图时窗口内无图，返回 null 交由后续定时任务补采；
  * - 返回数据的绝对地址按该市场域名（海外为 www.bing.com）构造；
  * - 任何网络 / 数据异常都归一为 null，由调用方决定兜底策略，不抛出。
  *
@@ -35,19 +39,23 @@ export async function fetchMarketImage(
   dateKey: string,
 ): Promise<ImageInfoFull | null> {
   try {
-    const dayInfo = await $fetch<ImageInfo>(
-      buildMarketApiUrl(cfg, 0, FETCH_BATCH_SIZE),
-      {
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        retry: 1,
-      },
+    const pages = await Promise.all(
+      Array.from({ length: FETCH_PAGE_COUNT }, (_, p) =>
+        $fetch<ImageInfo>(
+          buildMarketApiUrl(cfg, p * FETCH_BATCH_SIZE, FETCH_BATCH_SIZE),
+          {
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+            retry: 1,
+          },
+        )),
     )
-    // 接口按时间倒序返回；取第一张落入目标北京日窗口的图
-    const target = dayInfo.images?.find(img => isInBeijingDateWindow(img.fullstartdate, dateKey))
-    if (!target?.url)
-      return null
-
-    return generateBingFull(target, dateKey, cfg.domain)
+    // 接口按时间倒序返回；逐页取第一张落入目标北京日窗口的图
+    for (const dayInfo of pages) {
+      const target = dayInfo.images?.find(img => isInBeijingDateWindow(img.fullstartdate, dateKey))
+      if (target?.url)
+        return generateBingFull(target, dateKey, cfg.domain)
+    }
+    return null
   }
   catch {
     return null
@@ -79,26 +87,33 @@ export async function fetchMarketOnDemand(
   return fetchMarketImage(cfg, dateKey)
 }
 
-/** 构造 CN 主市场一次取近 n 张图的地址（idx=0，倒序） */
-function buildCnBatchApiUrl(n: number): string {
-  // BING_API 固定 n=1，这里改为按近窗口批量取
-  return `https://cn.bing.com/HPImageArchive.aspx?format=js&idx=0&n=${n}&mkt=zh-CN`
+/** 构造 CN 主市场某页的地址（idx 向回回溯，倒序） */
+function buildCnBatchApiUrl(idx: number, n: number): string {
+  return `https://cn.bing.com/HPImageArchive.aspx?format=js&idx=${idx}&n=${n}&mkt=zh-CN`
 }
 
 /**
- * 回源 CN 主市场在指定北京日期的壁纸（与海外市场同一套窗口匹配）。
+ * 回源 CN 主市场在指定北京日期的壁纸（与海外市场同一套窗口匹配、同样翻两页）。
  * 供每日审计对缺失的 CN 日期做自愈；任何异常归一为 null，不抛出。
  */
 export async function fetchCnImageForDate(dateKey: string): Promise<ImageInfoFull | null> {
   try {
-    const dayInfo = await $fetch<ImageInfo>(buildCnBatchApiUrl(FETCH_BATCH_SIZE), {
-      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      retry: 1,
-    })
-    const target = dayInfo.images?.find(img => isInBeijingDateWindow(img.fullstartdate, dateKey))
-    if (!target?.url)
-      return null
-    return generateBingFull(target, dateKey, BING_DOMAIN)
+    const pages = await Promise.all(
+      Array.from({ length: FETCH_PAGE_COUNT }, (_, p) =>
+        $fetch<ImageInfo>(
+          buildCnBatchApiUrl(p * FETCH_BATCH_SIZE, FETCH_BATCH_SIZE),
+          {
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+            retry: 1,
+          },
+        )),
+    )
+    for (const dayInfo of pages) {
+      const target = dayInfo.images?.find(img => isInBeijingDateWindow(img.fullstartdate, dateKey))
+      if (target?.url)
+        return generateBingFull(target, dateKey, BING_DOMAIN)
+    }
+    return null
   }
   catch {
     return null
