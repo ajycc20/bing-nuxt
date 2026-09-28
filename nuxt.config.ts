@@ -266,15 +266,19 @@ export default defineNuxtConfig({
         isr: { expiration: 60, allowQuery: ['year', 'month'], passQuery: true },
       },
       // 历史详情：数据接口与页面均按日期路径参数化，ISR 一天；
-      // CDN 命中时 0 条 KV 命令
-      '/api/date/**': { isr: 86400 },
-      '/date/**': { isr: 86400 },
+      // market 查询参与缓存键（CN 默认视图与海外市场分开存），CDN 命中时 0 条 KV 命令
+      '/api/date/**': { isr: { expiration: 86400, allowQuery: ['market'] } },
+      '/date/**': { isr: { expiration: 86400, allowQuery: ['market'] } },
       // 月历：每个月份路径独立、单命令聚合，接口与页面均 ISR 一天；
       // /calendar 入口即时 302 到当月，不做缓存
       '/api/calendar/**': { isr: 86400 },
       '/calendar/**': { isr: 86400 },
-      // 下载代理只产生 302，按 orientation 区分缓存键，ISR 一天
-      '/download/**': { isr: { expiration: 86400, allowQuery: ['orientation'] } },
+      // 下载代理只产生 302，按 orientation / market 区分缓存键，ISR 一天
+      '/download/**': { isr: { expiration: 86400, allowQuery: ['orientation', 'market'] } },
+      // 多市场采集端点：每次都要实际执行采集逻辑，绝不缓存
+      '/api/markets/**': {
+        cache: false,
+      },
       // og 分享图：v6 运行时路径为 /_og/d（动态）与 /_og/s（预渲染静态），
       // 首次请求生成，之后 CDN 长缓存，0 回源 KV
       '/_og/**': { isr: 86400 },

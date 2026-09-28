@@ -70,7 +70,10 @@
     "latest": "Already at the latest",
     "notFound": "Wallpaper not found for {date}",
     "dateNavAria": "Date navigation",
-    "description": "Bing daily wallpaper {date}: {copyright}"
+    "description": "Bing daily wallpaper {date}: {copyright}",
+    "regionLabel": "Region",
+    "regionAria": "Switch wallpaper region",
+    "switching": "Switching…"
   },
   "random": {
     "title": "Random Wallpaper",

@@ -49,6 +49,10 @@ export interface DateDetailResponse {
   image: ImageInfoFull
   prevDateKey: string | null
   nextDateKey: string | null
+  /** 当前响应所用市场代码（CN/US/GB/JP/DE/FR） */
+  market: string
+  /** 该日期实际有数据的市场代码列表，供前端渲染地区切换器 */
+  availableMarkets: string[]
 }
 
 export interface ObjType {

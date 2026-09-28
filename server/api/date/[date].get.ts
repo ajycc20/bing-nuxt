@@ -1,15 +1,12 @@
 import type { DateDetailResponse } from '~/types'
+import { fetchMarketOnDemand } from '~/server/utils/market-fetch'
+import {
+  getAvailableMarkets,
+  getMarketWallImage,
+  isKnownMarket,
+  saveMarketWallImage,
+} from '~/server/utils/market-store'
 
-/**
- * 历史详情数据：路径参数版 /api/date/[date]
- *
- * - 日期严格校验（正则 + 真实日历日期 + 不晚于今天），非法即 404；
- * - ZSCORE 判存在（1 命令），命中再 GET（1 命令），不存在同样 404，不产生废键；
- * - 额外返回索引中实际有数据的相邻日期键，供详情页上一日 / 下一日导航；
- * - 整条响应由 routeRules 配置 ISR 86400，CDN 命中时 0 条 KV 命令。
- *
- * 注：数据接口放在 /api/date 前缀下，避免与页面 /date/[date] 路由互相遮蔽。
- */
 export default defineEventHandler(async (event): Promise<DateDetailResponse> => {
   const rawDate = getRouterParam(event, 'date')
 
@@ -20,19 +17,45 @@ export default defineEventHandler(async (event): Promise<DateDetailResponse> => 
     })
   }
 
-  const image = await getWallImageByDateKey(rawDate)
+  // 市场参数：缺省 / CN 走既有日期单键；其余走叠加键
+  const rawMarket = getQuery(event).market
+  const market = typeof rawMarket === 'string' ? rawMarket.toUpperCase() : 'CN'
+
+  if (market !== 'CN' && !isKnownMarket(market)) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: `不支持的市场 ${rawMarket}，可选 CN/US/GB/JP/DE/FR`,
+    })
+  }
+
+  let image = market === 'CN'
+    ? await getWallImageByDateKey(rawDate)
+    : await getMarketWallImage(rawDate, market)
+
+  // 海外市场数据缺失：若在 Bing 可回溯窗口内（近两周），按需补取一次
+  if (!image && market !== 'CN') {
+    const onDemand = await fetchMarketOnDemand(rawDate, market)
+    if (onDemand) {
+      image = onDemand
+      await saveMarketWallImage(rawDate, market, onDemand)
+    }
+  }
+
   if (!image) {
     throw createError({
       statusCode: 404,
-      statusMessage: `未找到 ${rawDate} 的壁纸数据`,
+      statusMessage: `未找到 ${rawDate}${market !== 'CN' ? ` ${market}` : ''} 的壁纸数据`,
     })
   }
 
   const { prevDateKey, nextDateKey } = await getAdjacentDateKeys(rawDate)
+  const availableMarkets = await getAvailableMarkets(rawDate)
 
   return {
     image,
     prevDateKey,
     nextDateKey,
+    market,
+    availableMarkets,
   }
 })

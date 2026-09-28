@@ -144,7 +144,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
       </div>
 
       <!-- 筛选区域 -->
-      <div class="animate-slide-up filter-container mb-10 p-6 border border-white/20 rounded-2xl bg-white/10 shadow-xl backdrop-blur-sm">
+      <div class="filter-container animate-slide-up mb-10 p-6 border border-white/20 rounded-2xl bg-white/10 shadow-xl backdrop-blur-sm">
         <h2 class="text-xl text-white font-serif mb-6">
           {{ t('gallery.filter') }}
         </h2>
@@ -223,7 +223,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
 
       <!-- 加载状态 -->
       <div v-else-if="loading" class="py-20 flex flex-col items-center justify-center animate-pulse">
-        <div class="mb-4 border-b-2 border-t-2 border-blue-400 rounded-full h-16 w-16 animate-spin" />
+        <div class="mb-4 border-blue-400 border-b-2 border-t-2 rounded-full h-16 w-16 animate-spin" />
         <p class="text-lg text-white">
           {{ t('common.loading') }}
         </p>

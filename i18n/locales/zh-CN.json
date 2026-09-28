@@ -70,7 +70,10 @@
     "latest": "已是最新",
     "notFound": "未找到 {date} 的壁纸",
     "dateNavAria": "日期导航",
-    "description": "Bing 每日壁纸 {date}：{copyright}"
+    "description": "Bing 每日壁纸 {date}：{copyright}",
+    "regionLabel": "地区",
+    "regionAria": "切换壁纸地区",
+    "switching": "切换中…"
   },
   "random": {
     "title": "随机壁纸",

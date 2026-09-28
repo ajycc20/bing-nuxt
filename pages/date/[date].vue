@@ -5,19 +5,26 @@ definePageMeta({
   layout: 'default',
 })
 
+const MARKET_NAMES: Record<string, { zh: string, en: string }> = {
+  CN: { zh: '中国', en: 'China' },
+  US: { zh: '美国', en: 'United States' },
+  GB: { zh: '英国', en: 'United Kingdom' },
+  JP: { zh: '日本', en: 'Japan' },
+  DE: { zh: '德国', en: 'Germany' },
+  FR: { zh: '法国', en: 'France' },
+}
+
 // 路由参数：严格日期键，由服务端再次校验
 const route = useRoute()
 const dateKey = computed(() => String(route.params.date || ''))
 
-// SSR 顶层 await：首屏 HTML 直出 UHD 主图与完整元数据，
-// 客户端复用 payload，无二次请求。
+// SSR 顶层 await 恒取默认 CN 视图：ISR 只按路径存一份 HTML，避免地区参数
+// 造成缓存串内容；海外地区在客户端挂载后按 ?market 就地切换。
 const { data, error } = await useAsyncData<DateDetailResponse>(
   `date-${dateKey.value}`,
   () => $fetch<DateDetailResponse>(`/api/date/${dateKey.value}`),
 )
 
-// 非法 / 不存在日期：服务端接口返回 404。这里显式抛出，
-// 使页面本身也以 404 状态码响应，而非 200 外壳里包错误载荷。
 const { locale, t } = useI18n()
 
 if (error.value || !data.value) {
@@ -27,6 +34,63 @@ if (error.value || !data.value) {
       || t('detail.notFound', { date: dateKey.value }),
     fatal: true,
   })
+}
+
+// 当前市场：客户端初始跟随 URL 查询参数（SSR 数据本身仍是 CN）
+const currentMarket = ref('CN')
+const marketSwitching = ref(false)
+const marketError = ref(false)
+
+// 各市场壁纸本地缓存，切换回来时不重复请求
+const marketCache = new Map<string, DateDetailResponse>()
+marketCache.set('CN', data.value)
+
+if (import.meta.client) {
+  const initial = normalizeMarket(String(route.query.market || 'CN'))
+  if (initial !== 'CN')
+    void switchMarket(initial)
+}
+
+function normalizeMarket(raw: string): string {
+  const code = raw.toUpperCase()
+  return MARKET_NAMES[code] ? code : 'CN'
+}
+
+async function switchMarket(market: string) {
+  if (market === currentMarket.value || marketSwitching.value)
+    return
+
+  marketSwitching.value = true
+  marketError.value = false
+  try {
+    let resp = marketCache.get(market)
+    if (!resp) {
+      const query = market === 'CN' ? {} : { market }
+      resp = await $fetch<DateDetailResponse>(`/api/date/${dateKey.value}`, { query })
+      marketCache.set(market, resp)
+    }
+    currentMarket.value = market
+    data.value = resp
+  }
+  catch {
+    marketError.value = true
+  }
+  finally {
+    marketSwitching.value = false
+  }
+}
+
+// 可用市场：随当前数据响应变化（按需补取后可能变多）；兜底全量 6 个
+const availableMarkets = computed(() => {
+  const list = data.value?.availableMarkets ?? []
+  return list.length ? list : Object.keys(MARKET_NAMES)
+})
+
+function marketLabel(code: string): string {
+  const item = MARKET_NAMES[code]
+  if (!item)
+    return code
+  return locale.value === 'en' ? item.en : item.zh
 }
 
 const image = computed(() => data.value?.image ?? null)
@@ -65,7 +129,7 @@ const displayDate = computed(() => {
   ).format(date)
 })
 
-// SEO：标题 / 描述 / 社交卡片 / canonical 统一收口
+// SEO 恒以 CN 默认页为口径：canonical 指向无市场参数的纯路径
 const pageTitle = computed(() => image.value?.copyright || dateKey.value)
 const pageDescription = computed(() => t('detail.description', {
   date: displayDate.value,
@@ -78,9 +142,7 @@ const { canonical } = useSiteSeo({
   type: 'article',
 })
 
-// 社交分享图：复用 SSR 已取到的当日主图与标题，defineOgImage 自动注入
-// og:image / twitter:image（故 useSiteSeo 不再传 image，避免重复标签）。
-// 同首页：SSR 顶层 await 后数据已就绪，直接取值传入，props 随 URL 编码
+// 社交分享图：固定 CN 视图（SSR 直出），地区变体不产生独立 OG
 defineOgImage('Detail.takumi', {
   imageSrc: ogImageSrc.value,
   title: pageTitle.value,
@@ -127,6 +189,35 @@ useHead(() => ({
         </p>
       </div>
 
+      <!-- 地区切换：同一天不同 Bing 市场的壁纸 -->
+      <div class="mb-6 flex justify-center">
+        <div
+          class="p-1 rounded-full bg-white/10 inline-flex flex-wrap gap-1 backdrop-blur-sm"
+          role="group"
+          :aria-label="t('detail.regionAria')"
+        >
+          <button
+            v-for="code in availableMarkets"
+            :key="code"
+            type="button"
+            class="text-sm px-4 py-2 rounded-full transition"
+            :class="code === currentMarket
+              ? 'bg-blue-600 text-white'
+              : 'text-gray-300 hover:bg-white/10 hover:text-white'"
+            :aria-pressed="code === currentMarket"
+            @click="switchMarket(code)"
+          >
+            {{ marketLabel(code) }}
+          </button>
+        </div>
+      </div>
+      <p v-if="marketSwitching" class="text-sm text-blue-300 mb-4 text-center">
+        {{ t('detail.switching') }}
+      </p>
+      <p v-else-if="marketError" class="text-sm text-red-400 mb-4 text-center">
+        {{ t('common.retry') }}
+      </p>
+
       <!-- UHD 主图：SSR 直出，带原图链接兜底 -->
       <div class="rounded-xl bg-black/30 shadow-2xl overflow-hidden">
         <img
@@ -140,14 +231,18 @@ useHead(() => ({
       <!-- 操作区：下载走 /download 代理（302 到 Bing CDN，带规范文件名） -->
       <div class="mt-6 flex flex-wrap gap-4 items-center justify-center">
         <a
-          :href="`/download/${dateKey}`"
+          :href="currentMarket === 'CN'
+            ? `/download/${dateKey}`
+            : `/download/${dateKey}?market=${currentMarket}`"
           class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
         >
           <div class="i-material-symbols:desktop-windows h-5 w-5" />
           {{ t('detail.downloadLandscape') }}
         </a>
         <a
-          :href="`/download/${dateKey}?orientation=portrait`"
+          :href="currentMarket === 'CN'
+            ? `/download/${dateKey}?orientation=portrait`
+            : `/download/${dateKey}?orientation=portrait&market=${currentMarket}`"
           class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
         >
           <div class="i-material-symbols:smartphone h-5 w-5" />
@@ -172,7 +267,7 @@ useHead(() => ({
         </NuxtLink>
       </div>
 
-      <!-- 上一日 / 下一日：导航到索引中实际有数据的相邻日期 -->
+      <!-- 上一日 / 下一日：导航到索引中实际有数据的相邻日期（始终 CN 默认视图） -->
       <nav class="mt-12 flex gap-4 items-center justify-between" :aria-label="t('detail.dateNavAria')">
         <NuxtLink
           v-if="prevDateKey"

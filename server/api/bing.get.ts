@@ -1,4 +1,6 @@
+import type { H3Event } from 'h3'
 import type { ImageInfo, ImageInfoFull } from '~/types'
+import process from 'node:process'
 import { kv } from '@vercel/kv'
 import { BING_API } from '~/constants'
 import { generateBingFull } from '~/utils/bing-url'
@@ -19,8 +21,12 @@ export default defineEventHandler(async (event) => {
   const { currentDate, previousDate } = getTodayAndYesterdayDate('YYYY-MM-DD')
   const todayData = (await kv.get(currentDate)) as ImageInfoFull | null
 
-  if (todayData?.urlLink)
+  if (todayData?.urlLink) {
+    // 今日 CN 已就绪：顺手触发一次多市场采集（发完即走，不影响响应）。
+    // 采集端点本身幂等，市场齐全时只有一条索引命令，重复触发无副作用。
+    triggerMarketCollection(event)
     return todayData
+  }
 
   // 今日数据缺失：用短锁做 single-flight，避免并发冷启动打爆 Bing 与重复写入
   const lockKey = `lock:bing:${currentDate}`
@@ -45,8 +51,11 @@ export default defineEventHandler(async (event) => {
     // 数据与昨日一致则不写入，直到获取到新数据；
     // 写入统一收口到 saveWallImage，同步维护 ZSET/SET 索引
     const yesterDayData = (await kv.get(previousDate)) as ImageInfoFull | null
-    if (imageInfoFull.urlLink !== yesterDayData?.urlLink)
+    if (imageInfoFull.urlLink !== yesterDayData?.urlLink) {
       await saveWallImage(currentDate, imageInfoFull)
+      // CN 新图落库后异步采集 5 个海外市场
+      triggerMarketCollection(event)
+    }
 
     return imageInfoFull
   }
@@ -54,6 +63,29 @@ export default defineEventHandler(async (event) => {
     await kv.del(lockKey)
   }
 })
+
+/**
+ * 发完即走地触发多市场采集。
+ *
+ * 请求的是站点自身的对外地址（而非 localhost），走一遍 CDN：响应快速返回，
+ * 采集在独立的函数实例内执行。任何异常都吞掉——定时工作流与详情接口的
+ * 按需补取会兜底，不允许它影响今日 CN 主链路。
+ */
+function triggerMarketCollection(event: H3Event): void {
+  const host = getHeader(event, 'x-forwarded-host')?.split(',')[0]?.trim()
+    || getHeader(event, 'host')?.trim()
+  if (!host)
+    return
+
+  const url = `https://${host}/api/markets/collect`
+  void $fetch(url, {
+    method: 'GET',
+    headers: process.env.CRON_SECRET
+      ? { 'x-cron-secret': process.env.CRON_SECRET }
+      : undefined,
+    signal: AbortSignal.timeout(30_000),
+  }).catch(() => {})
+}
 
 async function fetchTodayImage(currentDate: string): Promise<ImageInfoFull> {
   let dayInfo: ImageInfo
