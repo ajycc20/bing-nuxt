@@ -1,4 +1,5 @@
-type OgType = 'website' | 'article' | 'book' | 'profile' | 'music.song' | 'music.album' | 'music.playlist' | 'music.radio_status' | 'video.movie' | 'video.episode' | 'video.tv_show' | 'video.other'
+// unhead v3 收窄后的 og:type 枚举（v3 修正了 radio_station 拼写并新增 payment.link）
+type OgType = 'website' | 'article' | 'book' | 'profile' | 'music.song' | 'music.album' | 'music.playlist' | 'music.radio_station' | 'video.movie' | 'video.episode' | 'video.tv_show' | 'video.other' | 'payment.link'
 
 interface SiteSeoOptions {
   /** 页面标题（不含站名后缀） */
