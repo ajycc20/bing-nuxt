@@ -1,13 +1,16 @@
 # 每日壁纸 README 更新工作流
 #
 # 由原先 custom-trigger.yml 与 update-readme.yml 两个 95% 重复的工作流合并而来：
-# - schedule：每日 UTC 08:00（北京时间 16:00）自动执行
+# - schedule：一天 4 次（UTC 01:07 / 07:07 / 13:07 / 19:07，对应北京
+#   09:07 / 15:07 / 21:07 / 次日 03:07）。GitHub Actions 的 schedule 是
+#   best-effort，整点高负载时会延迟甚至丢点；脚本本身幂等，多点调度可在
+#   错过任一点时由后续点兜底，分钟错开整点高峰以降低被延迟的概率。
 # - workflow_dispatch：可在 Actions 页面手动触发
 name: README 更新
 
 on:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '7 1,7,13,19 * * *'
   workflow_dispatch:
 
 # 最小权限：默认只读，仅在需要提交推送的 update-readme 任务内单独放开写权限。
