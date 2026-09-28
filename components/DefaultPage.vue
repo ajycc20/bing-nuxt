@@ -75,39 +75,37 @@ useHead(() => ({
   text-shadow: 0 4px 8px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
 }
 
+/* LCP 候选注册规则：改变不透明度的入场动画（opacity 0→1）会使文本在首屏
+   不被注册为 LCP 候选；而全屏英雄图又按规范被排除（面积=视口），
+   会导致 Lighthouse NO_LCP。因此入场动效只保留位移、不改不透明度，
+   元素首帧即可见，正常注册候选。 */
 @keyframes fadeIn {
   from {
-    opacity: 0;
     transform: translateY(20px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes slideUp {
   from {
-    opacity: 0;
     transform: translateY(30px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
+  animation: fadeIn 1s ease-out both;
 }
 
 .animate-slide-up {
-  animation: slideUp 1s ease-out 0.3s forwards;
-  opacity: 0;
+  animation: slideUp 1s ease-out 0.3s both;
 }
 
 .animate-slide-up-delay {
-  animation: slideUp 1s ease-out 0.6s forwards;
-  opacity: 0;
+  animation: slideUp 1s ease-out 0.6s both;
 }
 </style>

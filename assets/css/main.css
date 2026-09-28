@@ -40,25 +40,23 @@ body {
   background: rgba(255, 255, 255, 0.5);
 }
 
-/* 全局动画 */
+/* 全局动画：入场动效只保留位移/缩放、不改不透明度。
+   改变不透明度的入场动画会使元素在首屏不被注册为 LCP 候选，
+   全屏图又按规范被排除，容易导致 Lighthouse NO_LCP。 */
 @keyframes fadeIn {
   from {
-    opacity: 0;
     transform: translateY(20px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes slideUp {
   from {
-    opacity: 0;
     transform: translateY(30px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -74,23 +72,20 @@ body {
 
 @keyframes scaleIn {
   from {
-    opacity: 0;
     transform: scale(0.9);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
 
 /* 全局动画类 */
 .animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
+  animation: fadeIn 0.8s ease-out both;
 }
 
 .animate-slide-up {
-  animation: slideUp 0.8s ease-out forwards;
-  opacity: 0;
+  animation: slideUp 0.8s ease-out both;
 }
 
 .animate-pulse {
@@ -98,7 +93,7 @@ body {
 }
 
 .animate-scale-in {
-  animation: scaleIn 0.6s ease-out forwards;
+  animation: scaleIn 0.6s ease-out both;
 }
 
 /* 过渡效果 */
