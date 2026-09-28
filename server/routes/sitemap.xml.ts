@@ -19,8 +19,7 @@ function urlEntry(loc: string, lastmod?: string): string {
  */
 export default defineCachedEventHandler(async (event) => {
   const dateKeys = await getAllDateKeys()
-  const { public: { siteUrl } } = useRuntimeConfig(event)
-  const siteOrigin = siteUrl.replace(/\/$/, '') || getRequestURL(event).origin
+  const siteOrigin = getSiteOrigin(event)
 
   const galleryPages = Math.max(1, Math.ceil(dateKeys.length / GALLERY_PAGE_SIZE))
   const newestDate = dateKeys[dateKeys.length - 1]

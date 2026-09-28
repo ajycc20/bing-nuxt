@@ -52,7 +52,7 @@ function buildItemXml(image: ImageInfoFull, siteOrigin: string): string {
  */
 export default defineCachedEventHandler(async (event) => {
   const images = await getRecentWallImages(FEED_SIZE)
-  const siteOrigin = getRequestURL(event).origin
+  const siteOrigin = getSiteOrigin(event)
 
   const feed = [
     '<?xml version="1.0" encoding="UTF-8"?>',
