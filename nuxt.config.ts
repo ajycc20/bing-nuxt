@@ -167,14 +167,17 @@ export default defineNuxtConfig({
     },
   },
 
-  // 中文字体：og 图默认字体 Inter 不含中文字形。
-  // Noto Sans SC 在构建环境（Vercel）从 Google Fonts 拉取并缓冲进渲染器。
-  // 刻意不设 global: true：OG 模板（components/OgImage/*.takumi.vue）已显式
-  // 声明 font-family，设了 global 会把 202 个 CJK 子集 @font-face 注入全局
-  // entry CSS（未压缩 +200KB / brotli +40KB），成为所有页面的渲染阻塞资源。
+  // 中文字体：og 图默认字体 Inter 不含中文字形，OG 模板需要它渲染中文。
+  // 完整 TTF 直接随仓库放在 public/fonts/，provider: 'local' 使构建零网络
+  // 依赖（曾踩坑：Vercel 构建期拉 Google Fonts 静默失败、Bunny 的 woff
+  // 切片是 "NO GLYPH" 占位，都导致线上 OG 出豆腐块）。
+  // global 对本地整字 TTF 只产生 2 条极简 @font-face，与 Google 202 条
+  // CJK 切片声明（+200KB）完全不同；页面 UI 不引用该 family，浏览器不会
+  // 下载 10MB TTF，仅 OG 服务端渲染时读取。
   fonts: {
     families: [
-      { name: 'Noto Sans SC', weights: [400, 700], preload: false },
+      { name: 'Noto Sans SC', provider: 'local', weight: 400, src: '/fonts/NotoSansSC-400.ttf', global: true },
+      { name: 'Noto Sans SC', provider: 'local', weight: 700, src: '/fonts/NotoSansSC-700.ttf', global: true },
     ],
   },
 
@@ -190,10 +193,9 @@ export default defineNuxtConfig({
   ogImage: {
     // 运行时模式：首次请求由函数生成，Nitro ISR / Vercel CDN 长缓存
     enabled: true,
-    // 渲染器补充字体的子集：默认仅 latin，中文会回落到 Inter 出豆腐块。
-    // 由 fontless 构建期从 Google 下载 Noto Sans SC 的简中子集（TTF/WOF）
-    // 进 _og-static-fonts/，仅服务 OG 图，不进页面 CSS。
-    fontSubsets: ['latin', 'chinese-simplified'],
+    // 中文字体改由上方 fonts 块的 local provider（仓库内置 TTF）提供，
+    // 不再使用 fontSubsets 让 fontless 构建期联网下载（Vercel 构建期
+    // 访问 Google Fonts 会静默失败，导致线上 OG 出豆腐块）。
     // 社交分享图标准尺寸 1200x630（模块默认高度 600，需显式对齐模板）
     defaults: {
       width: 1200,
