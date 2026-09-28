@@ -26,6 +26,10 @@ export function useSiteSeo(options: SiteSeoOptions = {}) {
   const route = useRoute()
   const requestUrl = useRequestURL()
   const { public: { siteUrl } } = useRuntimeConfig()
+  const { t } = useI18n()
+
+  // 站名与默认描述随当前语言响应式变化
+  const siteName = computed(() => t('brand.siteName'))
 
   const siteOrigin = computed(() =>
     siteUrl.replace(/\/$/, '') || requestUrl.origin)
@@ -39,19 +43,22 @@ export function useSiteSeo(options: SiteSeoOptions = {}) {
   const canonical = computed(() => `${siteOrigin.value}${normalizedPath.value}`)
   const fullTitle = computed(() => {
     const title = unref(options.title)
-    return title ? `${title} - Bing 每日壁纸` : 'Bing 每日壁纸'
+    return title ? `${title} - ${siteName.value}` : siteName.value
   })
   const description = computed(() =>
     unref(options.description)
-    || '每日更新的 Bing 高清壁纸归档，支持 UHD 横版与手机竖版原图下载。')
-  const image = computed(() => unref(options.image) || '')
+    || t('site.defaultDescription'))
+  // 无图时必须为 undefined（不能传空串）：useSeoMeta 会把空串规范化成
+  // content: true 的 og:image 标签，nuxt-og-image 的 afterResolve 钩子
+  // 再对其调用字符串的 replaceAll，导致 SSR 500
+  const image = computed(() => unref(options.image) || undefined)
   const type = computed(() => unref(options.type) || 'website')
 
   useSeoMeta({
     title: fullTitle,
     description,
     ogType: type,
-    ogSiteName: 'Bing 每日壁纸',
+    ogSiteName: siteName,
     ogTitle: fullTitle,
     ogDescription: description,
     ogUrl: canonical,

@@ -29,21 +29,19 @@ const years = computed(() => {
   return yearList.reverse()
 })
 
-// 生成月份选项
-const months = [
-  { value: '01', label: '1月' },
-  { value: '02', label: '2月' },
-  { value: '03', label: '3月' },
-  { value: '04', label: '4月' },
-  { value: '05', label: '5月' },
-  { value: '06', label: '6月' },
-  { value: '07', label: '7月' },
-  { value: '08', label: '8月' },
-  { value: '09', label: '9月' },
-  { value: '10', label: '10月' },
-  { value: '11', label: '11月' },
-  { value: '12', label: '12月' },
-]
+const { locale, t } = useI18n()
+
+// 月份标签按当前语言本地化：中文“1月”，英文“Jan”。
+// 用固定 UTC 日期取月份短名，避免时区/长度差异。
+const months = computed(() => {
+  const localeTag = locale.value === 'en' ? 'en-US' : 'zh-CN'
+  return Array.from({ length: 12 }, (_, index) => {
+    const monthNumber = index + 1
+    const label = new Intl.DateTimeFormat(localeTag, { month: 'short', timeZone: 'UTC' })
+      .format(Date.UTC(2000, index, 1))
+    return { value: String(monthNumber).padStart(2, '0'), label }
+  })
+})
 
 // SSR 首屏直出：setup 顶层 await，数据随 HTML 输出并写入 payload，
 // hydration 时直接复用 payload，无二次请求。
@@ -138,22 +136,22 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
       <!-- 页面标题 -->
       <div class="mb-12 text-center animate-fade-in">
         <h1 class="text-4xl text-white font-bold font-serif mb-4 md:text-5xl">
-          壁纸画廊
+          {{ t('gallery.title') }}
         </h1>
         <p class="text-lg text-gray-300">
-          探索和下载精美的 Bing 每日壁纸
+          {{ t('gallery.subtitle') }}
         </p>
       </div>
 
       <!-- 筛选区域 -->
       <div class="animate-slide-up filter-container mb-10 p-6 border border-white/20 rounded-2xl bg-white/10 shadow-xl backdrop-blur-sm">
         <h2 class="text-xl text-white font-serif mb-6">
-          筛选
+          {{ t('gallery.filter') }}
         </h2>
         <div class="gap-6 grid grid-cols-1 md:grid-cols-3">
           <!-- 年份选择 -->
           <div class="space-y-2">
-            <label class="text-sm text-gray-300 font-medium block" for="gallery-year">年份</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-year">{{ t('gallery.year') }}</label>
             <div class="relative">
               <select
                 id="gallery-year"
@@ -161,7 +159,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
                 class="text-white px-4 py-3 appearance-none border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
                 <option v-for="year in years" :key="year" :value="year">
-                  {{ year }}年
+                  {{ t('common.yearSuffix', { year }) }}
                 </option>
               </select>
               <div class="pointer-events-none transform right-4 top-1/2 absolute -translate-y-1/2">
@@ -172,7 +170,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
 
           <!-- 月份选择 -->
           <div class="space-y-2">
-            <label class="text-sm text-gray-300 font-medium block" for="gallery-month">月份</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-month">{{ t('gallery.month') }}</label>
             <div class="relative">
               <select
                 id="gallery-month"
@@ -180,7 +178,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
                 class="text-white px-4 py-3 appearance-none border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
                 <option value="">
-                  全年
+                  {{ t('gallery.wholeYear') }}
                 </option>
                 <option v-for="month in months" :key="month.value" :value="month.value">
                   {{ month.label }}
@@ -194,14 +192,14 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
 
           <!-- 搜索框 -->
           <div class="space-y-2">
-            <label class="text-sm text-gray-300 font-medium block" for="gallery-search">搜索</label>
+            <label class="text-sm text-gray-300 font-medium block" for="gallery-search">{{ t('gallery.search') }}</label>
             <div class="relative">
               <div class="i-material-symbols:search text-gray-400 transform transition-colors left-4 top-1/2 absolute -translate-y-1/2" />
               <input
                 id="gallery-search"
                 v-model="searchQuery"
                 type="text"
-                placeholder="搜索壁纸..."
+                :placeholder="t('gallery.searchPlaceholder')"
                 class="text-white py-3 pl-10 pr-4 border border-white/20 rounded-lg bg-white/10 w-full transition-all focus:outline-none hover:border-white/30 focus:ring-2 focus:ring-blue-400"
               >
             </div>
@@ -213,13 +211,13 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
       <div v-if="error" class="text-red-300 py-20 text-center animate-fade-in">
         <div class="i-material-symbols:error-outline mx-auto mb-6 opacity-70 h-20 w-20" />
         <p class="text-xl">
-          壁纸加载失败
+          {{ t('gallery.loadFailed') }}
         </p>
         <button
           class="text-white mt-6 px-6 py-2 rounded-full bg-white/20 transition-colors hover:bg-white/30"
           @click="() => refresh()"
         >
-          重试
+          {{ t('common.retry') }}
         </button>
       </div>
 
@@ -227,7 +225,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
       <div v-else-if="loading" class="py-20 flex flex-col items-center justify-center animate-pulse">
         <div class="mb-4 border-b-2 border-t-2 border-blue-400 rounded-full h-16 w-16 animate-spin" />
         <p class="text-lg text-white">
-          加载中...
+          {{ t('common.loading') }}
         </p>
       </div>
 
@@ -239,7 +237,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
             v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
             :to="`/date/${image.imageKey}`"
-            :aria-label="`查看详情：${image.copyright || image.imageKey}`"
+            :aria-label="t('gallery.viewDetailAria', { copyright: image.copyright || image.imageKey })"
             class="group rounded-xl bg-black/30 block cursor-pointer transition-all duration-300 [aspect-ratio:16/9] relative overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black hover:shadow-2xl hover:-translate-y-1"
           >
             <!-- 图片：容器 aspect-ratio 预留高度消除 CLS；
@@ -267,7 +265,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
             <!-- 悬浮提示：纯视觉徽标 -->
             <div class="bg-black/50 opacity-0 flex pointer-events-none transition-opacity duration-300 items-center inset-0 justify-center absolute group-hover:opacity-100">
               <span class="text-black font-medium px-6 py-2 rounded-full bg-white scale-95 transform transition-transform group-hover:scale-100">
-                查看详情
+                {{ t('gallery.viewDetail') }}
               </span>
             </div>
           </NuxtLink>
@@ -277,10 +275,10 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
         <div v-else class="text-gray-400 py-20 text-center animate-fade-in">
           <div class="i-material-symbols:photo mx-auto mb-6 opacity-50 h-20 w-20" />
           <p class="text-xl">
-            暂无壁纸数据
+            {{ t('gallery.empty') }}
           </p>
           <p class="mt-2">
-            请尝试选择不同的年份和月份
+            {{ t('gallery.emptyHint') }}
           </p>
         </div>
 
@@ -288,13 +286,13 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
         <nav
           v-if="totalPages > 1"
           class="mt-12 flex flex-wrap gap-2 items-center justify-center"
-          aria-label="画廊分页"
+          :aria-label="t('gallery.pagination')"
         >
           <NuxtLink
             :to="`/gallery/${Math.max(1, safePage - 1)}`"
             class="disabled-link text-white px-3 py-2 rounded-lg bg-white/10 transition-colors hover:bg-white/20"
             :class="{ 'pointer-events-none opacity-40': safePage === 1 }"
-            aria-label="上一页"
+            :aria-label="t('gallery.prevPage')"
             @click="markPaging"
           >
             <div class="i-material-symbols:chevron-left h-5 w-5" />
@@ -319,7 +317,7 @@ const imageKeyOf = (image: ImageInfoFull) => image.fullstartdate?.slice(0, 8) ||
             :to="`/gallery/${Math.min(totalPages, safePage + 1)}`"
             class="text-white px-3 py-2 rounded-lg bg-white/10 transition-colors hover:bg-white/20"
             :class="{ 'pointer-events-none opacity-40': safePage === totalPages }"
-            aria-label="下一页"
+            :aria-label="t('gallery.nextPage')"
             @click="markPaging"
           >
             <div class="i-material-symbols:chevron-right h-5 w-5" />

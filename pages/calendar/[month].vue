@@ -13,24 +13,34 @@ const { data, error } = await useAsyncData<string[]>(
   () => $fetch<string[]>(`/api/calendar/${monthKey.value}`),
 )
 
+const { locale, t } = useI18n()
+
+// 月份标签本地化（中文“2024 年 3 月”，英文“March 2024”），与
+// CalendarMonth 内的标题保持同一口径
+const monthLabel = computed(() => {
+  const year = Number(monthKey.value.slice(0, 4))
+  const month = Number(monthKey.value.slice(5, 7))
+  return new Intl.DateTimeFormat(
+    locale.value === 'en' ? 'en-US' : 'zh-CN',
+    { year: 'numeric', month: 'long', timeZone: 'UTC' },
+  ).format(Date.UTC(year, month - 1, 1))
+})
+
 // 非法 / 未来月份：接口 404，页面同步以 404 状态码响应
 if (error.value) {
   throw createError({
     statusCode: error.value.statusCode ?? 404,
-    statusMessage: error.value.statusMessage || `未找到 ${monthKey.value} 的月历`,
+    statusMessage: error.value.statusMessage
+      || t('calendar.notFound', { month: monthKey.value }),
     fatal: true,
   })
 }
 
 const dates = computed(() => data.value ?? [])
 
-const year = Number(monthKey.value.slice(0, 4))
-const month = Number(monthKey.value.slice(5, 7))
-const monthLabel = `${year} 年 ${month} 月`
-
 useSiteSeo({
-  title: `${monthLabel}壁纸月历`,
-  description: `${monthLabel} Bing 每日壁纸月历，点击有图日期查看与下载当日高清壁纸。`,
+  title: computed(() => t('calendar.seoTitle', { month: monthLabel.value })),
+  description: computed(() => t('calendar.seoDescription', { month: monthLabel.value })),
 })
 </script>
 
@@ -40,10 +50,10 @@ useSiteSeo({
       <!-- 页面标题 -->
       <div class="mb-8 text-center animate-fade-in">
         <h1 class="sr-only">
-          Bing 每日壁纸月历
+          {{ t('calendar.titleSr') }}
         </h1>
         <p class="text-sm text-blue-300 tracking-widest uppercase">
-          Bing Wallpaper Calendar
+          {{ t('calendar.eyebrow') }}
         </p>
       </div>
 
@@ -53,11 +63,11 @@ useSiteSeo({
       <div class="text-sm text-gray-400 mt-8 flex flex-wrap gap-6 justify-center">
         <span class="inline-flex gap-2 items-center">
           <span class="rounded-full bg-blue-400 h-2.5 w-2.5" />
-          有壁纸
+          {{ t('calendar.hasWallpaper') }}
         </span>
         <span class="inline-flex gap-2 items-center">
           <span class="border border-white/20 rounded border-dashed h-4 w-4" />
-          暂无壁纸
+          {{ t('calendar.noWallpaper') }}
         </span>
       </div>
     </div>

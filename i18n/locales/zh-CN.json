@@ -1,0 +1,95 @@
+{
+  "brand": {
+    "brandTitle": "Bing 每日壁纸",
+    "brandShort": "Bing 壁纸",
+    "siteName": "Bing 每日壁纸"
+  },
+  "nav": {
+    "primary": "主导航",
+    "home": "首页",
+    "random": "随机",
+    "gallery": "画廊",
+    "calendar": "月历",
+    "about": "关于"
+  },
+  "langSwitcher": {
+    "label": "切换语言"
+  },
+  "common": {
+    "browseGallery": "浏览画廊",
+    "retry": "重试",
+    "loading": "加载中...",
+    "yearSuffix": "{year}年"
+  },
+  "home": {
+    "subtitle": "探索世界各地的美丽风景",
+    "pending": "加载中…",
+    "retryFailed": "加载失败，点击重试",
+    "todayDescription": "今日 Bing 每日壁纸：{copyright}"
+  },
+  "gallery": {
+    "title": "壁纸画廊",
+    "subtitle": "探索和下载精美的 Bing 每日壁纸",
+    "filter": "筛选",
+    "year": "年份",
+    "month": "月份",
+    "wholeYear": "全年",
+    "search": "搜索",
+    "searchPlaceholder": "搜索壁纸...",
+    "loadFailed": "壁纸加载失败",
+    "viewDetail": "查看详情",
+    "viewDetailAria": "查看详情：{copyright}",
+    "empty": "暂无壁纸数据",
+    "emptyHint": "请尝试选择不同的年份和月份",
+    "seoTitle": "壁纸画廊 第 {page} 页",
+    "seoDescription": "按日期归档浏览全部 Bing 每日壁纸，支持按年份、月份与关键词筛选。",
+    "pagination": "画廊分页",
+    "prevPage": "上一页",
+    "nextPage": "下一页"
+  },
+  "calendar": {
+    "prevMonth": "上一月",
+    "nextMonth": "下一月",
+    "imageCount": "当月共 {count} 张壁纸",
+    "weekdays": ["一", "二", "三", "四", "五", "六", "日"],
+    "view": "查看",
+    "titleSr": "Bing 每日壁纸月历",
+    "eyebrow": "Bing Wallpaper Calendar",
+    "hasWallpaper": "有壁纸",
+    "noWallpaper": "暂无壁纸",
+    "seoTitle": "{month}壁纸月历",
+    "seoDescription": "{month} Bing 每日壁纸月历，点击有图日期查看与下载当日高清壁纸。",
+    "notFound": "未找到 {month} 的月历"
+  },
+  "detail": {
+    "downloadLandscape": "下载横版 UHD",
+    "downloadPortrait": "下载竖版",
+    "viewOriginal": "查看原图",
+    "backToGallery": "返回画廊",
+    "earliest": "已是最早",
+    "latest": "已是最新",
+    "notFound": "未找到 {date} 的壁纸",
+    "dateNavAria": "日期导航",
+    "description": "Bing 每日壁纸 {date}：{copyright}"
+  },
+  "random": {
+    "title": "随机壁纸",
+    "description": "随机探索一条 Bing 每日壁纸。",
+    "switching": "换图中…",
+    "next": "换一张"
+  },
+  "about": {
+    "title": "关于",
+    "description": "关于 Bing 每日壁纸项目与作者 ajycc20，一个使用 Nuxt 4 构建的高清壁纸归档站点。",
+    "aboutMe": "关于我",
+    "frontendDev": "前端开发者",
+    "github": "Github主页",
+    "aboutProject": "关于项目",
+    "p1": "这个项目展示了 Bing 每日壁纸，希望你喜欢！",
+    "p2": "项目使用 Nuxt.js 4 框架开发，支持每日壁纸展示、随机壁纸和画廊功能。",
+    "p3": "感谢你的访问！"
+  },
+  "site": {
+    "defaultDescription": "每日更新的 Bing 高清壁纸归档，支持 UHD 横版与手机竖版原图下载。"
+  }
+}

@@ -8,10 +8,19 @@ const props = defineProps<{
   dates: string[]
 }>()
 
+const { locale, t, tm } = useI18n()
+
 const year = computed(() => Number(props.monthKey.slice(0, 4)))
 const month = computed(() => Number(props.monthKey.slice(5, 7)))
 
-const monthLabel = computed(() => `${year.value} 年 ${month.value} 月`)
+// 月份标题本地化：中文“2024 年 3 月”，英文“March 2024”
+const monthLabel = computed(() => new Intl.DateTimeFormat(
+  locale.value === 'en' ? 'en-US' : 'zh-CN',
+  { year: 'numeric', month: 'long', timeZone: 'UTC' },
+).format(Date.UTC(year.value, month.value - 1, 1)))
+
+// 星期表头本地化（周一起行），来自消息文件 calendar.weekdays
+const weekdayLabels = computed(() => tm('calendar.weekdays') as string[])
 
 // 以下均按 UTC 计算：日期键本身无时区语义，SSR / CDN 缓存内容须与服务器时区无关。
 // 当月第一天是星期几：0=周日 … 6=周六，月历按周一起行
@@ -71,7 +80,7 @@ const imageCount = computed(() => props.dates.length)
         class="text-white px-4 py-2 rounded-full bg-white/10 inline-flex gap-1 transition-colors items-center hover:bg-white/20"
       >
         <span class="i-material-symbols:chevron-left h-5 w-5" />
-        上一月
+        {{ t('calendar.prevMonth') }}
       </NuxtLink>
       <span v-else class="w-24" />
 
@@ -80,7 +89,7 @@ const imageCount = computed(() => props.dates.length)
           {{ monthLabel }}
         </h2>
         <p class="text-sm text-gray-400 mt-1">
-          当月共 {{ imageCount }} 张壁纸
+          {{ t('calendar.imageCount', { count: imageCount }) }}
         </p>
       </div>
 
@@ -89,7 +98,7 @@ const imageCount = computed(() => props.dates.length)
         :to="`/calendar/${nextMonthKey}`"
         class="text-white px-4 py-2 rounded-full bg-white/10 inline-flex gap-1 transition-colors items-center hover:bg-white/20"
       >
-        下一月
+        {{ t('calendar.nextMonth') }}
         <span class="i-material-symbols:chevron-right h-5 w-5" />
       </NuxtLink>
       <span v-else class="w-24" />
@@ -98,7 +107,7 @@ const imageCount = computed(() => props.dates.length)
     <!-- 星期表头：周一起行 -->
     <div class="mb-2 gap-2 grid grid-cols-7">
       <div
-        v-for="label in ['一', '二', '三', '四', '五', '六', '日']"
+        v-for="label in weekdayLabels"
         :key="label"
         class="text-sm text-gray-400 font-medium py-2 text-center"
       >
@@ -126,7 +135,7 @@ const imageCount = computed(() => props.dates.length)
             class="text-xs opacity-0 transition-opacity group-hover:opacity-100"
             :class="isToday(day) ? 'text-blue-200' : 'text-gray-300'"
           >
-            查看
+            {{ t('calendar.view') }}
           </span>
           <span class="rounded-full bg-blue-400 h-1.5 w-1.5 right-1.5 top-1.5 absolute" />
         </NuxtLink>

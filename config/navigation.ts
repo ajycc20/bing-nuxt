@@ -1,33 +1,34 @@
 export interface NavigationItem {
   to: string
-  name: string
+  /** 文案对应的 i18n key（nav.*） */
+  nameKey: string
   icon: string
 }
 
 export const navigationItems: NavigationItem[] = [
   {
     to: '/',
-    name: '首页',
+    nameKey: 'nav.home',
     icon: 'i-material-symbols:home',
   },
   {
     to: '/random',
-    name: '随机',
+    nameKey: 'nav.random',
     icon: 'i-material-symbols:shuffle',
   },
   {
     to: '/gallery',
-    name: '画廊',
+    nameKey: 'nav.gallery',
     icon: 'i-material-symbols:grid-on',
   },
   {
     to: '/calendar',
-    name: '月历',
+    nameKey: 'nav.calendar',
     icon: 'i-material-symbols:calendar-month',
   },
   {
     to: '/about',
-    name: '关于',
+    nameKey: 'nav.about',
     icon: 'i-material-symbols:info',
   },
 ]

@@ -3,9 +3,11 @@ definePageMeta({
   layout: 'default',
 })
 
+const { t } = useI18n()
+
 useSiteSeo({
-  title: '关于',
-  description: '关于 Bing 每日壁纸项目与作者 ajycc20，一个使用 Nuxt 4 构建的高清壁纸归档站点。',
+  title: computed(() => t('about.title')),
+  description: computed(() => t('about.description')),
 })
 </script>
 
@@ -13,7 +15,7 @@ useSiteSeo({
   <div class="px-4 py-20 flex flex-col min-h-screen items-center justify-center from-black/80 to-black/90 bg-gradient-to-b">
     <div class="p-8 border border-white/20 rounded-2xl bg-white/10 max-w-md w-full shadow-xl animate-fade-in backdrop-blur-sm">
       <h1 class="text-4xl text-white font-bold font-serif mb-8 text-center">
-        关于我
+        {{ t('about.aboutMe') }}
       </h1>
 
       <div class="mb-10 flex flex-col items-center">
@@ -28,7 +30,7 @@ useSiteSeo({
           ajycc20
         </h2>
         <p class="animate-slide-up text-gray-300" style="animation-delay: 0.3s">
-          前端开发者
+          {{ t('about.frontendDev') }}
         </p>
       </div>
 
@@ -43,7 +45,7 @@ useSiteSeo({
           <div class="rounded-full bg-white/10 flex h-10 w-10 transition-colors items-center justify-center group-hover:bg-white/20">
             <div class="i-grommet-icons:github text-gray-300 h-5 w-5 transition-colors group-hover:text-white" />
           </div>
-          <span class="text-white">Github主页</span>
+          <span class="text-white">{{ t('about.github') }}</span>
           <div class="i-material-symbols:open-in-new text-gray-400 ml-auto h-4 w-4 transition-colors group-hover:text-gray-300" />
         </a>
 
@@ -62,14 +64,14 @@ useSiteSeo({
 
       <div class="animate-slide-up mt-10 pt-6 border-t border-white/20" style="animation-delay: 0.6s">
         <h3 class="text-lg text-white font-medium mb-4 text-center">
-          关于项目
+          {{ t('about.aboutProject') }}
         </h3>
         <p class="text-gray-400 leading-relaxed text-center">
-          这个项目展示了 Bing 每日壁纸，希望你喜欢！
+          {{ t('about.p1') }}
           <br><br>
-          项目使用 Nuxt.js 4 框架开发，支持每日壁纸展示、随机壁纸和画廊功能。
+          {{ t('about.p2') }}
           <br><br>
-          感谢你的访问！
+          {{ t('about.p3') }}
         </p>
       </div>
     </div>

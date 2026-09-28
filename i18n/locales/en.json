@@ -1,0 +1,95 @@
+{
+  "brand": {
+    "brandTitle": "Bing Daily Wallpaper",
+    "brandShort": "Bing Wallpaper",
+    "siteName": "Bing Daily Wallpaper"
+  },
+  "nav": {
+    "primary": "Primary navigation",
+    "home": "Home",
+    "random": "Random",
+    "gallery": "Gallery",
+    "calendar": "Calendar",
+    "about": "About"
+  },
+  "langSwitcher": {
+    "label": "Switch language"
+  },
+  "common": {
+    "browseGallery": "Browse Gallery",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "yearSuffix": "{year}"
+  },
+  "home": {
+    "subtitle": "Discover beautiful scenery around the world",
+    "pending": "Loading…",
+    "retryFailed": "Failed to load, click to retry",
+    "todayDescription": "Today's Bing daily wallpaper: {copyright}"
+  },
+  "gallery": {
+    "title": "Wallpaper Gallery",
+    "subtitle": "Explore and download stunning Bing daily wallpapers",
+    "filter": "Filter",
+    "year": "Year",
+    "month": "Month",
+    "wholeYear": "All year",
+    "search": "Search",
+    "searchPlaceholder": "Search wallpapers...",
+    "loadFailed": "Failed to load wallpapers",
+    "viewDetail": "View details",
+    "viewDetailAria": "View details: {copyright}",
+    "empty": "No wallpapers found",
+    "emptyHint": "Try selecting a different year and month",
+    "seoTitle": "Wallpaper Gallery - Page {page}",
+    "seoDescription": "Browse the full archive of Bing daily wallpapers by date, filterable by year, month, and keyword.",
+    "pagination": "Gallery pagination",
+    "prevPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "calendar": {
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "imageCount": "{count} wallpapers this month",
+    "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "view": "View",
+    "titleSr": "Bing Daily Wallpaper Calendar",
+    "eyebrow": "Bing Wallpaper Calendar",
+    "hasWallpaper": "Has wallpaper",
+    "noWallpaper": "No wallpaper",
+    "seoTitle": "{month} Wallpaper Calendar",
+    "seoDescription": "{month} Bing daily wallpaper calendar. Click a date with a wallpaper to view and download that day's HD image.",
+    "notFound": "Calendar not found for {month}"
+  },
+  "detail": {
+    "downloadLandscape": "Download Landscape UHD",
+    "downloadPortrait": "Download Portrait",
+    "viewOriginal": "View Original",
+    "backToGallery": "Back to Gallery",
+    "earliest": "Already at the earliest",
+    "latest": "Already at the latest",
+    "notFound": "Wallpaper not found for {date}",
+    "dateNavAria": "Date navigation",
+    "description": "Bing daily wallpaper {date}: {copyright}"
+  },
+  "random": {
+    "title": "Random Wallpaper",
+    "description": "Explore a random Bing daily wallpaper.",
+    "switching": "Switching…",
+    "next": "Next one"
+  },
+  "about": {
+    "title": "About",
+    "description": "About the Bing Daily Wallpaper project and its author ajycc20, an HD wallpaper archive built with Nuxt 4.",
+    "aboutMe": "About Me",
+    "frontendDev": "Frontend Developer",
+    "github": "GitHub Profile",
+    "aboutProject": "About the Project",
+    "p1": "This project showcases the Bing daily wallpaper. Hope you enjoy it!",
+    "p2": "Built with Nuxt.js 4, supporting daily wallpaper display, random wallpapers, and a gallery.",
+    "p3": "Thanks for visiting!"
+  },
+  "site": {
+    "defaultDescription": "Daily updated Bing HD wallpaper archive with UHD landscape and mobile portrait original downloads."
+  }
+}

@@ -9,9 +9,11 @@ const { image, avatarUrl, copyright, error, pending, refresh } = await useImageI
   key: 'homeImage',
 })
 
+const { t } = useI18n()
+
 useSiteSeo({
   title: '',
-  description: computed(() => (copyright.value ? `今日 Bing 每日壁纸：${copyright.value}` : '')),
+  description: computed(() => (copyright.value ? t('home.todayDescription', { copyright: copyright.value }) : '')),
 })
 
 // 社交分享图：复用 SSR 已取到的今日壁纸，defineOgImage 自动注入
@@ -45,14 +47,14 @@ async function retry() {
         :disabled="pending"
         @click="retry"
       >
-        {{ pending ? '加载中…' : '加载失败，点击重试' }}
+        {{ pending ? t('home.pending') : t('home.retryFailed') }}
       </button>
       <NuxtLink
         v-else
         to="/gallery"
         class="text-white font-medium px-8 py-3 border border-white/30 rounded-full bg-white/20 transition-all duration-300 backdrop-blur-sm hover:bg-white/30 hover:shadow-lg hover:scale-105"
       >
-        浏览画廊
+        {{ t('common.browseGallery') }}
       </NuxtLink>
     </template>
   </DefaultPage>

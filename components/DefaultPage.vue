@@ -4,6 +4,8 @@ const props = defineProps<{
   copyright: string
 }>()
 
+const { t } = useI18n()
+
 // 英雄图是首屏 LCP 元素：在 head 中预加载，让浏览器尽早发起请求，
 // 不与 JS 解析/水合争抢发现时机。图片跨域取自 cn.bing.com，需带 crossorigin。
 useHead(() => ({
@@ -20,7 +22,7 @@ useHead(() => ({
       <img
         v-if="avatarUrl"
         :src="avatarUrl"
-        :alt="copyright || 'Bing 每日壁纸'"
+        :alt="copyright || t('brand.brandTitle')"
         fetchpriority="high"
         loading="eager"
         decoding="async"
@@ -35,10 +37,10 @@ useHead(() => ({
       <!-- 标题 -->
       <div class="mb-8 text-center animate-fade-in">
         <h1 class="text-4xl text-white font-bold text-shadow-lg mb-4 lg:text-7xl md:text-6xl">
-          Bing 每日壁纸
+          {{ t('brand.brandTitle') }}
         </h1>
         <p class="text-xl text-gray-200 text-shadow-md md:text-2xl">
-          探索世界各地的美丽风景
+          {{ t('home.subtitle') }}
         </p>
       </div>
 
@@ -56,7 +58,7 @@ useHead(() => ({
             to="/gallery"
             class="text-white font-medium px-8 py-3 border border-white/30 rounded-full bg-white/20 transition-all duration-300 backdrop-blur-sm hover:bg-white/30 hover:shadow-lg hover:scale-105"
           >
-            浏览画廊
+            {{ t('common.browseGallery') }}
           </NuxtLink>
         </slot>
       </div>

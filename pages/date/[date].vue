@@ -18,10 +18,13 @@ const { data, error } = await useAsyncData<DateDetailResponse>(
 
 // 非法 / 不存在日期：服务端接口返回 404。这里显式抛出，
 // 使页面本身也以 404 状态码响应，而非 200 外壳里包错误载荷。
+const { locale, t } = useI18n()
+
 if (error.value || !data.value) {
   throw createError({
     statusCode: error.value?.statusCode ?? 404,
-    statusMessage: error.value?.statusMessage || `未找到 ${dateKey.value} 的壁纸`,
+    statusMessage: error.value?.statusMessage
+      || t('detail.notFound', { date: dateKey.value }),
     fatal: true,
   })
 }
@@ -30,23 +33,44 @@ const image = computed(() => data.value?.image ?? null)
 const prevDateKey = computed(() => data.value?.prevDateKey ?? null)
 const nextDateKey = computed(() => data.value?.nextDateKey ?? null)
 
+// 上一日 / 下一日日期键（yyyyMMdd）格式化为本地化短日期
+function formatKeyLabel(key: string | null) {
+  if (!key)
+    return ''
+  const date = new Date(`${key}T00:00:00Z`)
+  if (Number.isNaN(date.getTime()))
+    return key
+  return new Intl.DateTimeFormat(
+    locale.value === 'en' ? 'en-US' : 'zh-CN',
+    { month: 'short', day: 'numeric', timeZone: 'UTC' },
+  ).format(date)
+}
+const prevDateLabel = computed(() => formatKeyLabel(prevDateKey.value))
+const nextDateLabel = computed(() => formatKeyLabel(nextDateKey.value))
+
 // 主图：优先 UHD，缺失时退回全尺寸
 const previewSrc = computed(() => (image.value ? getPreviewSrc(image.value) : ''))
 
 // og 分享图固定用 1080p 全尺寸，避免拉取 5MB 的 UHD 原图
 const ogImageSrc = computed(() => (image.value ? getOgImageSrc(image.value) : ''))
 
-// 中文日期展示：2024年3月15日
+// 日期展示本地化：中文“2024年3月15日”，英文“March 15, 2024”
 const displayDate = computed(() => {
-  const date = new Date(`${dateKey.value}T00:00:00`)
+  const date = new Date(`${dateKey.value}T00:00:00Z`)
   if (Number.isNaN(date.getTime()))
     return dateKey.value
-  return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+  return new Intl.DateTimeFormat(
+    locale.value === 'en' ? 'en-US' : 'zh-CN',
+    { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' },
+  ).format(date)
 })
 
 // SEO：标题 / 描述 / 社交卡片 / canonical 统一收口
 const pageTitle = computed(() => image.value?.copyright || dateKey.value)
-const pageDescription = computed(() => `Bing 每日壁纸 ${displayDate.value}：${image.value?.copyright || ''}`)
+const pageDescription = computed(() => t('detail.description', {
+  date: displayDate.value,
+  copyright: image.value?.copyright || '',
+}))
 
 const { canonical } = useSiteSeo({
   title: pageTitle,
@@ -120,14 +144,14 @@ useHead(() => ({
           class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
         >
           <div class="i-material-symbols:desktop-windows h-5 w-5" />
-          下载横版 UHD
+          {{ t('detail.downloadLandscape') }}
         </a>
         <a
           :href="`/download/${dateKey}?orientation=portrait`"
           class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
         >
           <div class="i-material-symbols:smartphone h-5 w-5" />
-          下载竖版
+          {{ t('detail.downloadPortrait') }}
         </a>
         <a
           v-if="image"
@@ -137,38 +161,38 @@ useHead(() => ({
           class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
         >
           <div class="i-material-symbols:open-in-new h-5 w-5" />
-          查看原图
+          {{ t('detail.viewOriginal') }}
         </a>
         <NuxtLink
           to="/gallery"
           class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
         >
           <div class="i-material-symbols:grid-view h-5 w-5" />
-          返回画廊
+          {{ t('detail.backToGallery') }}
         </NuxtLink>
       </div>
 
       <!-- 上一日 / 下一日：导航到索引中实际有数据的相邻日期 -->
-      <nav class="mt-12 flex gap-4 items-center justify-between" aria-label="日期导航">
+      <nav class="mt-12 flex gap-4 items-center justify-between" :aria-label="t('detail.dateNavAria')">
         <NuxtLink
           v-if="prevDateKey"
           :to="`/date/${prevDateKey}`"
           class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
         >
           <div class="i-material-symbols:chevron-left h-5 w-5" />
-          {{ prevDateKey }}
+          {{ prevDateLabel }}
         </NuxtLink>
-        <span v-else class="text-gray-500 px-5 py-3">已是最早</span>
+        <span v-else class="text-gray-500 px-5 py-3">{{ t('detail.earliest') }}</span>
 
         <NuxtLink
           v-if="nextDateKey"
           :to="`/date/${nextDateKey}`"
           class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
         >
-          {{ nextDateKey }}
+          {{ nextDateLabel }}
           <div class="i-material-symbols:chevron-right h-5 w-5" />
         </NuxtLink>
-        <span v-else class="text-gray-500 px-5 py-3">已是最新</span>
+        <span v-else class="text-gray-500 px-5 py-3">{{ t('detail.latest') }}</span>
       </nav>
     </div>
   </div>

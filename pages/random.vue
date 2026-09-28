@@ -11,10 +11,12 @@ const { data } = await useFetch<ImageInfoFull>('/api/random', {
   key: 'randomImage',
 })
 
+const { t } = useI18n()
+
 // 随机结果不稳定，禁止搜索引擎收录，避免与详情页重复内容竞争
 useSiteSeo({
-  title: '随机壁纸',
-  description: '随机探索一条 Bing 每日壁纸。',
+  title: computed(() => t('random.title')),
+  description: computed(() => t('random.description')),
   image: computed(() => data.value ? getPreviewSrc(data.value) : ''),
   noindex: true,
 })
@@ -35,13 +37,13 @@ const { switching, nextImage } = useRandomPrefetch(data)
         :disabled="switching"
         @click="nextImage"
       >
-        {{ switching ? '换图中…' : '换一张' }}
+        {{ switching ? t('random.switching') : t('random.next') }}
       </button>
       <NuxtLink
         to="/gallery"
         class="text-white font-medium px-8 py-3 border border-white/30 rounded-full bg-white/20 transition-all duration-300 backdrop-blur-sm hover:bg-white/30 hover:shadow-lg hover:scale-105"
       >
-        浏览画廊
+        {{ t('common.browseGallery') }}
       </NuxtLink>
     </template>
   </DefaultPage>

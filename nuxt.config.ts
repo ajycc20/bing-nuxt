@@ -18,7 +18,28 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     'nuxt-og-image',
     '@vite-pwa/nuxt',
+    '@nuxtjs/i18n',
   ],
+
+  // 界面国际化：中英双语，URL 不区分语言前缀（no_prefix）。
+  // 默认且 SSR 恒出简体中文：no_prefix 与页面 ISR/预渲染共存时，CDN 只按
+  // 路径缓存一份 HTML，无法按 Cookie / Accept-Language 区分，故浏览器语言
+  // 检测放到客户端挂载后进行（见 plugins/i18n-browser-detect.client.ts），
+  // 英文用户首屏会短暂显示中文、随后就地切换，语言选择写入 Cookie 持久化。
+  // v10 起语言消息默认由 Nitro 运行时端点 /_i18n/** 按需提供（不再打进
+  // 客户端 chunk），缓存策略见下方 routeRules 与 workbox 配置。
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'zh-CN',
+    langDir: 'locales',
+    locales: [
+      { code: 'zh-CN', language: 'zh-CN', file: 'zh-CN.json', name: '简体中文' },
+      { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
+    ],
+    // 关闭模块自带的浏览器检测（含服务端 Accept-Language 分流），
+    // 改由客户端插件统一处理，保证 SSR/ISR 输出确定、不产生缓存分化
+    detectBrowserLanguage: false,
+  },
 
   // PWA：可安装、离线可浏览已缓存内容、发布后自动更新。
   // registerType autoUpdate 会让新 SW 立即 skipWaiting + clientsClaim，
@@ -97,6 +118,17 @@ export default defineNuxtConfig({
             expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
           },
         },
+        // i18n 语言消息端点（/_i18n/:hash/:locale/messages.json）：路径带
+        // 构建 hash、内容不可变，CacheFirst 后离线也能切换已访问过的语言
+        {
+          urlPattern: /\/_i18n\//,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'i18n-messages',
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          },
+        },
         // Bing 壁纸缩略图（跨域 *.bing.com/th）：同一 id 的图片内容不变，
         // CacheFirst 最省流量。跨域响应为 opaque（status 0），需显式允许；
         // 配额紧张时优先清此缓存（purgeOnQuotaError）。
@@ -173,10 +205,10 @@ export default defineNuxtConfig({
   css: ['@unocss/reset/tailwind.css', '~/assets/css/main.css'],
 
   app: {
-    // 全局语言与默认标题：避免 html 缺 lang、页面缺 title 的可访问性问题
     head: {
+      // SSR/ISR 恒出默认 zh-CN，首屏 HTML 先带 lang="zh-CN"；
+      // 客户端语言检测插件挂载后会按实际语言响应式更新该属性
       htmlAttrs: { lang: 'zh-CN' },
-      title: 'Bing 每日壁纸',
       meta: [
         // 浏览器地址栏 / 窗口主题色（Chrome Android 等）
         { name: 'theme-color', content: '#2563EB' },
@@ -237,6 +269,11 @@ export default defineNuxtConfig({
       // og 分享图：v6 运行时路径为 /_og/d（动态）与 /_og/s（预渲染静态），
       // 首次请求生成，之后 CDN 长缓存，0 回源 KV
       '/_og/**': { isr: 86400 },
+      // i18n v10 语言消息运行时端点：路径中的 :hash 段随构建内容变化，
+      // 天然不可变，可安全长缓存一年，语言切换 0 回源、无函数冷启动
+      '/_i18n/**': {
+        headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+      },
       // 随机接口不做 ISR：每次都应给出不同结果，避免缓存命中导致重复
       '/api/random': {
         cache: false,
