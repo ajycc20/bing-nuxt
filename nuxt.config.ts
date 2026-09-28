@@ -253,8 +253,10 @@ export default defineNuxtConfig({
       '/gallery': {
         redirect: '/gallery/1',
       },
+      // Vercel ISR + allowQuery 时必须显式 passQuery，否则平台重写
+      // req.url 会丢掉查询串，handler 收不到 year/month 而抛 400
       '/api/gallery': {
-        isr: { expiration: 60, allowQuery: ['year', 'month'] },
+        isr: { expiration: 60, allowQuery: ['year', 'month'], passQuery: true },
       },
       // 历史详情：数据接口与页面均按日期路径参数化，ISR 一天；
       // CDN 命中时 0 条 KV 命令
