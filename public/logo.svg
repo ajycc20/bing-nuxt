@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- PWA 图标源文件：与 og 模板一致的蓝底白字 B。
+       圆形直径约占画布 70%，为 maskable 安全区留白。 -->
+  <circle cx="256" cy="256" r="182" fill="#2563EB"/>
+  <text x="256" y="256" text-anchor="middle" dominant-baseline="central"
+        font-family="'Helvetica Neue', Arial, sans-serif" font-size="232"
+        font-weight="700" fill="#FFFFFF">B</text>
+</svg>

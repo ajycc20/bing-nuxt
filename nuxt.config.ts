@@ -11,7 +11,129 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['@vueuse/nuxt', '@unocss/nuxt', '@nuxt/icon', '@nuxt/fonts', 'nuxt-og-image'],
+  modules: [
+    '@vueuse/nuxt',
+    '@unocss/nuxt',
+    '@nuxt/icon',
+    '@nuxt/fonts',
+    'nuxt-og-image',
+    '@vite-pwa/nuxt',
+  ],
+
+  // PWA：可安装、离线可浏览已缓存内容、发布后自动更新。
+  // registerType autoUpdate 会让新 SW 立即 skipWaiting + clientsClaim，
+  // 用户下次交互即用上新版本，无需手动点“刷新”。
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      id: '/',
+      name: 'Bing 每日壁纸',
+      short_name: 'Bing 壁纸',
+      description: '每日更新的 Bing 高清壁纸，支持在线浏览、历史归档、月历检索与高清下载。',
+      lang: 'zh-CN',
+      dir: 'ltr',
+      start_url: '/',
+      scope: '/',
+      display: 'standalone',
+      // 启动屏与 maskable 图标同为蓝底白 B，避免开屏闪烁；
+      // theme_color 决定 Android 状态栏与窗口配色
+      theme_color: '#2563EB',
+      background_color: '#2563EB',
+      icons: [
+        { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        { src: '/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
+    },
+    workbox: {
+      // 清理旧版本残留的缓存命名空间，避免历史缓存占空间
+      cleanupOutdatedCaches: true,
+      // 预缓存范围：只收核心构建产物（脚本/样式）与站点小图标。
+      // 刻意不收字体：@nuxt/fonts 产出的 _fonts/ 子集达 4.7MB、og-image
+      // 专用的 _og-static-fonts/ 达 3.4MB，前者按需运行时缓存即可，后者
+      // 仅供服务端渲染 og 图、浏览器完全用不到。
+      globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+      globIgnores: ['_fonts/**', '_og-static-fonts/**', 'sw.js', 'workbox-*.js'],
+      // 本站是 SSR（非纯客户端 SPA），不存在可兜底全部路由的固定 index.html，
+      // 显式关闭默认 navigateFallback，导航改由下方 NetworkFirst 规则处理。
+      navigateFallback: undefined,
+      runtimeCaching: [
+        // 随机接口必须每次回源、绝不进缓存：否则“换一张”会反复命中同一图。
+        // NetworkOnly 同时保证在线正常、离线时该功能明确失效而非给旧数据。
+        {
+          urlPattern: /\/api\/random/,
+          handler: 'NetworkOnly',
+        },
+        // 页面字体子集（@nuxt/fonts 的 /_fonts/*.woff2）：文件名带 hash、
+        // 内容不变，命中即用，只缓存页面实际加载过的字体，避免全量预装。
+        {
+          urlPattern: /\/_fonts\//,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'fonts',
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          },
+        },
+        // 其余数据接口（gallery/date/calendar）：在线始终后台刷新，
+        // 离线时可读上次缓存，支撑断网浏览历史详情与归档。
+        {
+          urlPattern: /\/api\/(?!random)/,
+          handler: 'StaleWhileRevalidate',
+          options: {
+            cacheName: 'api-cache',
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 60, maxAgeSeconds: 86400 },
+          },
+        },
+        // 带内容 hash 的构建产物不可变，命中即用；长缓存安全
+        {
+          urlPattern: /\/_nuxt\//,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'nuxt-assets',
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          },
+        },
+        // Bing 壁纸缩略图（跨域 *.bing.com/th）：同一 id 的图片内容不变，
+        // CacheFirst 最省流量。跨域响应为 opaque（status 0），需显式允许；
+        // 配额紧张时优先清此缓存（purgeOnQuotaError）。
+        {
+          urlPattern: ({ url, request }) =>
+            request.destination === 'image' && url.hostname.endsWith('bing.com'),
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'bing-images',
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 60 * 60 * 24 * 30,
+              purgeOnQuotaError: true,
+            },
+          },
+        },
+        // 页面导航：在线优先拿最新 SSR HTML，网络异常/离线时退回已缓存页面
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'pages',
+            networkTimeoutSeconds: 3,
+            cacheableResponse: { statuses: [0, 200] },
+            expiration: { maxEntries: 20, maxAgeSeconds: 86400 },
+          },
+        },
+      ],
+    },
+    // 开发模式默认不启用 SW，避免 Service Worker 缓存干扰日常 HMR；
+    // 如需在 dev 下调试离线，可临时设 PWA_DEV_ENABLED=1 开启。
+    devOptions: {
+      enabled: process.env.PWA_DEV_ENABLED === '1',
+      type: 'module',
+    },
+  },
 
   // 中文字体：og 图默认字体 Inter 不含中文字形。
   // Noto Sans SC 在构建环境（Vercel）从 Google Fonts 拉取并缓冲进渲染器；
@@ -55,9 +177,23 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'zh-CN' },
       title: 'Bing 每日壁纸',
-      // RSS 订阅发现：浏览器 / 阅读器可在任意页面感知到 /feed.xml
+      meta: [
+        // 浏览器地址栏 / 窗口主题色（Chrome Android 等）
+        { name: 'theme-color', content: '#2563EB' },
+        // iOS Safari“添加到主屏幕”后以独立 App 形态运行（无浏览器外壳）
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        // 状态栏样式：default 不与深色底冲突；主屏幕图标下的名称
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+        { name: 'apple-mobile-web-app-title', content: 'Bing 壁纸' },
+      ],
       link: [
+        // RSS 订阅发现：浏览器 / 阅读器可在任意页面感知到 /feed.xml
         { rel: 'alternate', type: 'application/rss+xml', title: 'Bing 每日壁纸', href: '/feed.xml' },
+        // 站点图标：矢量 SVG 给现代浏览器，ICO 给旧环境，iOS 主屏幕单独用 PNG
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon-180x180.png' },
       ],
     },
   },
@@ -104,6 +240,34 @@ export default defineNuxtConfig({
       // 随机接口不做 ISR：每次都应给出不同结果，避免缓存命中导致重复
       '/api/random': {
         cache: false,
+      },
+      // PWA 更新链路必须“每次校验”：sw.js 与 manifest 若被 CDN/浏览器
+      // 长缓存，新版本 SW 无法触发、自动更新会失效。强制协商缓存。
+      '/sw.js': {
+        headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+      },
+      '/manifest.webmanifest': {
+        headers: { 'Cache-Control': 'public, max-age=0, must-revalidate' },
+      },
+      // workbox-<hash>.js 的 immutable 头无法写在 routeRules：其 key 用
+      // radix3 按路径段匹配，不能表达“根目录下 workbox- 前缀文件”，
+      // '/workbox-*.js' 与 '/workbox-**' 实测均不命中。改用 nitro.vercel
+      // 的 Vercel 正则路由实现（见下方 vercel.config.routes）。
+    },
+    // Vercel 构建输出（Build Output API）附加路由，会与 Nitro 自动生成的
+    // .vercel/output/config.json 合并。workbox-<hash>.js 由 PWA 插件产出在
+    // 站点根目录、文件名带内容 hash，可安全长缓存（新版本 SW 会引用新 hash
+    // 地址）。用 Vercel PCRE 正则精确匹配并加 immutable 头；continue:true
+    // 表示加完头后继续交给后续 filesystem 处理返回该文件。
+    vercel: {
+      config: {
+        routes: [
+          {
+            src: '^/workbox-[^/]+\\.js$',
+            headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+            continue: true,
+          },
+        ],
       },
     },
   },
