@@ -260,21 +260,24 @@ export default defineNuxtConfig({
       '/gallery': {
         redirect: '/gallery/1',
       },
-      // Vercel ISR + allowQuery 时必须显式 passQuery，否则平台重写
-      // req.url 会丢掉查询串，handler 收不到 year/month 而抛 400
+      // Vercel ISR + allowQuery 只决定哪些查询参数参与缓存键，并不能让查询串
+      // 到达函数；回源重新生成时平台默认剥离查询串，必须显式 passQuery 才会把
+      // 原始查询串透传给被调用函数（allowQuery 过滤仍生效）。
       '/api/gallery': {
         isr: { expiration: 60, allowQuery: ['year', 'month'], passQuery: true },
       },
       // 历史详情：数据接口与页面均按日期路径参数化，ISR 一天；
-      // market 查询参与缓存键（CN 默认视图与海外市场分开存），CDN 命中时 0 条 KV 命令
-      '/api/date/**': { isr: { expiration: 86400, allowQuery: ['market'] } },
-      '/date/**': { isr: { expiration: 86400, allowQuery: ['market'] } },
+      // market 查询参与缓存键（CN 默认视图与海外市场分开存），CDN 命中时 0 条 KV 命令；
+      // passQuery 保证回源时 handler 能读到 market，否则各市场缓存副本都会被错误写成 CN
+      '/api/date/**': { isr: { expiration: 86400, allowQuery: ['market'], passQuery: true } },
+      '/date/**': { isr: { expiration: 86400, allowQuery: ['market'], passQuery: true } },
       // 月历：每个月份路径独立、单命令聚合，接口与页面均 ISR 一天；
       // /calendar 入口即时 302 到当月，不做缓存
       '/api/calendar/**': { isr: 86400 },
       '/calendar/**': { isr: 86400 },
-      // 下载代理只产生 302，按 orientation / market 区分缓存键，ISR 一天
-      '/download/**': { isr: { expiration: 86400, allowQuery: ['orientation', 'market'] } },
+      // 下载代理只产生 302，按 orientation / market 区分缓存键，ISR 一天；
+      // passQuery 保证回源时能读到 orientation / market，否则 302 恒指向 CN 默认竖图
+      '/download/**': { isr: { expiration: 86400, allowQuery: ['orientation', 'market'], passQuery: true } },
       // 多市场采集端点：每次都要实际执行采集逻辑，绝不缓存
       '/api/markets/**': {
         cache: false,

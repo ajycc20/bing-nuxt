@@ -8,7 +8,6 @@ import {
 } from '~/server/utils/market-store'
 
 export default defineEventHandler(async (event): Promise<DateDetailResponse> => {
-  console.log('[DEBUG date]', event.node.req.url, '| x-now-route-matches =', event.node.req.headers['x-now-route-matches'])
   const rawDate = getRouterParam(event, 'date')
 
   if (!isValidDateKey(rawDate)) {
