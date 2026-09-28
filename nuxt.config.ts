@@ -311,6 +311,11 @@ export default defineNuxtConfig({
     // 表示加完头后继续交给后续 filesystem 处理返回该文件。
     vercel: {
       config: {
+        // ISR 按需失效令牌：写入各 prerender-config.json 后，对任意 ISR 路径
+        // 带请求头 `x-prerender-revalidate: <token>` 发起 GET/HEAD，即可绕过
+        // 并重新生成该路径缓存，用于采集到新数据后主动刷新，避免被动等待
+        // SWR 过期（此前曾出现旧缓存持续服务错误市场数据 / 已修复的 404）。
+        bypassToken: process.env.ISR_BYPASS_TOKEN || 'bing-isr-revalidate-7f3a9c2e1d',
         routes: [
           {
             src: '^/workbox-[^/]+\\.js$',
