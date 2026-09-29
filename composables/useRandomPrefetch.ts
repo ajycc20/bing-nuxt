@@ -81,7 +81,10 @@ export function useRandomPrefetch(current: Ref<ImageInfoFull | null | undefined>
     try {
       const image = await pendingFetch
       if (image) {
-        preloadImage(image.urlLink)
+        // 预加载的 URL 必须与卡片实际展示 URL 一致（同尺寸派生图），
+        // 浏览器缓存才能在换图时命中；尺寸必须是 Bing 支持的标准档位，
+        // 非标尺寸会 404 并返回占位图。
+        preloadImage(getResizedImageUrl(image, '1366x768'))
         prefetched.value = image
       }
     }

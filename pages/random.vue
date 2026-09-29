@@ -92,7 +92,7 @@ const placeName = computed(() => (data.value?.copyright || '').split(' (')[0])
         <div class="r-stage reveal in">
           <div ref="cardEl" class="r-card tilt">
             <div class="rc-img">
-              <img v-if="data" :src="getResizedImageUrl(data, '1200x760')" alt="">
+              <img v-if="data" :src="getResizedImageUrl(data, '1366x768')" alt="">
             </div>
             <div class="rc-veil" />
             <div class="rc-body">
@@ -151,7 +151,7 @@ const placeName = computed(() => (data.value?.copyright || '').split(' (')[0])
                 :key="img.imageKey || img.urlLink"
                 :to="`/date/${img.imageKey}`"
               >
-                <img :src="getResizedImageUrl(img, '160x120')" :title="img.title || ''" alt="">
+                <img :src="getResizedImageUrl(img, '320x180')" :title="img.title || ''" alt="">
               </NuxtLink>
             </template>
             <span v-else style="color:var(--ink-3);font-size:13px">{{ t('random.historyEmpty') }}</span>

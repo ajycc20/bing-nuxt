@@ -31,7 +31,8 @@ export async function useImageInfo(options: UseImageInfoOptions): Promise<UseIma
     default: () => null,
   })
 
-  const avatarUrl = computed(() => data.value?.urlLink || '')
+  // 历史脏数据中 URL 可能含字面 &amp;，经 getPreviewSrc 统一解码
+  const avatarUrl = computed(() => (data.value ? getPreviewSrc(data.value) : ''))
   const copyright = computed(() => data.value?.copyright || '')
 
   return {

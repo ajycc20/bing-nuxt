@@ -16,14 +16,22 @@ const SIZE_TIERS: SizeTier[] = [
 
 const FULL_SIZE_FLAG = '1920x1080'
 
+// KV 中部分历史数据的图片 URL 被错误地存成了 HTML 实体转义形式
+// （"&" 被存为 "&amp;"），浏览器会把 "&amp;" 当作普通字符请求，
+// 导致 Bing 返回占位图/异常。这里在使用前统一解码回标准 URL。
+function decodeHtmlEntities(url: string): string {
+  return url.replace(/&amp;/g, '&')
+}
+
 // 由全尺寸 URL 派生指定尺寸 URL：只替换 id 中的尺寸段一次。
 // 找不到尺寸标识时返回原 URL 兜底，保证图片始终可显示。
 function resizeUrl(fullUrl: string, targetSize: string): string {
-  const index = fullUrl.indexOf(FULL_SIZE_FLAG)
+  const clean = decodeHtmlEntities(fullUrl)
+  const index = clean.indexOf(FULL_SIZE_FLAG)
   if (index === -1) {
-    return fullUrl
+    return clean
   }
-  return fullUrl.substring(0, index) + targetSize + fullUrl.substring(index + FULL_SIZE_FLAG.length)
+  return clean.substring(0, index) + targetSize + clean.substring(index + FULL_SIZE_FLAG.length)
 }
 
 /**
@@ -47,14 +55,14 @@ export const GALLERY_SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw,
 
 // 预览图：优先 UHD 超分版，UHD 缺失时退回全尺寸
 export function getPreviewSrc(image: ImageInfoFull): string {
-  return image.UHDUrlLink || image.urlLink
+  return decodeHtmlEntities(image.UHDUrlLink || image.urlLink)
 }
 
 // 社交分享图配图：固定用 1920x1080 全尺寸（约 200-500KB）。
 // UHD 原图可达 5MB，og 渲染器服务端拉取大图既慢又可能触发尺寸上限，
 // 分享场景 1200px 宽的画布用 1080p 源图已足够清晰。
 export function getOgImageSrc(image: ImageInfoFull): string {
-  return image.urlLink
+  return decodeHtmlEntities(image.urlLink)
 }
 
 /**

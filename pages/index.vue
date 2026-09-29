@@ -294,7 +294,7 @@ const ICONS = {
 
       <article v-if="heroFeat" class="feature reveal">
         <NuxtLink v-ripple-nav :to="`/date/${heroFeat.imageKey}`" class="f-media tilt">
-          <img :src="heroFeat.urlLink" :alt="heroFeat.copyright || heroFeat.title" loading="lazy">
+          <img :src="getResizedImageUrl(heroFeat, '1280x720')" :alt="heroFeat.copyright || heroFeat.title" loading="lazy">
           <span class="tag glow f-badge">{{ t('home.featureK1') }}</span>
         </NuxtLink>
         <div class="f-body">
@@ -310,7 +310,7 @@ const ICONS = {
 
       <article v-if="secondFeat" class="feature reveal">
         <NuxtLink v-ripple-nav :to="`/date/${secondFeat.imageKey}`" class="f-media tilt">
-          <img :src="secondFeat.urlLink" :alt="secondFeat.copyright || secondFeat.title" loading="lazy">
+          <img :src="getResizedImageUrl(secondFeat, '1280x720')" :alt="secondFeat.copyright || secondFeat.title" loading="lazy">
           <span class="tag glow f-badge">{{ t('home.featureK2') }}</span>
         </NuxtLink>
         <div class="f-body">

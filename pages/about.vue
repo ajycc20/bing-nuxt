@@ -41,7 +41,7 @@ useSiteSeo({
     <div class="container">
       <div class="about-hero reveal in">
         <span class="ey">{{ t('about.ey') }}</span>
-        <h1 v-html="t('about.headTitle')" />
+        <h1>{{ t('about.headTitle1') }}<br>{{ t('about.headTitle2') }}</h1>
         <p>{{ t('about.headBody') }}</p>
       </div>
 
