@@ -60,6 +60,14 @@ export function getCurrentBeijingDate(now: number = Date.now()): string {
 }
 
 /**
+ * 获取「当前」的北京钟点（0-23，不依赖服务器时区）。
+ * 可传入 now 毫秒以便测试。用于判断各市场当日壁纸是否已到换图时刻。
+ */
+export function getCurrentBeijingHour(now: number = Date.now()): number {
+  return new Date(now + BEIJING_OFFSET_MS).getUTCHours()
+}
+
+/**
  * 判断图片的 fullstartdate（UTC）是否落在某站点日期键对应的「北京日」窗口内。
  *
  * 站点日期键 D 表示北京日期 D。全球各市场换图时刻各不相同（均约为当地 0 点）：

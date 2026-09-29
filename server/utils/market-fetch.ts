@@ -125,16 +125,23 @@ export async function fetchCnImageForDate(dateKey: string): Promise<ImageInfoFul
  *
  * 仅请求市场索引中没有的市场，全部已齐时只有一次 SMEMBERS，天然幂等，
  * 可被定时任务安全重复调用；某市场尚未换图时计入 failed，等待下次调用补采。
+ *
+ * @param dateKey 北京日期键
+ * @param onlyCodes 可选，只采集该名单内的市场（如审计时排除尚未到换图时刻的市场）；
+ *                  不传表示全部 5 个海外市场
  */
 export async function collectMissingMarkets(
   dateKey: string,
+  onlyCodes?: string[],
 ): Promise<{ saved: string[], failed: string[], skipped: number }> {
   const available = await getAvailableMarkets(dateKey)
-  const missing = MARKETS.filter(m => !available.includes(m.code))
+  const candidates = onlyCodes
+    ? MARKETS.filter(m => onlyCodes.includes(m.code))
+    : MARKETS
+  const missing = candidates.filter(m => !available.includes(m.code))
 
-  if (missing.length === 0) {
-    return { saved: [], failed: [], skipped: MARKETS.length }
-  }
+  if (missing.length === 0)
+    return { saved: [], failed: [], skipped: candidates.length }
 
   const settled = await Promise.all(
     missing.map(async (cfg) => {
@@ -149,6 +156,6 @@ export async function collectMissingMarkets(
   return {
     saved: settled.filter(r => r.ok).map(r => r.code),
     failed: settled.filter(r => !r.ok).map(r => r.code),
-    skipped: MARKETS.length - missing.length,
+    skipped: candidates.length - missing.length,
   }
 }
