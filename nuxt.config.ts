@@ -175,6 +175,13 @@ export default defineNuxtConfig({
   // CJK 切片声明（+200KB）完全不同；页面 UI 不引用该 family，浏览器不会
   // 下载 10MB TTF，仅 OG 服务端渲染时读取。
   fonts: {
+    // 本站 UI 使用系统字体栈、OG 图使用下方 local 中文字体，
+    // 关闭默认的 google / googleicons 在线提供程序，避免启动与构建期
+    // 访问 fonts.google.com 超时拖慢编译（曾观察到 dev 启动多耗 44s）。
+    providers: {
+      google: false,
+      googleicons: false,
+    },
     families: [
       { name: 'Noto Sans SC', provider: 'local', weight: 400, src: '/fonts/NotoSansSC-400.ttf', global: true },
       { name: 'Noto Sans SC', provider: 'local', weight: 700, src: '/fonts/NotoSansSC-700.ttf', global: true },

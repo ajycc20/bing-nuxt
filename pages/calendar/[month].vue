@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ImageInfoFull } from '~/types'
+
 definePageMeta({
   layout: 'default',
 })
@@ -7,16 +9,31 @@ const route = useRoute()
 const monthKey = computed(() => String(route.params.month || ''))
 
 // SSR 顶层 await：月历首屏 HTML 直出，客户端复用 payload 无二次请求。
-// 接口单条 ZRANGEBYSCORE，仅返回当月有图日期数组。
-const { data, error } = await useAsyncData<string[]>(
+// /api/calendar 负责月份合法性（非法 / 未来月份 404）；
+// /api/gallery 提供当月完整图片记录，供格位渲染缩略图。
+// 仅改前端组合调用，两个接口契约均保持不变。
+const { data, error } = await useAsyncData<{
+  dates: string[]
+  images: ImageInfoFull[]
+}>(
   `calendar-${monthKey.value}`,
-  () => $fetch<string[]>(`/api/calendar/${monthKey.value}`),
+  async () => {
+    const [dates, images] = await Promise.all([
+      $fetch<string[]>(`/api/calendar/${monthKey.value}`),
+      $fetch<ImageInfoFull[]>('/api/gallery', {
+        params: {
+          year: monthKey.value.slice(0, 4),
+          month: monthKey.value.slice(5, 7),
+        },
+      }),
+    ])
+    return { dates, images }
+  },
 )
 
 const { locale, t } = useI18n()
 
-// 月份标签本地化（中文“2024 年 3 月”，英文“March 2024”），与
-// CalendarMonth 内的标题保持同一口径
+// 月份标签本地化（中文“2024 年 3 月”，英文“March 2024”）
 const monthLabel = computed(() => {
   const year = Number(monthKey.value.slice(0, 4))
   const month = Number(monthKey.value.slice(5, 7))
@@ -36,7 +53,8 @@ if (error.value) {
   })
 }
 
-const dates = computed(() => data.value ?? [])
+const dates = computed(() => data.value?.dates ?? [])
+const images = computed(() => data.value?.images ?? [])
 
 useSiteSeo({
   title: computed(() => t('calendar.seoTitle', { month: monthLabel.value })),
@@ -45,31 +63,31 @@ useSiteSeo({
 </script>
 
 <template>
-  <div class="px-4 py-16 min-h-screen from-black/80 to-black/90 bg-gradient-to-b md:py-20">
-    <div class="mx-auto max-w-3xl">
-      <!-- 页面标题 -->
-      <div class="mb-8 text-center animate-fade-in">
-        <h1 class="sr-only">
-          {{ t('calendar.titleSr') }}
-        </h1>
-        <p class="text-sm text-blue-300 tracking-widest uppercase">
-          {{ t('calendar.eyebrow') }}
-        </p>
-      </div>
+  <section class="page-view">
+    <div class="container">
+      <header class="page-head reveal in">
+        <span class="ey">{{ t('calendar.headEy') }}</span>
+        <h1>{{ t('calendar.headTitle') }}</h1>
+        <p>{{ t('calendar.headBody') }}</p>
+      </header>
 
-      <CalendarMonth :month-key="monthKey" :dates="dates" />
+      <CalendarMonth
+        :month-key="monthKey"
+        :dates="dates"
+        :images="images"
+      />
 
       <!-- 图例 -->
-      <div class="text-sm text-gray-400 mt-8 flex flex-wrap gap-6 justify-center">
-        <span class="inline-flex gap-2 items-center">
-          <span class="rounded-full bg-blue-400 h-2.5 w-2.5" />
+      <div class="cal-legend reveal in">
+        <span>
+          <i class="lg-yes" />
           {{ t('calendar.hasWallpaper') }}
         </span>
-        <span class="inline-flex gap-2 items-center">
-          <span class="border border-white/20 rounded border-dashed h-4 w-4" />
+        <span>
+          <i class="lg-no" />
           {{ t('calendar.noWallpaper') }}
         </span>
       </div>
     </div>
-  </div>
+  </section>
 </template>

@@ -26,6 +26,14 @@ function resizeUrl(fullUrl: string, targetSize: string): string {
   return fullUrl.substring(0, index) + targetSize + fullUrl.substring(index + FULL_SIZE_FLAG.length)
 }
 
+/**
+ * 由全尺寸 URL 派生指定尺寸的缩略图 URL（公开入口）。
+ * 供首页横滑卡片等只需要单一缩略尺寸的场景使用。
+ */
+export function getResizedImageUrl(image: ImageInfoFull, targetSize = '640x360'): string {
+  return resizeUrl(image.urlLink, targetSize)
+}
+
 // 生成画廊卡片用 srcset（不含 UHD：5MB 体积过大，UHD 留给预览/下载）
 export function getGallerySrcSet(image: ImageInfoFull): string {
   return SIZE_TIERS

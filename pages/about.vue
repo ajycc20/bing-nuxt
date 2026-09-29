@@ -5,6 +5,31 @@ definePageMeta({
 
 const { t } = useI18n()
 
+const stats = computed(() => [
+  { num: t('about.statCountNum'), lab: t('about.statCount') },
+  { num: t('about.statYearsNum'), lab: t('about.statYears') },
+  { num: t('about.statUhdNum'), lab: t('about.statUhd') },
+  { num: t('about.statLangNum'), lab: t('about.statLang') },
+])
+
+const features = computed(() => [
+  { icon: 'i-material-symbols:wb-sunny-outline-rounded', title: t('about.feat1Title'), body: t('about.feat1Body') },
+  { icon: 'i-material-symbols:hd-rounded', title: t('about.feat2Title'), body: t('about.feat2Body') },
+  { icon: 'i-material-symbols:copyright', title: t('about.feat3Title'), body: t('about.feat3Body') },
+  { icon: 'i-material-symbols:cloud-off-outline-rounded', title: t('about.feat4Title'), body: t('about.feat4Body') },
+  { icon: 'i-material-symbols:translate-rounded', title: t('about.feat5Title'), body: t('about.feat5Body') },
+  { icon: 'i-material-symbols:responsive-layout-rounded', title: t('about.feat6Title'), body: t('about.feat6Body') },
+])
+
+const milestones = computed(() => [
+  { year: '2009', title: t('about.tl1Title'), body: t('about.tl1Body') },
+  { year: '2014', title: t('about.tl2Title'), body: t('about.tl2Body') },
+  { year: '2024', title: t('about.tl3Title'), body: t('about.tl3Body') },
+  { year: '2026', title: t('about.tl4Title'), body: t('about.tl4Body') },
+])
+
+const stack = ['Nuxt 4', 'Vue 3', 'UnoCSS', '@vueuse', '@nuxtjs/i18n', 'PWA', 'Vercel']
+
 useSiteSeo({
   title: computed(() => t('about.title')),
   description: computed(() => t('about.description')),
@@ -12,101 +37,72 @@ useSiteSeo({
 </script>
 
 <template>
-  <div class="px-4 py-20 flex flex-col min-h-screen items-center justify-center from-black/80 to-black/90 bg-gradient-to-b">
-    <div class="p-8 border border-white/20 rounded-2xl bg-white/10 max-w-md w-full shadow-xl animate-fade-in backdrop-blur-sm">
-      <h1 class="text-4xl text-white font-bold font-serif mb-8 text-center">
-        {{ t('about.aboutMe') }}
-      </h1>
+  <section class="page-view">
+    <div class="container">
+      <div class="about-hero reveal in">
+        <span class="ey">{{ t('about.ey') }}</span>
+        <h1 v-html="t('about.headTitle')" />
+        <p>{{ t('about.headBody') }}</p>
+      </div>
 
-      <div class="mb-10 flex flex-col items-center">
-        <div class="animate-slide-up mb-6 border-4 border-white/20 rounded-full h-40 w-40 shadow-lg overflow-hidden">
-          <img
-            src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20style%20girl%20with%20sunflowers%20in%20sunshine%2C%20positive%20expression%2C%20colorful%2C%20vibrant%20lighting%2C%20high%20quality%2C%20detailed%20features&image_size=square_hd"
-            alt="Avatar"
-            class="h-full w-full transition-transform duration-700 object-cover hover:scale-110"
-          >
+      <div class="stats">
+        <div v-for="s in stats" :key="s.lab" class="stat glass reveal in">
+          <div class="num">{{ s.num }}</div>
+          <div class="lab">{{ s.lab }}</div>
         </div>
-        <h2 class="animate-slide-up text-2xl text-white font-serif mb-2" style="animation-delay: 0.2s">
-          ajycc20
-        </h2>
-        <p class="animate-slide-up text-gray-300" style="animation-delay: 0.3s">
-          {{ t('about.frontendDev') }}
-        </p>
       </div>
 
-      <div class="mb-8 space-y-4">
-        <a
-          href="https://github.com/ajycc20"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group animate-slide-up p-4 rounded-lg flex gap-3 transition-all duration-300 items-center hover:bg-white/20"
-          style="animation-delay: 0.4s"
-        >
-          <div class="rounded-full bg-white/10 flex h-10 w-10 transition-colors items-center justify-center group-hover:bg-white/20">
-            <div class="i-grommet-icons:github text-gray-300 h-5 w-5 transition-colors group-hover:text-white" />
+      <div class="section-title reveal in">
+        <div>
+          <h2>{{ t('about.featuresTitle') }}</h2>
+          <div class="sub">{{ t('about.featuresSub') }}</div>
+        </div>
+      </div>
+      <div class="feat-grid">
+        <div v-for="f in features" :key="f.title" class="feat-cell glass reveal in tilt">
+          <span class="fi"><span :class="f.icon" /></span>
+          <div>
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.body }}</p>
           </div>
-          <span class="text-white">{{ t('about.github') }}</span>
-          <div class="i-material-symbols:open-in-new text-gray-400 ml-auto h-4 w-4 transition-colors group-hover:text-gray-300" />
-        </a>
-
-        <a
-          href="mailto:ajycc20@qq.com"
-          class="group animate-slide-up p-4 rounded-lg flex gap-3 transition-all duration-300 items-center hover:bg-white/20"
-          style="animation-delay: 0.5s"
-        >
-          <div class="rounded-full bg-white/10 flex h-10 w-10 transition-colors items-center justify-center group-hover:bg-white/20">
-            <div class="i-material-symbols:mail text-gray-300 h-5 w-5 transition-colors group-hover:text-white" />
-          </div>
-          <span class="text-white">ajycc20@qq.com</span>
-          <div class="i-material-symbols:open-in-new text-gray-400 ml-auto h-4 w-4 transition-colors group-hover:text-gray-300" />
-        </a>
+        </div>
       </div>
 
-      <div class="animate-slide-up mt-10 pt-6 border-t border-white/20" style="animation-delay: 0.6s">
-        <h3 class="text-lg text-white font-medium mb-4 text-center">
-          {{ t('about.aboutProject') }}
-        </h3>
-        <p class="text-gray-400 leading-relaxed text-center">
-          {{ t('about.p1') }}
-          <br><br>
-          {{ t('about.p2') }}
-          <br><br>
-          {{ t('about.p3') }}
-        </p>
+      <div class="section-title reveal in">
+        <div>
+          <h2>{{ t('about.timelineTitle') }}</h2>
+          <div class="sub">{{ t('about.timelineSub') }}</div>
+        </div>
       </div>
+      <div class="timeline">
+        <div v-for="m in milestones" :key="m.year" class="t-item reveal in">
+          <time>{{ m.year }}</time>
+          <h3>{{ m.title }}</h3>
+          <p>{{ m.body }}</p>
+        </div>
+      </div>
+
+      <div class="section-title reveal in">
+        <div>
+          <h2>{{ t('about.stackTitle') }}</h2>
+          <div class="sub">{{ t('about.stackSub') }}</div>
+        </div>
+      </div>
+      <div class="stack reveal in">
+        <span v-for="s in stack" :key="s">{{ s }}</span>
+      </div>
+
+      <div class="disclaim glass reveal in">
+        <h3><span class="i-material-symbols:favorite-outline" />{{ t('about.disclaimTitle') }}</h3>
+        <p>{{ t('about.disclaimBody') }}</p>
+      </div>
+
+      <footer class="mini-footer">
+        <span>{{ t('about.footerName') }}</span>
+        <a href="https://github.com/ajycc20" target="_blank" rel="noopener noreferrer">
+          <span class="i-grommet-icons:github" />ajycc20
+        </a>
+      </footer>
     </div>
-  </div>
+  </section>
 </template>
-
-<style scoped>
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
-}
-
-.animate-slide-up {
-  animation: slideUp 0.8s ease-out forwards;
-  opacity: 0;
-}
-</style>

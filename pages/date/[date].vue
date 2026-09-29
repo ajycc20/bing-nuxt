@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DateDetailResponse } from '~/types'
+import type { DateDetailResponse, ImageInfoFull } from '~/types'
 
 definePageMeta({
   layout: 'default',
@@ -80,7 +80,7 @@ async function switchMarket(market: string) {
   }
 }
 
-// 可用市场：随当前数据响应变化（按需补取后可能变多）；兜底全量 6 个
+// 可用市场：随当前数据响应变化；兜底全量 6 个
 const availableMarkets = computed(() => {
   const list = data.value?.availableMarkets ?? []
   return list.length ? list : Object.keys(MARKET_NAMES)
@@ -97,7 +97,51 @@ const image = computed(() => data.value?.image ?? null)
 const prevDateKey = computed(() => data.value?.prevDateKey ?? null)
 const nextDateKey = computed(() => data.value?.nextDateKey ?? null)
 
-// 上一日 / 下一日日期键（yyyyMMdd）格式化为本地化短日期
+// 从 copyright 提取地点与摄影师（字段形如“地点 (© Owner/Getty Images)”）
+const placeName = computed(() => {
+  const main = image.value?.copyright?.split(' (')[0] || ''
+  const parts = main.split(/，|, /)
+  return parts.length > 1 ? parts.slice(0, -1).join('，') : main
+})
+
+const regionName = computed(() => {
+  const main = image.value?.copyright?.split(' (')[0] || ''
+  const parts = main.split(/，|, /)
+  return parts.length > 1 ? parts[parts.length - 1]! : ''
+})
+
+const photographer = computed(() => {
+  const m = image.value?.copyright?.match(/\((?:©|Copyright)?\s*([^)]+?)\)/)
+  return m ? m[1]!.replace(/\/Getty Images.*/, '') : 'Bing'
+})
+
+// 相邻日完整记录：仅客户端补取，用于相邻卡片缩略图
+const adjacent = ref<{ prev: ImageInfoFull | null, next: ImageInfoFull | null }>({
+  prev: null,
+  next: null,
+})
+
+async function loadAdjacent() {
+  const keys = [prevDateKey.value, nextDateKey.value].filter(Boolean) as string[]
+  const results = await Promise.allSettled(
+    keys.map(key =>
+      $fetch<DateDetailResponse>(`/api/date/${key}`).then(r => [key, r.image] as const)),
+  )
+  const map = new Map<string, ImageInfoFull>()
+  results.forEach((r) => {
+    if (r.status === 'fulfilled')
+      map.set(r.value[0], r.value[1])
+  })
+  adjacent.value = {
+    prev: prevDateKey.value ? map.get(prevDateKey.value) ?? null : null,
+    next: nextDateKey.value ? map.get(nextDateKey.value) ?? null : null,
+  }
+}
+
+if (import.meta.client)
+  void loadAdjacent()
+
+// 上一日 / 下一日日期键（yyyy-MM-dd）格式化为本地化短日期
 function formatKeyLabel(key: string | null) {
   if (!key)
     return ''
@@ -129,6 +173,69 @@ const displayDate = computed(() => {
   ).format(date)
 })
 
+// 下载链接：走 /download 代理，市场与横竖版通过 query 传递
+function downloadHref(orientation: '' | 'portrait') {
+  const params = new URLSearchParams()
+  if (orientation)
+    params.set('orientation', orientation)
+  if (currentMarket.value !== 'CN')
+    params.set('market', currentMarket.value)
+  const qs = params.toString()
+  return `/download/${dateKey.value}${qs ? `?${qs}` : ''}`
+}
+
+// 收藏 / 分享 / 全屏反馈
+const { has, toggle } = useFavorites()
+const { toast } = useToast()
+const isLiked = computed(() => Boolean(image.value?.imageKey) && has(image.value!.imageKey!))
+
+function onFav(ev: MouseEvent) {
+  if (!image.value?.imageKey) return
+  const nowLiked = toggle(image.value.imageKey)
+  const target = ev.currentTarget as HTMLElement
+  const r = target.getBoundingClientRect()
+  heartBurst(r.left + r.width / 2, r.top + r.height / 2)
+  toast(nowLiked ? t('dock.favAdd') : t('dock.favRemove'), 'heart')
+}
+
+async function onShare() {
+  if (!image.value) return
+  const shareData = {
+    title: image.value.copyright || dateKey.value,
+    text: image.value.title || '',
+    url: window.location.href,
+  }
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData)
+      toast(t('detail.shared'), 'check')
+    }
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href)
+      toast(t('detail.linkCopied'), 'check')
+    }
+  }
+  catch {
+    // 用户取消分享无需提示
+  }
+}
+
+function onFullscreen() {
+  const el = document.getElementById('dh-img')
+  if (!el) return
+  if (document.fullscreenElement) {
+    void document.exitFullscreen()
+  }
+  else {
+    void el.requestFullscreen?.()
+    toast(t('detail.fullscreenHint'), 'check')
+  }
+}
+
+function onDownload() {
+  toast(t('detail.downloadStart'), 'download')
+}
+
 // SEO 恒以 CN 默认页为口径：canonical 指向无市场参数的纯路径
 const pageTitle = computed(() => image.value?.copyright || dateKey.value)
 const pageDescription = computed(() => t('detail.description', {
@@ -155,16 +262,16 @@ defineOgImage('Detail.takumi', {
 const jsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  'name': pageTitle.value,
-  'description': pageDescription.value,
-  'url': canonical.value,
-  'inLanguage': 'zh-CN',
-  'mainEntity': {
+  name: pageTitle.value,
+  description: pageDescription.value,
+  url: canonical.value,
+  inLanguage: 'zh-CN',
+  mainEntity: {
     '@type': 'ImageObject',
-    'name': image.value?.copyright || dateKey.value,
-    'caption': image.value?.title || '',
-    'contentUrl': previewSrc.value,
-    'uploadDate': dateKey.value,
+    name: image.value?.copyright || dateKey.value,
+    caption: image.value?.title || '',
+    contentUrl: previewSrc.value,
+    uploadDate: dateKey.value,
   },
 }))
 
@@ -174,121 +281,212 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="px-4 py-20 min-h-screen from-black/80 to-black/90 bg-gradient-to-b">
-    <div class="mx-auto max-w-5xl">
-      <!-- 日期与标题 -->
-      <div class="mb-10 text-center animate-fade-in">
-        <p class="text-blue-300 mb-3">
-          {{ displayDate }}
-        </p>
-        <h1 class="text-3xl text-white font-bold font-serif mb-3 md:text-4xl">
-          {{ image?.copyright || dateKey }}
-        </h1>
-        <p v-if="image?.title" class="text-lg text-gray-300">
-          {{ image.title }}
-        </p>
+  <section class="page-view">
+    <div class="container">
+      <!-- 面包屑 -->
+      <nav class="crumbs reveal in" aria-label="breadcrumb">
+        <NuxtLink to="/">{{ t('detail.crumbHome') }}</NuxtLink>
+        <span class="i-material-symbols:chevron-right" />
+        <NuxtLink to="/gallery/1">{{ t('detail.crumbGallery') }}</NuxtLink>
+        <span class="i-material-symbols:chevron-right" />
+        <span>{{ dateKey }}</span>
+      </nav>
+
+      <!-- 主视觉 -->
+      <div class="d-hero reveal in">
+        <div id="dh-img" class="dh-img">
+          <img
+            v-if="image"
+            :key="currentMarket"
+            :src="previewSrc"
+            :alt="image.copyright || dateKey"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="dh-veil" />
+        <div class="dh-body">
+          <h1>{{ image?.title || image?.copyright || dateKey }}</h1>
+          <div class="dh-meta">
+            <span>
+              <span class="i-material-symbols:calendar-month-outline" />
+              {{ displayDate }}
+            </span>
+            <span v-if="placeName">
+              <span class="i-material-symbols:location-on-outline" />
+              {{ placeName }}<template v-if="regionName"> · {{ regionName }}</template>
+            </span>
+            <span>
+              <span class="i-material-symbols:photo-camera-outline" />
+              {{ t('detail.creditBy', { name: photographer }) }}
+            </span>
+          </div>
+        </div>
       </div>
 
       <!-- 地区切换：同一天不同 Bing 市场的壁纸 -->
-      <div class="mb-6 flex justify-center">
-        <div
-          class="p-1 rounded-full bg-white/10 inline-flex flex-wrap gap-1 backdrop-blur-sm"
-          role="group"
-          :aria-label="t('detail.regionAria')"
-        >
+      <div class="d-region reveal in">
+        <div class="seg" role="group" :aria-label="t('detail.regionAria')">
           <button
             v-for="code in availableMarkets"
             :key="code"
             type="button"
-            class="text-sm px-4 py-2 rounded-full transition"
-            :class="code === currentMarket
-              ? 'bg-blue-600 text-white'
-              : 'text-gray-300 hover:bg-white/10 hover:text-white'"
+            :class="{ on: code === currentMarket }"
             :aria-pressed="code === currentMarket"
             @click="switchMarket(code)"
           >
             {{ marketLabel(code) }}
           </button>
         </div>
-      </div>
-      <p v-if="marketSwitching" class="text-sm text-blue-300 mb-4 text-center">
-        {{ t('detail.switching') }}
-      </p>
-      <p v-else-if="marketError" class="text-sm text-red-400 mb-4 text-center">
-        {{ t('common.retry') }}
-      </p>
-
-      <!-- UHD 主图：SSR 直出，带原图链接兜底 -->
-      <div class="rounded-xl bg-black/30 shadow-2xl overflow-hidden">
-        <img
-          :src="previewSrc"
-          :alt="image?.copyright || dateKey"
-          decoding="async"
-          class="w-full object-contain"
-        >
+        <span v-if="marketSwitching" class="region-hint">
+          <span class="i-material-symbols:progress-activity" />
+          {{ t('detail.switching') }}
+        </span>
+        <span v-else-if="marketError" class="region-hint err">
+          {{ t('detail.switchFailed') }}
+        </span>
       </div>
 
-      <!-- 操作区：下载走 /download 代理（302 到 Bing CDN，带规范文件名） -->
-      <div class="mt-6 flex flex-wrap gap-4 items-center justify-center">
-        <a
-          :href="currentMarket === 'CN'
-            ? `/download/${dateKey}`
-            : `/download/${dateKey}?market=${currentMarket}`"
-          class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
-        >
-          <div class="i-material-symbols:desktop-windows h-5 w-5" />
+      <!-- 操作区 -->
+      <div class="d-actions glass reveal in">
+        <a class="btn" :href="downloadHref('')" @click="onDownload">
+          <span class="i-material-symbols:desktop-windows" />
           {{ t('detail.downloadLandscape') }}
         </a>
-        <a
-          :href="currentMarket === 'CN'
-            ? `/download/${dateKey}?orientation=portrait`
-            : `/download/${dateKey}?orientation=portrait&market=${currentMarket}`"
-          class="text-white px-6 py-3 rounded-full bg-blue-600 inline-flex gap-2 transition items-center hover:bg-blue-500 hover:scale-105"
-        >
-          <div class="i-material-symbols:smartphone h-5 w-5" />
+        <a class="btn ghost" :href="downloadHref('portrait')" @click="onDownload">
+          <span class="i-material-symbols:smartphone" />
           {{ t('detail.downloadPortrait') }}
         </a>
         <a
           v-if="image"
+          class="btn ghost"
           :href="getPreviewSrc(image)"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
         >
-          <div class="i-material-symbols:open-in-new h-5 w-5" />
+          <span class="i-material-symbols:open-in-new" />
           {{ t('detail.viewOriginal') }}
         </a>
-        <NuxtLink
-          to="/gallery"
-          class="text-white px-6 py-3 rounded-full bg-white/20 inline-flex gap-2 transition items-center backdrop-blur-sm hover:bg-white/30 hover:scale-105"
+
+        <button
+          type="button"
+          class="round-btn fav-btn"
+          :class="{ liked: isLiked }"
+          :aria-label="t('detail.favorite')"
+          @click="onFav"
         >
-          <div class="i-material-symbols:grid-view h-5 w-5" />
-          {{ t('detail.backToGallery') }}
-        </NuxtLink>
+          <span class="i-material-symbols:favorite" />
+        </button>
+        <button
+          type="button"
+          class="round-btn"
+          :aria-label="t('detail.fullscreen')"
+          @click="onFullscreen"
+        >
+          <span class="i-material-symbols:fullscreen" />
+        </button>
+        <button
+          type="button"
+          class="round-btn"
+          :aria-label="t('detail.share')"
+          @click="onShare"
+        >
+          <span class="i-material-symbols:share" />
+        </button>
       </div>
 
-      <!-- 上一日 / 下一日：导航到索引中实际有数据的相邻日期（始终 CN 默认视图） -->
-      <nav class="mt-12 flex gap-4 items-center justify-between" :aria-label="t('detail.dateNavAria')">
+      <!-- 故事 + 信息侧栏 -->
+      <div class="d-grid">
+        <article class="d-story reveal in">
+          <h2>{{ t('detail.storyTitle') }}</h2>
+          <p>
+            {{ t('detail.storyP1', {
+              place: placeName || t('detail.somewhere'),
+              name: photographer,
+            }) }}
+          </p>
+          <p>{{ t('detail.storyP2') }}</p>
+          <blockquote>
+            {{ t('detail.storyQuote') }}
+          </blockquote>
+          <p>{{ t('detail.storyP3') }}</p>
+        </article>
+
+        <aside class="d-side glass reveal in">
+          <h3>{{ t('detail.infoTitle') }}</h3>
+          <div class="info-row">
+            <span>{{ t('detail.infoDate') }}</span>
+            <b>{{ displayDate }}</b>
+          </div>
+          <div class="info-row" v-if="placeName">
+            <span>{{ t('detail.infoPlace') }}</span>
+            <b>{{ placeName }}<template v-if="regionName"> · {{ regionName }}</template></b>
+          </div>
+          <div class="info-row">
+            <span>{{ t('detail.infoCredit') }}</span>
+            <b>{{ photographer }}</b>
+          </div>
+          <div class="info-row">
+            <span>{{ t('detail.infoMarket') }}</span>
+            <b>{{ marketLabel(currentMarket) }}</b>
+          </div>
+          <div class="info-row">
+            <span>{{ t('detail.infoQuality') }}</span>
+            <b>{{ image?.UHDUrlLink ? 'UHD' : '1080p' }}</b>
+          </div>
+          <div class="mini-map" aria-hidden="true">
+            <svg class="pin" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" fill="#ff6ec4" />
+              <circle cx="12" cy="10" r="2.6" fill="#fff" />
+            </svg>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 上一日 / 下一日 -->
+      <nav class="adj reveal in" :aria-label="t('detail.dateNavAria')">
         <NuxtLink
           v-if="prevDateKey"
+          v-ripple-nav
           :to="`/date/${prevDateKey}`"
-          class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
+          class="glass"
         >
-          <div class="i-material-symbols:chevron-left h-5 w-5" />
-          {{ prevDateLabel }}
+          <img
+            v-if="adjacent.prev"
+            :src="getResizedImageUrl(adjacent.prev, '200x200')"
+            alt=""
+            loading="lazy"
+          >
+          <span class="adj-text">
+            <span class="tag">{{ t('detail.prevDay') }}</span>
+            <b>{{ adjacent.prev?.title || prevDateLabel }}</b>
+            <small>{{ prevDateLabel }}</small>
+          </span>
+          <span class="arr i-material-symbols:arrow-back-ios-new" />
         </NuxtLink>
-        <span v-else class="text-gray-500 px-5 py-3">{{ t('detail.earliest') }}</span>
+        <span v-else class="adj-text is-off">{{ t('detail.earliest') }}</span>
 
         <NuxtLink
           v-if="nextDateKey"
+          v-ripple-nav
           :to="`/date/${nextDateKey}`"
-          class="text-white px-5 py-3 rounded-full bg-white/10 inline-flex gap-2 transition items-center hover:bg-white/20"
+          class="glass"
         >
-          {{ nextDateLabel }}
-          <div class="i-material-symbols:chevron-right h-5 w-5" />
+          <span class="arr i-material-symbols:arrow-forward-ios" />
+          <span class="adj-text right">
+            <span class="tag">{{ t('detail.nextDay') }}</span>
+            <b>{{ adjacent.next?.title || nextDateLabel }}</b>
+            <small>{{ nextDateLabel }}</small>
+          </span>
+          <img
+            v-if="adjacent.next"
+            :src="getResizedImageUrl(adjacent.next, '200x200')"
+            alt=""
+            loading="lazy"
+          >
         </NuxtLink>
-        <span v-else class="text-gray-500 px-5 py-3">{{ t('detail.latest') }}</span>
+        <span v-else class="adj-text is-off">{{ t('detail.latest') }}</span>
       </nav>
     </div>
-  </div>
+  </section>
 </template>
