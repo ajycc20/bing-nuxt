@@ -1,6 +1,10 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-10-06 —— 丹霞地貌，张掖国家地质公园，甘肃省，中国 (© Weiquan Lin/Getty Images)
+![丹霞地貌，张掖国家地质公园，甘肃省，中国 (© Weiquan Lin/Getty Images)](https://cn.bing.com/th?id=OHR.DanxiaLandform_ZH-CN2386060246_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
+
+
 ### 2026-10-05 —— 南极洲的阿德利企鹅 (© Otto Plantema/Minden Pictures)
 ![南极洲的阿德利企鹅 (© Otto Plantema/Minden Pictures)](https://cn.bing.com/th?id=OHR.AdelieTeacher_ZH-CN2201820679_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 
