@@ -10,7 +10,14 @@ import { fileURLToPath } from 'node:url'
  *   2. 将今日条目追加到 README.md 的 <!-- events --> 区段顶部；
  *   3. 将非当月条目归档到 docs/ 月度文件，并从 README 移除
  *      （README 始终只保留当月内容；旧版只在跨月当天归档、漏跑即永久缺失，
- *      且不清理 README，导致旧月内容长期堆积）。
+ *      且不清理 README，导致旧月内容长期堆积）；
+ *   4. 将入库数据同步为静态 JSON（public/data/YYYY/MM/DD.json），随提交发布。
+ *
+ * 日期口径：
+ *   - 一律使用「北京日期键」（由 Bing fullstartdate 推导，推导失败则按当前
+ *     北京时刻），与 KV 入库键、imageKey 完全一致；
+ *   - 不再使用运行环境本地日期（CI 为 UTC），规避北京凌晨班次把新图标成
+ *     前一天、docs 同日图出现错标重复条目的问题。
  *
  * 归档约定：
  *   - docs 月度文件一律按日期降序（月底 → 月初），与历史归档保持一致；
@@ -25,8 +32,9 @@ import { fileURLToPath } from 'node:url'
  */
 import fs from 'fs-extra'
 import { BING_API } from '~/constants'
+import { resolveDataPath, writeImageJson } from '~/scripts/utils/data-file'
+import { beijingKeyFromFullStart, getCurrentBeijingDate } from '~/server/utils/beijing-date'
 import { generateBingFull } from '~/utils/bing-url'
-import { formatDate } from '~/utils/date'
 
 /** 仓库根目录（本文件位于 <root>/scripts/ 下） */
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -49,26 +57,44 @@ const EVENTS_REGEX = /<!-- events start -->([\s\S]*?)<!-- events end -->/
 const ENTRY_HEADING_REGEX = /^### (\d{4}-\d{2}-\d{2})/m
 
 async function main(): Promise<void> {
-  const todayDate = formatDate(new Date(), 'YYYY-MM-DD')
+  // 当前北京日期键（CI 环境为 UTC，不能直接用本地日期）
+  const todayDate = getCurrentBeijingDate()
   const baseREADME = await fs.readFile(README_PATH, 'utf-8')
   let baseImageText = extractEvents(baseREADME)
 
-  // 精确判重：仅匹配以「### 今日日期」开头的条目标题
-  if (hasEntryForDate(baseImageText, todayDate)) {
-    console.log(`README 中已存在 ${todayDate} 的条目，跳过追加`)
+  const readmeHasToday = hasEntryForDate(baseImageText, todayDate)
+
+  // README 与当日 JSON 均已就绪时无需抓取；任一缺失则拉取数据，互不影响
+  if (readmeHasToday && await fs.pathExists(resolveDataPath(todayDate))) {
+    console.log(`README 与 JSON 均已存在 ${todayDate} 的数据，跳过抓取`)
   }
   else {
     // 获取今日壁纸：全失败时直接抛错，不写兜底假数据
     const todayImageData = await fetchTodayImage(todayDate)
-    const rendererImage = `![${todayImageData.copyright}](${todayImageData.urlLink})`
-    const newEntry = `### ${todayDate} —— ${todayImageData.copyright}\n${rendererImage}\n`
-    const merged = baseImageText ? `${newEntry}\n${baseImageText}` : newEntry
+    // 以数据自带 fullstartdate 推导权威北京日期键（与 KV 入库键口径一致）
+    const dateKey = beijingKeyFromFullStart(todayImageData.fullstartdate) ?? todayDate
 
-    await fs.writeFile(README_PATH, replaceEvents(baseREADME, merged))
-    console.log(`已写入 ${todayDate} 条目到 README.md`)
+    // 同步静态 JSON：幂等，内容一致则跳过
+    if (await writeImageJson(dateKey, todayImageData))
+      console.log(`已写入 ${dateKey} 数据 JSON`)
+    else
+      console.log(`JSON 已存在且内容一致：${dateKey}`)
 
-    // 归档以写入后的完整区段为准
-    baseImageText = merged
+    // 追加 README 条目：仅当该日期条目尚不存在
+    if (!hasEntryForDate(baseImageText, dateKey)) {
+      const rendererImage = `![${todayImageData.copyright}](${todayImageData.urlLink})`
+      const newEntry = `### ${dateKey} —— ${todayImageData.copyright}\n${rendererImage}\n`
+      const merged = baseImageText ? `${newEntry}\n${baseImageText}` : newEntry
+
+      await fs.writeFile(README_PATH, replaceEvents(baseREADME, merged))
+      console.log(`已写入 ${dateKey} 条目到 README.md`)
+
+      // 归档以写入后的完整区段为准
+      baseImageText = merged
+    }
+    else {
+      console.log(`README 中已存在 ${dateKey} 的条目，跳过追加`)
+    }
   }
 
   // 归档非当月条目到 docs/，并从 README 移除（README 仅保留当月）
@@ -94,7 +120,7 @@ async function main(): Promise<void> {
  */
 async function archiveOldEntries(eventsText: string): Promise<string> {
   const entries = parseEntries(eventsText)
-  const currentMonth = formatDate(new Date(), 'YYYY-MM')
+  const currentMonth = getCurrentBeijingDate().slice(0, 7)
 
   const oldEntries = entries.filter(entry => !entry.date.startsWith(currentMonth))
   const currentEntries = entries.filter(entry => entry.date.startsWith(currentMonth))
@@ -155,7 +181,7 @@ async function syncMonthArchive(month: string, monthEntries: Array<{ date: strin
  */
 async function resolveArchivePath(month: string): Promise<string> {
   const year = month.slice(0, 4)
-  const currentYear = String(new Date().getFullYear())
+  const currentYear = getCurrentBeijingDate().slice(0, 4)
   if (year === currentYear)
     return resolve(DOCS_DIR, `${month}.md`)
 
@@ -169,7 +195,7 @@ async function resolveArchivePath(month: string): Promise<string> {
 async function moveYearlyFilesToDirs(): Promise<void> {
   await fs.ensureDir(DOCS_DIR)
   const files = (await fs.readdir(DOCS_DIR)).filter(file => /^\d{4}-\d{2}\.md$/.test(file))
-  const currentYear = String(new Date().getFullYear())
+  const currentYear = getCurrentBeijingDate().slice(0, 4)
 
   for (const file of files) {
     const year = file.slice(0, 4)
@@ -208,7 +234,9 @@ async function fetchTodayImage(todayDate: string): Promise<ImageInfoFull> {
   if (!imageInfo?.url)
     throw new Error('Bing 返回数据中不包含今日壁纸')
 
-  return generateBingFull(imageInfo, todayDate)
+  // 同样以 fullstartdate 推导权威北京日期键，推导失败才退回当前北京日期
+  const dateKey = beijingKeyFromFullStart(imageInfo.fullstartdate) ?? todayDate
+  return generateBingFull(imageInfo, dateKey)
 }
 
 /**

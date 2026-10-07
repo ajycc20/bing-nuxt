@@ -23,6 +23,8 @@
     "initdesc": "tsx scripts/generate.ts",
     "build:index": "tsx scripts/build-index.ts",
     "verify:index": "tsx scripts/verify-index.ts",
+    "export:data": "node --env-file=.env --import tsx scripts/export-data.ts",
+    "reconcile:docs": "node --env-file=.env --import tsx scripts/reconcile-docs.ts",
     "lint:lint-staged": "lint-staged"
   },
   "dependencies": {
