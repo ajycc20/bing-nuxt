@@ -8,7 +8,14 @@ import { fileURLToPath } from 'node:url'
  * 职责：
  *   1. 获取今日壁纸（优先线上 API，失败则直连 Bing）；
  *   2. 将今日条目追加到 README.md 的 <!-- events --> 区段顶部；
- *   3. 补齐历史漏归档的月份（旧逻辑只在跨月当天归档，漏跑即永久缺失）。
+ *   3. 将非当月条目归档到 docs/ 月度文件，并从 README 移除
+ *      （README 始终只保留当月内容；旧版只在跨月当天归档、漏跑即永久缺失，
+ *      且不清理 README，导致旧月内容长期堆积）。
+ *
+ * 归档约定：
+ *   - docs 月度文件一律按日期降序（月底 → 月初），与历史归档保持一致；
+ *   - 文件已存在时按内容比对，缺失条目自动补入并纠正排序，可自愈脏文件；
+ *   - 仅归档「日期属于该月」的条目，不混入他月内容。
  *
  * 健壮性约定：
  *   - 所有数据源全失败时，不写入任何兜底假数据，进程以非零退出；
@@ -57,48 +64,89 @@ async function main(): Promise<void> {
     const newEntry = `### ${todayDate} —— ${todayImageData.copyright}\n${rendererImage}\n`
     const merged = baseImageText ? `${newEntry}\n${baseImageText}` : newEntry
 
-    const newReadme = replaceEvents(baseREADME, merged)
-    await fs.writeFile(README_PATH, newReadme)
+    await fs.writeFile(README_PATH, replaceEvents(baseREADME, merged))
     console.log(`已写入 ${todayDate} 条目到 README.md`)
 
     // 归档以写入后的完整区段为准
     baseImageText = merged
   }
 
-  // 补齐历史漏归档月份（无论本次是否新增条目都执行）
-  await backfillArchives(baseImageText)
+  // 归档非当月条目到 docs/，并从 README 移除（README 仅保留当月）
+  const remaining = await archiveOldEntries(baseImageText)
+
+  // 归档后若 README 内容发生变化（移除了旧月条目），回写
+  const normalizedRemaining = remaining.trim()
+  const normalizedBase = baseImageText.trim()
+  if (normalizedRemaining !== normalizedBase) {
+    const latestReadme = await fs.readFile(README_PATH, 'utf-8')
+    await fs.writeFile(README_PATH, replaceEvents(latestReadme, normalizedRemaining ? `${normalizedRemaining}\n` : ''))
+    console.log('已从 README 移除归档完成的旧月条目')
+  }
 }
 
 /**
- * 从 README 事件区段文本中补齐缺失的月度归档。
+ * 将 README 事件区段中「非当月」的条目归档到 docs 月度文件，并返回归档后
+ * 仍应保留在 README 的文本（仅当月条目，保持降序）。
  *
- * 旧实现只在「跨月当天」归档上一个月，一旦当天漏跑，该月永不归档。
- * 这里改为读取现有条目，凡是非当前月份、且归档文件缺失的，统一补齐。
+ * 与旧实现的差异：
+ *   - 旧版只在跨月当天归档且不清理 README，漏跑则整月永久缺失、旧月长期堆积；
+ *   - 这里每次运行都按内容归档所有旧月条目，归档成功即从 README 移除。
  */
-async function backfillArchives(eventsText: string): Promise<void> {
+async function archiveOldEntries(eventsText: string): Promise<string> {
   const entries = parseEntries(eventsText)
-  const months = new Set(entries.map(entry => entry.date.slice(0, 7)))
   const currentMonth = formatDate(new Date(), 'YYYY-MM')
 
-  for (const month of months) {
-    // 当月内容仍在变化，不归档
-    if (month === currentMonth)
-      continue
+  const oldEntries = entries.filter(entry => !entry.date.startsWith(currentMonth))
+  const currentEntries = entries.filter(entry => entry.date.startsWith(currentMonth))
 
-    const archivePath = await resolveArchivePath(month)
-    if (await fs.pathExists(archivePath))
-      continue
-
-    // 归档该月全部条目，按日期升序（README 为降序，这里翻转）
-    const monthEntries = entries
-      .filter(entry => entry.date.startsWith(month))
-      .sort((a, b) => a.date.localeCompare(b.date))
-    const content = monthEntries.map(entry => entry.raw).join('\n')
-    await fs.outputFile(archivePath, content)
-    console.log(`补齐归档：${archivePath}`)
-  }
+  // 按月归集旧条目，逐月累入 docs 归档文件
+  const months = [...new Set(oldEntries.map(entry => entry.date.slice(0, 7)))].sort().reverse()
+  for (const month of months)
+    await syncMonthArchive(month, oldEntries.filter(entry => entry.date.startsWith(month)))
 
   await moveYearlyFilesToDirs()
+
+  // README 仅保留当月条目，维持降序
+  return currentEntries
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(entry => entry.raw)
+    .join('\n')
+}
+
+/**
+ * 将某个月的条目同步到对应 docs 归档文件：
+ *   - 已存在的文件按条目合并、去重、统一降序（可自愈升序 / 缺条目的脏文件）；
+ *   - 文件缺失时直接以当月条目创建。
+ * 仅写入「日期确属该月」的条目。
+ */
+async function syncMonthArchive(month: string, monthEntries: Array<{ date: string, raw: string }>): Promise<void> {
+  const archivePath = await resolveArchivePath(month)
+
+  // 归档文件中已有的有效条目（日期须属于该月，过滤他月污染）
+  let existing: Array<{ date: string, raw: string }> = []
+  if (await fs.pathExists(archivePath)) {
+    existing = parseEntries(await fs.readFile(archivePath, 'utf-8'))
+      .filter(entry => entry.date.startsWith(month))
+  }
+
+  const byDate = new Map<string, { date: string, raw: string }>()
+  for (const entry of existing)
+    byDate.set(entry.date, entry)
+  // README 来源条目覆盖同日期的旧写法（内容更新）
+  for (const entry of monthEntries)
+    byDate.set(entry.date, entry)
+
+  const merged = [...byDate.values()]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map(entry => entry.raw)
+    .join('\n')
+    .concat('\n')
+
+  const oldContent = await fs.pathExists(archivePath) ? await fs.readFile(archivePath, 'utf-8') : null
+  if (oldContent !== merged) {
+    await fs.outputFile(archivePath, merged)
+    console.log(`更新归档：${archivePath}（共 ${byDate.size} 条，降序）`)
+  }
 }
 
 /**
