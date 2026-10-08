@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url'
  *   3. 将非当月条目归档到 docs/ 月度文件，并从 README 移除
  *      （README 始终只保留当月内容；旧版只在跨月当天归档、漏跑即永久缺失，
  *      且不清理 README，导致旧月内容长期堆积）；
- *   4. 将入库数据同步为静态 JSON（public/data/YYYY/MM/DD.json），随提交发布。
+ *   4. 将入库数据同步为静态 JSON（public/data/YYYY/MM/DD.json），随提交发布；
+ *   5. 将「上个月」的日文件固化为月归档（public/data/YYYY/MM.json）：当月只按日，
+ *      自上月起可同时按日、按月访问；月归档从本地日文件聚合，不依赖 KV。
  *
  * 日期口径：
  *   - 一律使用「北京日期键」（由 Bing fullstartdate 推导，推导失败则按当前
@@ -32,7 +34,7 @@ import { fileURLToPath } from 'node:url'
  */
 import fs from 'fs-extra'
 import { BING_API } from '~/constants'
-import { resolveDataPath, writeImageJson } from '~/scripts/utils/data-file'
+import { resolveDataPath, writeImageJson, writeMonthlyArchive } from '~/scripts/utils/data-file'
 import { beijingKeyFromFullStart, getCurrentBeijingDate } from '~/server/utils/beijing-date'
 import { generateBingFull } from '~/utils/bing-url'
 
@@ -108,6 +110,29 @@ async function main(): Promise<void> {
     await fs.writeFile(README_PATH, replaceEvents(latestReadme, normalizedRemaining ? `${normalizedRemaining}\n` : ''))
     console.log('已从 README 移除归档完成的旧月条目')
   }
+
+  // 固化「上个月」为月归档（当月只按日；自上月起按日/按月均可访问）。
+  // 聚合自本地日文件、幂等；失败只告警不影响 README 主流程。
+  const previousMonth = getPreviousMonthKey(todayDate)
+  try {
+    const result = await writeMonthlyArchive(previousMonth)
+    if (result.wrote)
+      console.log(`已固化 ${previousMonth} 月归档（${result.count} 条）`)
+    else
+      console.log(`${previousMonth} 月归档已存在且内容一致`)
+  }
+  catch (error) {
+    console.warn(`固化 ${previousMonth} 月归档失败：`, (error as Error).message)
+  }
+}
+
+/** 由北京日期键推算上个月的月份键（YYYY-MM），跨年自动回退到 12 月。 */
+function getPreviousMonthKey(dateKey: string): string {
+  const year = Number(dateKey.slice(0, 4))
+  const month = Number(dateKey.slice(5, 7))
+  if (month === 1)
+    return `${year - 1}-12`
+  return `${year}-${String(month - 1).padStart(2, '0')}`
 }
 
 /**

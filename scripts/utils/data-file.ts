@@ -21,6 +21,8 @@ export const DATA_DIR = resolve(ROOT_DIR, 'public', 'data')
 
 /** 北京日期键校验：YYYY-MM-DD */
 const DATE_KEY_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/
+/** 月份键校验：YYYY-MM */
+const MONTH_KEY_REGEX = /^(\d{4})-(\d{2})$/
 
 /**
  * 由北京日期键计算 JSON 文件路径：public/data/YYYY/MM/DD.json。
@@ -65,4 +67,83 @@ export async function writeImageJson(dateKey: string, data: ImageInfoFull): Prom
     return false
   await fs.outputFile(resolveDataPath(dateKey), stringifyImage(data))
   return true
+}
+
+/**
+ * 由月份键计算月归档路径：public/data/YYYY/MM.json。
+ * 注意与日目录 public/data/YYYY/MM/ 是同名兄弟，互不冲突。
+ */
+export function resolveMonthlyPath(monthKey: string): string {
+  const match = MONTH_KEY_REGEX.exec(monthKey)
+  if (!match)
+    throw new Error(`非法月份键：${monthKey}`)
+  const year = match[1]
+  const month = match[2]
+  if (!year || !month)
+    throw new Error(`非法月份键：${monthKey}`)
+  return resolve(DATA_DIR, year, `${month}.json`)
+}
+
+/**
+ * 列出某月目录下已固化的全部日文件，返回升序（月初 → 月底）日期键。
+ * 月份目录不存在时返回空数组。
+ */
+export async function listDailyFiles(monthKey: string): Promise<string[]> {
+  const match = MONTH_KEY_REGEX.exec(monthKey)
+  if (!match)
+    throw new Error(`非法月份键：${monthKey}`)
+  const year = match[1]
+  const month = match[2]
+  if (!year || !month)
+    throw new Error(`非法月份键：${monthKey}`)
+  const monthDir = resolve(DATA_DIR, year, month)
+  if (!await fs.pathExists(monthDir))
+    return []
+  const files = await fs.readdir(monthDir)
+  return files
+    .filter(file => /^\d{2}\.json$/.test(file))
+    .map(file => `${year}-${month}-${file.slice(0, 2)}`)
+    .sort()
+}
+
+/**
+ * 从本地日文件聚合整月数据（升序裸数组，不含额外包装）。
+ * 每个日文件均校验其日期键与归属月份一致，避免串月污染。
+ */
+export async function collectMonthImages(monthKey: string): Promise<ImageInfoFull[]> {
+  const dateKeys = await listDailyFiles(monthKey)
+  const images: ImageInfoFull[] = []
+  for (const dateKey of dateKeys) {
+    if (!dateKey.startsWith(`${monthKey}-`))
+      throw new Error(`聚合越界：${dateKey} 不属于 ${monthKey}`)
+    const data = await fs.readJson(resolveDataPath(dateKey)) as ImageInfoFull
+    if (!data.urlLink)
+      throw new Error(`日文件数据无效：${dateKey}`)
+    images.push(data)
+  }
+  return images
+}
+
+/** 月归档稳定序列化：2 空格缩进 + 末尾换行（与日文件口径一致）。 */
+export function stringifyMonthly(images: ImageInfoFull[]): string {
+  return `${JSON.stringify(images, null, 2)}\n`
+}
+
+/**
+ * 幂等固化月归档：从本地日文件聚合后写入 public/data/YYYY/MM.json。
+ *
+ * 仅用于历史月份（当月仍在逐日新增，不固化）；无任何日文件的月份抛错，
+ * 避免生成空归档。内容一致则跳过，不一致才落盘。
+ * @returns 是否实际写入
+ */
+export async function writeMonthlyArchive(monthKey: string): Promise<{ wrote: boolean, count: number }> {
+  const images = await collectMonthImages(monthKey)
+  if (images.length === 0)
+    throw new Error(`${monthKey} 无日文件可固化`)
+  const targetPath = resolveMonthlyPath(monthKey)
+  const content = stringifyMonthly(images)
+  if (await fs.pathExists(targetPath) && (await fs.readFile(targetPath, 'utf-8')) === content)
+    return { wrote: false, count: images.length }
+  await fs.outputFile(targetPath, content)
+  return { wrote: true, count: images.length }
 }
