@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DateDetailResponse, ImageInfoFull } from '~/types'
+import { buildMapUrl, parseCopyrightGeo } from '~/utils/geo-parse'
 
 definePageMeta({
   layout: 'default',
@@ -97,18 +98,13 @@ const image = computed(() => data.value?.image ?? null)
 const prevDateKey = computed(() => data.value?.prevDateKey ?? null)
 const nextDateKey = computed(() => data.value?.nextDateKey ?? null)
 
-// 从 copyright 提取地点与摄影师（字段形如“地点 (© Owner/Getty Images)”）
-const placeName = computed(() => {
-  const main = image.value?.copyright?.split(' (')[0] || ''
-  const parts = main.split(/，|, /)
-  return parts.length > 1 ? parts.slice(0, -1).join('，') : main
-})
-
-const regionName = computed(() => {
-  const main = image.value?.copyright?.split(' (')[0] || ''
-  const parts = main.split(/，|, /)
-  return parts.length > 1 ? parts[parts.length - 1]! : ''
-})
+// 从 copyright 启发式提取地理链与摄影师；识别不出地点时不显示地点行
+const geo = computed(() => parseCopyrightGeo(image.value?.copyright))
+const hasGeo = computed(() => geo.value.chain.length > 0)
+const locationLabel = computed(() =>
+  [geo.value.place, geo.value.admin, geo.value.country].filter(Boolean).join(' · '))
+const mapUrl = computed(() =>
+  buildMapUrl(geo.value.place || geo.value.chain.join(' ')))
 
 const photographer = computed(() => {
   const m = image.value?.copyright?.match(/\((?:©|Copyright)?\s*([^)\s][^)]*)\)/)
@@ -319,9 +315,9 @@ useHead(() => ({
               <span class="i-material-symbols:calendar-month-outline" />
               {{ displayDate }}
             </span>
-            <span v-if="placeName">
+            <span v-if="hasGeo">
               <span class="i-material-symbols:location-on-outline" />
-              {{ placeName }}<template v-if="regionName"> · {{ regionName }}</template>
+              {{ locationLabel }}
             </span>
             <span>
               <span class="i-material-symbols:photo-camera-outline" />
@@ -408,7 +404,7 @@ useHead(() => ({
           <h2>{{ t('detail.storyTitle') }}</h2>
           <p>
             {{ t('detail.storyP1', {
-              place: placeName || t('detail.somewhere'),
+              place: locationLabel || t('detail.somewhere'),
               name: photographer,
             }) }}
           </p>
@@ -425,9 +421,9 @@ useHead(() => ({
             <span>{{ t('detail.infoDate') }}</span>
             <b>{{ displayDate }}</b>
           </div>
-          <div v-if="placeName" class="info-row">
+          <div v-if="hasGeo" class="info-row">
             <span>{{ t('detail.infoPlace') }}</span>
-            <b>{{ placeName }}<template v-if="regionName"> · {{ regionName }}</template></b>
+            <b>{{ locationLabel }}</b>
           </div>
           <div class="info-row">
             <span>{{ t('detail.infoCredit') }}</span>
@@ -441,12 +437,20 @@ useHead(() => ({
             <span>{{ t('detail.infoQuality') }}</span>
             <b>{{ image?.UHDUrlLink ? 'UHD' : '1080p' }}</b>
           </div>
-          <div class="mini-map" aria-hidden="true">
-            <svg class="pin" viewBox="0 0 24 24" fill="none">
-              <path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" fill="#ff6ec4" />
-              <circle cx="12" cy="10" r="2.6" fill="#fff" />
-            </svg>
-          </div>
+          <a
+            v-if="hasGeo"
+            class="map-card"
+            :href="mapUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="map-card-ico i-material-symbols:map-outline" />
+            <span class="map-card-text">
+              <b>{{ t('detail.viewMap') }}</b>
+              <small>{{ locationLabel }}</small>
+            </span>
+            <span class="map-card-arrow i-material-symbols:arrow-outward-rounded" />
+          </a>
         </aside>
       </div>
 
