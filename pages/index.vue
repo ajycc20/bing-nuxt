@@ -9,7 +9,7 @@ definePageMeta({
 const { t } = useI18n()
 
 /* 今日壁纸：SSR 直出，客户端复用 payload */
-const { image, avatarUrl, copyright, error, pending, refresh } = await useImageInfo({
+const { image, avatarUrl, copyright, pending, refresh } = await useImageInfo({
   api: '/api/bing',
   key: 'homeImage',
 })
@@ -42,7 +42,8 @@ const favKey = computed(() => image.value?.imageKey || '')
 const liked = computed(() => Boolean(favKey.value) && has(favKey.value))
 
 function onFavorite(ev: MouseEvent) {
-  if (!favKey.value) return
+  if (!favKey.value)
+    return
   const nowLiked = toggle(favKey.value)
   const target = ev.currentTarget as HTMLElement
   const r = target.getBoundingClientRect()
@@ -52,7 +53,8 @@ function onFavorite(ev: MouseEvent) {
 
 /* 下载 / 全屏 / 分享 */
 function onDownload() {
-  if (!image.value) return
+  if (!image.value)
+    return
   toast(t('home.downloadStarted'))
 }
 
@@ -60,11 +62,13 @@ async function onFullscreen() {
   try {
     if (document.fullscreenElement) {
       await document.exitFullscreen()
-    } else {
+    }
+    else {
       await document.documentElement.requestFullscreen()
       toast(t('home.fullscreenDone'), 'bell')
     }
-  } catch {
+  }
+  catch {
     toast(t('home.fullscreenDone'), 'bell')
   }
 }
@@ -79,7 +83,8 @@ async function onShare() {
     }
     await navigator.clipboard.writeText(url)
     toast(t('home.shareDone'), 'heart')
-  } catch {
+  }
+  catch {
     toast(t('home.shareNotSupported'), 'bell')
   }
 }
@@ -89,22 +94,33 @@ const mounted = ref(false)
 const hour = computed(() => (mounted.value ? now.getHours() : 12))
 const greetEmoji = computed(() => {
   const h = hour.value
-  if (h < 6) return '🌙'
-  if (h < 11) return '🌅'
-  if (h < 14) return '☀️'
-  if (h < 18) return '🌤️'
-  if (h < 22) return '🌆'
+  if (h < 6)
+    return '🌙'
+  if (h < 11)
+    return '🌅'
+  if (h < 14)
+    return '☀️'
+  if (h < 18)
+    return '🌤️'
+  if (h < 22)
+    return '🌆'
   return '🌙'
 })
 const greetText = computed(() => {
   const h = hour.value
-  if (h < 6) return t('home.greetNight')
-  if (h < 11) return t('home.greetMorning')
-  if (h < 18) return t('home.greetAfternoon')
-  if (h < 22) return t('home.greetEvening')
+  if (h < 6)
+    return t('home.greetNight')
+  if (h < 11)
+    return t('home.greetMorning')
+  if (h < 18)
+    return t('home.greetAfternoon')
+  if (h < 22)
+    return t('home.greetEvening')
   return t('home.greetNight')
 })
-onMounted(() => { mounted.value = true })
+onMounted(() => {
+  mounted.value = true
+})
 
 /* 横滑条带 */
 const trackRef = ref<HTMLElement | null>(null)
@@ -122,7 +138,7 @@ function placeShort(w: ImageInfoFull): string {
 
 /* 工具：版权中的摄影师署名 */
 function creditName(w: ImageInfoFull): string {
-  const m = w.copyright?.match(/\((?:©|Copyright)?\s*([^)]+?)\)/)
+  const m = w.copyright?.match(/\((?:©|Copyright)?\s*([^)\s][^)]*)\)/)
   return m ? m[1]!.replace(/\/Getty Images.*/, '') : 'Bing'
 }
 
@@ -172,21 +188,25 @@ const ICONS = {
   <section class="page-view">
     <div class="container">
       <!-- 英雄卡：今日壁纸 -->
-      <div v-if="image" class="hero-card reveal in">
+      <div v-if="image" class="reveal in hero-card">
         <div class="hero-media">
           <img :src="getPreviewSrc(image)" :alt="copyright || image.title" fetchpriority="high">
         </div>
-        <div class="hero-veil"></div>
-        <span class="hero-scrollcu">{{ t('home.scrollCue') }}<i></i></span>
+        <div class="hero-veil" />
+        <span class="hero-scrollcu">{{ t('home.scrollCue') }}<i /></span>
         <div class="hero-inner">
           <div class="hero-top">
-            <span class="hero-date"><span class="live"></span>{{ image.imageKey }} · {{ t('home.today') }}</span>
+            <span class="hero-date"><span class="live" />{{ image.imageKey }} · {{ t('home.today') }}</span>
             <span class="tag">{{ t('home.uhd') }}</span>
           </div>
           <div>
-            <h2 class="hero-title">{{ image.title || placeShort(image) }}</h2>
+            <h2 class="hero-title">
+              {{ image.title || placeShort(image) }}
+            </h2>
             <span class="hero-place">{{ placeShort(image) }}</span>
-            <p v-if="copyright" class="hero-desc">{{ copyright.split(' (')[0] }}</p>
+            <p v-if="copyright" class="hero-desc">
+              {{ copyright.split(' (')[0] }}
+            </p>
           </div>
           <div class="hero-bottom">
             <div class="hero-actions">
@@ -195,7 +215,7 @@ const ICONS = {
                 :href="`/download/${image.imageKey}`"
                 @click="onDownload"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.download"></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.download" />
                 {{ t('home.download') }}
               </a>
               <button
@@ -206,13 +226,13 @@ const ICONS = {
                 :aria-pressed="liked"
                 @click="onFavorite"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.heart"></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.heart" />
               </button>
               <button type="button" class="round-btn" :title="t('home.fullscreen')" @click="onFullscreen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.expand"></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.expand" />
               </button>
               <button type="button" class="round-btn" :title="t('home.share')" @click="onShare">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.share"></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.share" />
               </button>
             </div>
             <div class="hero-copy">
@@ -229,7 +249,9 @@ const ICONS = {
       <!-- 今日加载失败 -->
       <div v-else class="hero-card reveal in" style="min-height:60vh;display:grid;place-items:center;text-align:center">
         <div>
-          <p class="hero-title" style="font-size:24px">{{ t('home.retryFailed') }}</p>
+          <p class="hero-title" style="font-size:24px">
+            {{ t('home.retryFailed') }}
+          </p>
           <button type="button" class="btn" style="margin-top:20px" :disabled="pending" @click="retry">
             {{ pending ? t('home.pending') : t('common.retry') }}
           </button>
@@ -237,7 +259,7 @@ const ICONS = {
       </div>
 
       <!-- 问候 -->
-      <div class="greet reveal">
+      <div class="reveal greet">
         <span class="gmoji">{{ greetEmoji }}</span>
         <div>
           <b>{{ greetText }}</b>
@@ -249,16 +271,18 @@ const ICONS = {
       <div class="section-title reveal">
         <div>
           <h2>{{ t('home.recentTitle') }}</h2>
-          <div class="sub">{{ t('home.recentSub') }}</div>
+          <div class="sub">
+            {{ t('home.recentSub') }}
+          </div>
         </div>
         <NuxtLink v-ripple-nav to="/gallery/1" class="link-more">
           {{ t('home.viewAll') }}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR" />
         </NuxtLink>
       </div>
-      <div class="strip reveal">
+      <div class="reveal strip">
         <button type="button" class="strip-arrow prev" :aria-label="t('gallery.prevPage')" @click="scrollStrip(-1)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.chevronL"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.chevronL" />
         </button>
         <div ref="trackRef" class="strip-track">
           <NuxtLink
@@ -266,11 +290,11 @@ const ICONS = {
             :key="w.imageKey"
             v-ripple-nav
             :to="`/date/${w.imageKey}`"
-            class="strip-card tilt"
+            class="tilt strip-card"
           >
             <div class="sc-img">
               <img :src="getResizedImageUrl(w, '640x360')" :alt="w.copyright || w.title" loading="lazy">
-              <div class="sc-grad"></div>
+              <div class="sc-grad" />
             </div>
             <span class="sc-num">D-{{ i + 1 }}</span>
             <div class="sc-body">
@@ -280,7 +304,7 @@ const ICONS = {
           </NuxtLink>
         </div>
         <button type="button" class="strip-arrow next" :aria-label="t('gallery.nextPage')" @click="scrollStrip(1)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.chevronR"></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.chevronR" />
         </button>
       </div>
 
@@ -288,12 +312,14 @@ const ICONS = {
       <div class="section-title reveal" style="margin-top:60px">
         <div>
           <h2>{{ t('home.featureTitle') }}</h2>
-          <div class="sub">{{ t('home.featureSub') }}</div>
+          <div class="sub">
+            {{ t('home.featureSub') }}
+          </div>
         </div>
       </div>
 
-      <article v-if="heroFeat" class="feature reveal">
-        <NuxtLink v-ripple-nav :to="`/date/${heroFeat.imageKey}`" class="f-media tilt">
+      <article v-if="heroFeat" class="reveal feature">
+        <NuxtLink v-ripple-nav :to="`/date/${heroFeat.imageKey}`" class="tilt f-media">
           <img :src="getResizedImageUrl(heroFeat, '1280x720')" :alt="heroFeat.copyright || heroFeat.title" loading="lazy">
           <span class="tag glow f-badge">{{ t('home.featureK1') }}</span>
         </NuxtLink>
@@ -303,7 +329,7 @@ const ICONS = {
           <p>{{ t('home.featureP1') }}</p>
           <NuxtLink v-ripple-nav :to="`/date/${heroFeat.imageKey}`" class="btn ghost">
             {{ t('home.enterFeature') }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR"></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR" />
           </NuxtLink>
         </div>
       </article>
@@ -319,7 +345,7 @@ const ICONS = {
           <p>{{ t('home.featureP2') }}</p>
           <NuxtLink v-ripple-nav :to="`/date/${secondFeat.imageKey}`" class="btn ghost">
             {{ t('home.enterFeature') }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR"></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="ICONS.arrowR" />
           </NuxtLink>
         </div>
       </article>

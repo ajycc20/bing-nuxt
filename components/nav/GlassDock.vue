@@ -33,7 +33,8 @@ const links = [
 ]
 
 function isActive(to: string) {
-  if (to === '/') return route.path === '/'
+  if (to === '/')
+    return route.path === '/'
   return route.path.startsWith(to)
 }
 

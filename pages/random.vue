@@ -24,10 +24,17 @@ useSiteSeo({
 // 客户端"预取一张、点击即换"
 const { switching, nextImage } = useRandomPrefetch(data)
 
+// 轻提示
+const { toast } = useToast()
+
+// 已看过的历史（首图 SSR 时不预置，避免客户端水合不一致）
+const history = ref<ImageInfoFull[]>([])
+
 const cardEl = ref<HTMLElement | null>(null)
 
 async function shuffle() {
-  if (switching.value) return
+  if (switching.value)
+    return
   cardEl.value?.classList.remove('shuffling')
   // 强制重排后重新触发翻转动画
   void cardEl.value?.offsetWidth
@@ -40,7 +47,8 @@ async function shuffle() {
 // 自动播放：开启后每 4 秒自动换一张
 const autoPlay = ref(false)
 const { pause, resume } = useIntervalFn(() => {
-  if (!switching.value) void shuffle()
+  if (!switching.value)
+    void shuffle()
 }, 4000, { immediate: false })
 
 function toggleAuto() {
@@ -57,20 +65,17 @@ function toggleAuto() {
 
 // 收藏
 const { has, toggle } = useFavorites()
-const { toast } = useToast()
 const isLiked = computed(() => Boolean(data.value?.imageKey) && has(data.value!.imageKey!))
 
 function onFav(ev: MouseEvent) {
-  if (!data.value?.imageKey) return
+  if (!data.value?.imageKey)
+    return
   toggle(data.value.imageKey)
   const target = ev.currentTarget as HTMLElement
   const r = target.getBoundingClientRect()
   heartBurst(r.left + r.width / 2, r.top + r.height / 2)
   toast(has(data.value.imageKey) ? t('detail.favoriteAdded') : t('detail.favoriteRemoved'))
 }
-
-// 已看过的历史（首图 SSR 时不预置，避免客户端水合不一致）
-const history = ref<ImageInfoFull[]>([])
 
 function downloadHref() {
   return `/download/${data.value?.imageKey || ''}`
@@ -86,11 +91,13 @@ const placeName = computed(() => (data.value?.copyright || '').split(' (')[0])
         <div class="page-head reveal in" style="text-align:center">
           <span class="ey">{{ t('random.ey') }}</span>
           <h1>{{ t('random.headTitle') }}</h1>
-          <p style="margin:0 auto">{{ t('random.headBody') }}</p>
+          <p style="margin:0 auto">
+            {{ t('random.headBody') }}
+          </p>
         </div>
 
-        <div class="r-stage reveal in">
-          <div ref="cardEl" class="r-card tilt">
+        <div class="reveal in r-stage">
+          <div ref="cardEl" class="tilt r-card">
             <div class="rc-img">
               <img v-if="data" :src="getResizedImageUrl(data, '1366x768')" alt="">
             </div>
@@ -105,7 +112,7 @@ const placeName = computed(() => (data.value?.copyright || '').split(' (')[0])
           </div>
         </div>
 
-        <div class="r-controls reveal in">
+        <div class="reveal in r-controls">
           <button type="button" class="btn cyan" :disabled="switching" @click="shuffle">
             <span class="i-material-symbols:casino-rounded" />
             {{ switching ? t('random.switching') : t('random.next') }}
@@ -142,7 +149,7 @@ const placeName = computed(() => (data.value?.copyright || '').split(' (')[0])
           </NuxtLink>
         </div>
 
-        <div class="r-history reveal in">
+        <div class="reveal in r-history">
           <h3>{{ t('random.historyTitle') }}</h3>
           <div class="r-hist-track">
             <template v-if="history.length">

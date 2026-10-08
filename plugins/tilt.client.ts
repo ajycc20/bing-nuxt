@@ -4,11 +4,13 @@
  */
 export default defineNuxtPlugin((nuxtApp) => {
   function bindCard(card: HTMLElement) {
-    if (card.dataset.tiltBound) return
+    if (card.dataset.tiltBound)
+      return
     card.dataset.tiltBound = '1'
 
     card.addEventListener('pointermove', (ev) => {
-      if (card.classList.contains('shuffling')) return
+      if (card.classList.contains('shuffling'))
+        return
       const rect = card.getBoundingClientRect()
       const px = (ev.clientX - rect.left) / rect.width - 0.5
       const py = (ev.clientY - rect.top) / rect.height - 0.5

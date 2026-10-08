@@ -9,8 +9,10 @@ export default defineNuxtPlugin(() => {
   document.addEventListener('click', (ev) => {
     const target = ev.target as HTMLElement | null
     const el = target?.closest<HTMLElement>(SELECTOR)
-    if (!el || el.classList.contains('dock-link')) return
-    if ((el as HTMLButtonElement).disabled) return
+    if (!el || el.classList.contains('dock-link'))
+      return
+    if ((el as HTMLButtonElement).disabled)
+      return
 
     const rect = el.getBoundingClientRect()
     const size = Math.max(rect.width, rect.height) * 1.15
@@ -22,8 +24,10 @@ export default defineNuxtPlugin(() => {
     dot.style.top = `${ev.clientY - rect.top - size / 2}px`
 
     const cs = getComputedStyle(el)
-    if (cs.position === 'static') el.style.position = 'relative'
-    if (cs.overflow === 'visible') el.style.overflow = 'hidden'
+    if (cs.position === 'static')
+      el.style.position = 'relative'
+    if (cs.overflow === 'visible')
+      el.style.overflow = 'hidden'
 
     el.appendChild(dot)
     setTimeout(() => dot.remove(), 700)

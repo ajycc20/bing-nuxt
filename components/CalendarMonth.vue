@@ -67,7 +67,7 @@ const monthChips = computed(() => {
   const currentMonth = now.getUTCMonth() + 1
   return Array.from({ length: 12 }, (_, index) => {
     const m = index + 1
-    const future = year.value === currentYear && m > currentMonth
+    const future = (year.value === currentYear && m > currentMonth)
       || year.value > currentYear
     return {
       month: m,
@@ -109,7 +109,8 @@ const tipEl = ref<HTMLElement | null>(null)
 function showTip(ev: MouseEvent, day: number) {
   const image = imageByDate.value.get(dateKeyOf(day))
   const tip = tipEl.value
-  if (!image || !tip) return
+  if (!image || !tip)
+    return
   tip.innerHTML = `
     <img src="${getResizedImageUrl(image, '240x240')}" alt="">
     <strong>${image.title || ''}</strong>
@@ -119,7 +120,8 @@ function showTip(ev: MouseEvent, day: number) {
 }
 function moveTip(ev: MouseEvent) {
   const tip = tipEl.value
-  if (!tip) return
+  if (!tip)
+    return
   const x = Math.min(ev.clientX + 16, window.innerWidth - 180)
   const y = Math.max(ev.clientY - 90, 12)
   tip.style.transform = `translate(${x}px, ${y}px)`
@@ -132,13 +134,13 @@ function hideTip() {
 <template>
   <div>
     <!-- 月份导航：每个月份路径独立，各自被 CDN 缓存 -->
-    <div class="cal-bar reveal in">
+    <div class="reveal in cal-bar">
       <div class="cal-nav">
         <NuxtLink
           v-if="prevMonthKey"
           v-ripple-nav
           :to="`/calendar/${prevMonthKey}`"
-          class="icon-btn glass"
+          class="glass icon-btn"
           :aria-label="t('calendar.prevMonth')"
         >
           <span class="i-material-symbols:chevron-left" />
@@ -170,7 +172,7 @@ function hideTip() {
     </div>
 
     <!-- 同年 12 个月快捷切换 -->
-    <div class="cal-month-chips reveal in">
+    <div class="reveal in cal-month-chips">
       <template v-for="chip in monthChips" :key="chip.key">
         <NuxtLink
           v-if="!chip.future"
@@ -185,7 +187,7 @@ function hideTip() {
     </div>
 
     <!-- 月历格位 -->
-    <div class="cal-grid glass reveal in">
+    <div class="glass reveal in cal-grid">
       <div
         v-for="(label, index) in weekdayLabels"
         :key="`dow-${index}`"

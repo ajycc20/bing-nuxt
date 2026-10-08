@@ -150,7 +150,8 @@ function isLiked(image: ImageInfoFull): boolean {
 }
 
 function onFav(ev: MouseEvent, image: ImageInfoFull) {
-  if (!image.imageKey) return
+  if (!image.imageKey)
+    return
   ev.preventDefault()
   ev.stopPropagation()
   const nowLiked = toggle(image.imageKey)
@@ -170,7 +171,7 @@ function placeShort(w: ImageInfoFull): string {
 
 /* 工具：版权中的摄影师署名 */
 function creditName(w: ImageInfoFull): string {
-  const m = w.copyright?.match(/\((?:©|Copyright)?\s*([^)]+?)\)/)
+  const m = w.copyright?.match(/\((?:©|Copyright)?\s*([^)\s][^)]*)\)/)
   return m ? m[1]!.replace(/\/Getty Images.*/, '') : 'Bing'
 }
 
@@ -199,14 +200,14 @@ const masonryMode = ref(false)
   <section class="page-view">
     <div class="container">
       <!-- 页头 -->
-      <header class="page-head reveal in">
+      <header class="reveal in page-head">
         <span class="ey">{{ t('gallery.headEy') }}</span>
         <h1>{{ t('gallery.headTitle') }}</h1>
         <p>{{ t('gallery.headBody') }}</p>
       </header>
 
       <!-- 筛选卡片：年 / 月 / 搜索 -->
-      <div class="filter-card glass reveal in">
+      <div class="reveal in glass filter-card">
         <div class="relative">
           <select
             id="gallery-year"
@@ -227,7 +228,9 @@ const masonryMode = ref(false)
             class="filter-select"
             :aria-label="t('gallery.month')"
           >
-            <option value="">{{ t('gallery.wholeYear') }}</option>
+            <option value="">
+              {{ t('gallery.wholeYear') }}
+            </option>
             <option v-for="month in months" :key="month.value" :value="month.value">
               {{ month.label }}
             </option>
@@ -245,8 +248,8 @@ const masonryMode = ref(false)
       </div>
 
       <!-- 错误状态 -->
-      <div v-if="error" class="state-card reveal in">
-        <div class="i-material-symbols:error-outline state-icon" />
+      <div v-if="error" class="reveal in state-card">
+        <div class="state-icon i-material-symbols:error-outline" />
         <p>{{ t('gallery.loadFailed') }}</p>
         <button type="button" class="btn" @click="() => refresh()">
           {{ t('common.retry') }}
@@ -264,7 +267,7 @@ const masonryMode = ref(false)
 
       <template v-else>
         <!-- 数量 + 视图切换 -->
-        <div class="gallery-bar reveal in">
+        <div class="reveal in gallery-bar">
           <span class="tag">{{ filteredImages.length }} {{ t('gallery.countSuffix') }}</span>
           <div class="gallery-meta">
             <div class="view-toggle">
@@ -295,7 +298,7 @@ const masonryMode = ref(false)
           <figure
             v-for="(image, index) in pagedImages"
             :key="imageKeyOf(image)"
-            class="w-card tilt reveal in"
+            class="reveal in tilt w-card"
             :class="`d${(index % 4) + 1}`"
             :style="masonryMode ? { '--span': masonrySpan(image) } : undefined"
           >
@@ -340,15 +343,17 @@ const masonryMode = ref(false)
 
         <!-- 空状态 -->
         <div v-else class="state-card reveal in">
-          <div class="i-material-symbols:photo-camera-back state-icon" />
+          <div class="state-icon i-material-symbols:photo-camera-back" />
           <p>{{ t('gallery.empty') }}</p>
-          <p class="state-sub">{{ t('gallery.emptyHint') }}</p>
+          <p class="state-sub">
+            {{ t('gallery.emptyHint') }}
+          </p>
         </div>
 
         <!-- 分页 -->
         <nav
           v-if="totalPages > 1"
-          class="pager reveal in"
+          class="reveal in pager"
           :aria-label="t('gallery.pagination')"
         >
           <NuxtLink

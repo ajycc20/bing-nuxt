@@ -23,12 +23,12 @@ function toTop() {
   <div>
     <!-- 液态背景：漂移渐变 blob + 网格 + 噪点 -->
     <div class="liquid-bg" aria-hidden="true">
-      <div class="blob b1"></div>
-      <div class="blob b2"></div>
-      <div class="blob b3"></div>
-      <div class="blob b4"></div>
+      <div class="blob b1" />
+      <div class="blob b2" />
+      <div class="blob b3" />
+      <div class="blob b4" />
     </div>
-    <div class="grid-overlay" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true" />
     <svg class="noise" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <filter id="n">
         <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" />

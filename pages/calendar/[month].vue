@@ -78,7 +78,7 @@ useSiteSeo({
       />
 
       <!-- 图例 -->
-      <div class="cal-legend reveal in">
+      <div class="reveal in cal-legend">
         <span>
           <i class="lg-yes" />
           {{ t('calendar.hasWallpaper') }}

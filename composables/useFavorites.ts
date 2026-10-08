@@ -11,19 +11,22 @@ export function useFavorites() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       keys.value = raw ? (JSON.parse(raw) as string[]) : []
-    } catch {
+    }
+    catch {
       keys.value = []
     }
   }
 
   onMounted(() => {
-    if (!keys.value.length) read()
+    if (!keys.value.length)
+      read()
   })
 
   function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(keys.value))
-    } catch {
+    }
+    catch {
       // 隐私模式等场景静默失败
     }
   }

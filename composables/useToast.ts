@@ -25,7 +25,8 @@ export function useToast() {
 
   function dismiss(id: number) {
     const item = toasts.value.find(t => t.id === id)
-    if (!item || item.leaving) return
+    if (!item || item.leaving)
+      return
     item.leaving = true
     setTimeout(() => {
       toasts.value = toasts.value.filter(t => t.id !== id)

@@ -23,7 +23,8 @@ function expand(x: number, y: number): Promise<HTMLDivElement> {
       [{ transform: 'scale(0)', opacity: 0.95 }, { transform: 'scale(1)', opacity: 1 }],
       { duration: RIPPLE_MS, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' },
     )
-    .finished.then(() => layer)
+    .finished
+    .then(() => layer)
 }
 
 function fadeOut(layer: HTMLDivElement) {
@@ -39,11 +40,14 @@ function fadeOut(layer: HTMLDivElement) {
 export const vRippleNav = {
   mounted(el: HTMLElement, binding: DirectiveBinding<string | undefined>) {
     el.addEventListener('click', async (ev: MouseEvent) => {
-      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
-      if (ev.defaultPrevented) return
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)
+        return
+      if (ev.defaultPrevented)
+        return
 
       const target = binding.value ?? el.getAttribute('href') ?? undefined
-      if (!target) return
+      if (!target)
+        return
       if (target === useRoute().path) {
         ev.preventDefault()
         return

@@ -111,7 +111,7 @@ const regionName = computed(() => {
 })
 
 const photographer = computed(() => {
-  const m = image.value?.copyright?.match(/\((?:©|Copyright)?\s*([^)]+?)\)/)
+  const m = image.value?.copyright?.match(/\((?:©|Copyright)?\s*([^)\s][^)]*)\)/)
   return m ? m[1]!.replace(/\/Getty Images.*/, '') : 'Bing'
 })
 
@@ -190,7 +190,8 @@ const { toast } = useToast()
 const isLiked = computed(() => Boolean(image.value?.imageKey) && has(image.value!.imageKey!))
 
 function onFav(ev: MouseEvent) {
-  if (!image.value?.imageKey) return
+  if (!image.value?.imageKey)
+    return
   const nowLiked = toggle(image.value.imageKey)
   const target = ev.currentTarget as HTMLElement
   const r = target.getBoundingClientRect()
@@ -199,7 +200,8 @@ function onFav(ev: MouseEvent) {
 }
 
 async function onShare() {
-  if (!image.value) return
+  if (!image.value)
+    return
   const shareData = {
     title: image.value.copyright || dateKey.value,
     text: image.value.title || '',
@@ -222,7 +224,8 @@ async function onShare() {
 
 function onFullscreen() {
   const el = document.getElementById('dh-img')
-  if (!el) return
+  if (!el)
+    return
   if (document.fullscreenElement) {
     void document.exitFullscreen()
   }
@@ -262,16 +265,16 @@ defineOgImage('Detail.takumi', {
 const jsonLd = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: pageTitle.value,
-  description: pageDescription.value,
-  url: canonical.value,
-  inLanguage: 'zh-CN',
-  mainEntity: {
+  'name': pageTitle.value,
+  'description': pageDescription.value,
+  'url': canonical.value,
+  'inLanguage': 'zh-CN',
+  'mainEntity': {
     '@type': 'ImageObject',
-    name: image.value?.copyright || dateKey.value,
-    caption: image.value?.title || '',
-    contentUrl: previewSrc.value,
-    uploadDate: dateKey.value,
+    'name': image.value?.copyright || dateKey.value,
+    'caption': image.value?.title || '',
+    'contentUrl': previewSrc.value,
+    'uploadDate': dateKey.value,
   },
 }))
 
@@ -284,16 +287,20 @@ useHead(() => ({
   <section class="page-view">
     <div class="container">
       <!-- 面包屑 -->
-      <nav class="crumbs reveal in" aria-label="breadcrumb">
-        <NuxtLink to="/">{{ t('detail.crumbHome') }}</NuxtLink>
+      <nav class="reveal in crumbs" aria-label="breadcrumb">
+        <NuxtLink to="/">
+          {{ t('detail.crumbHome') }}
+        </NuxtLink>
         <span class="i-material-symbols:chevron-right" />
-        <NuxtLink to="/gallery/1">{{ t('detail.crumbGallery') }}</NuxtLink>
+        <NuxtLink to="/gallery/1">
+          {{ t('detail.crumbGallery') }}
+        </NuxtLink>
         <span class="i-material-symbols:chevron-right" />
         <span>{{ dateKey }}</span>
       </nav>
 
       <!-- 主视觉 -->
-      <div class="d-hero reveal in">
+      <div class="reveal in d-hero">
         <div id="dh-img" class="dh-img">
           <img
             v-if="image"
@@ -325,7 +332,7 @@ useHead(() => ({
       </div>
 
       <!-- 地区切换：同一天不同 Bing 市场的壁纸 -->
-      <div class="d-region reveal in">
+      <div class="reveal in d-region">
         <div class="seg" role="group" :aria-label="t('detail.regionAria')">
           <button
             v-for="code in availableMarkets"
@@ -348,7 +355,7 @@ useHead(() => ({
       </div>
 
       <!-- 操作区 -->
-      <div class="d-actions glass reveal in">
+      <div class="glass reveal in d-actions">
         <a class="btn" :href="downloadHref('')" @click="onDownload">
           <span class="i-material-symbols:desktop-windows" />
           {{ t('detail.downloadLandscape') }}
@@ -397,7 +404,7 @@ useHead(() => ({
 
       <!-- 故事 + 信息侧栏 -->
       <div class="d-grid">
-        <article class="d-story reveal in">
+        <article class="reveal in d-story">
           <h2>{{ t('detail.storyTitle') }}</h2>
           <p>
             {{ t('detail.storyP1', {
@@ -412,13 +419,13 @@ useHead(() => ({
           <p>{{ t('detail.storyP3') }}</p>
         </article>
 
-        <aside class="d-side glass reveal in">
+        <aside class="glass reveal in d-side">
           <h3>{{ t('detail.infoTitle') }}</h3>
           <div class="info-row">
             <span>{{ t('detail.infoDate') }}</span>
             <b>{{ displayDate }}</b>
           </div>
-          <div class="info-row" v-if="placeName">
+          <div v-if="placeName" class="info-row">
             <span>{{ t('detail.infoPlace') }}</span>
             <b>{{ placeName }}<template v-if="regionName"> · {{ regionName }}</template></b>
           </div>
@@ -444,7 +451,7 @@ useHead(() => ({
       </div>
 
       <!-- 上一日 / 下一日 -->
-      <nav class="adj reveal in" :aria-label="t('detail.dateNavAria')">
+      <nav class="reveal in adj" :aria-label="t('detail.dateNavAria')">
         <NuxtLink
           v-if="prevDateKey"
           v-ripple-nav

@@ -39,27 +39,33 @@ useSiteSeo({
 <template>
   <section class="page-view">
     <div class="container">
-      <div class="about-hero reveal in">
+      <div class="reveal in about-hero">
         <span class="ey">{{ t('about.ey') }}</span>
         <h1>{{ t('about.headTitle1') }}<br>{{ t('about.headTitle2') }}</h1>
         <p>{{ t('about.headBody') }}</p>
       </div>
 
       <div class="stats">
-        <div v-for="s in stats" :key="s.lab" class="stat glass reveal in">
-          <div class="num">{{ s.num }}</div>
-          <div class="lab">{{ s.lab }}</div>
+        <div v-for="s in stats" :key="s.lab" class="glass reveal in stat">
+          <div class="num">
+            {{ s.num }}
+          </div>
+          <div class="lab">
+            {{ s.lab }}
+          </div>
         </div>
       </div>
 
-      <div class="section-title reveal in">
+      <div class="reveal in section-title">
         <div>
           <h2>{{ t('about.featuresTitle') }}</h2>
-          <div class="sub">{{ t('about.featuresSub') }}</div>
+          <div class="sub">
+            {{ t('about.featuresSub') }}
+          </div>
         </div>
       </div>
       <div class="feat-grid">
-        <div v-for="f in features" :key="f.title" class="feat-cell glass reveal in tilt">
+        <div v-for="f in features" :key="f.title" class="glass reveal in tilt feat-cell">
           <span class="fi"><span :class="f.icon" /></span>
           <div>
             <h3>{{ f.title }}</h3>
@@ -71,11 +77,13 @@ useSiteSeo({
       <div class="section-title reveal in">
         <div>
           <h2>{{ t('about.timelineTitle') }}</h2>
-          <div class="sub">{{ t('about.timelineSub') }}</div>
+          <div class="sub">
+            {{ t('about.timelineSub') }}
+          </div>
         </div>
       </div>
       <div class="timeline">
-        <div v-for="m in milestones" :key="m.year" class="t-item reveal in">
+        <div v-for="m in milestones" :key="m.year" class="reveal in t-item">
           <time>{{ m.year }}</time>
           <h3>{{ m.title }}</h3>
           <p>{{ m.body }}</p>
@@ -85,14 +93,16 @@ useSiteSeo({
       <div class="section-title reveal in">
         <div>
           <h2>{{ t('about.stackTitle') }}</h2>
-          <div class="sub">{{ t('about.stackSub') }}</div>
+          <div class="sub">
+            {{ t('about.stackSub') }}
+          </div>
         </div>
       </div>
-      <div class="stack reveal in">
+      <div class="reveal in stack">
         <span v-for="s in stack" :key="s">{{ s }}</span>
       </div>
 
-      <div class="disclaim glass reveal in">
+      <div class="glass reveal in disclaim">
         <h3><span class="i-material-symbols:favorite-outline" />{{ t('about.disclaimTitle') }}</h3>
         <p>{{ t('about.disclaimBody') }}</p>
       </div>
