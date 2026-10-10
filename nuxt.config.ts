@@ -262,6 +262,16 @@ export default defineNuxtConfig({
   // 服务端函数级缓存：在 Vercel 上转为带过期时间的 ISR（SWR 语义）。
   // 用 allowQuery 显式声明参与缓存键的参数，未声明的查询串不产生额外缓存副本。
   nitro: {
+    // 注册构建期生成的关于页统计清单目录（server/data）为 Nitro server asset，
+    // 运行时通过 useStorage('assets:data') 读取。未显式注册时该目录不会随
+    // serverless 函数打包（Vercel 运行时也无法枚举 public 目录）。
+    serverAssets: [
+      {
+        baseName: 'data',
+        // 相对于 Nitro srcDir（即项目 server/ 目录）解析，故只写 data
+        dir: 'data',
+      },
+    ],
     routeRules: {
       // /gallery 统一收口到第 1 页，保证分页地址唯一
       '/gallery': {

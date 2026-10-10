@@ -107,6 +107,41 @@ export async function listDailyFiles(monthKey: string): Promise<string[]> {
 }
 
 /**
+ * 扫描数据集下全部年份目录，返回升序年份字符串（如 2020、2021）。
+ * 目录不存在时返回空数组。
+ */
+export async function listDataYears(): Promise<string[]> {
+  if (!await fs.pathExists(DATA_DIR))
+    return []
+  const entries = await fs.readdir(DATA_DIR)
+  return entries
+    .filter(name => /^\d{4}$/.test(name) && fs.statSync(resolve(DATA_DIR, name)).isDirectory())
+    .sort()
+}
+
+/**
+ * 扫描数据集下全部日文件，返回升序日期键（YYYY-MM-DD）。
+ * 直接遍历 年/月/日 三级目录，跳过月归档文件。
+ */
+export async function listAllDailyFiles(): Promise<string[]> {
+  const years = await listDataYears()
+  const keys: string[] = []
+  for (const year of years) {
+    const yearDir = resolve(DATA_DIR, year)
+    const monthEntries = await fs.readdir(yearDir)
+    for (const month of monthEntries.filter(name => /^\d{2}$/.test(name))) {
+      const monthDir = resolve(yearDir, month)
+      if (!fs.statSync(monthDir).isDirectory())
+        continue
+      const dayEntries = await fs.readdir(monthDir)
+      for (const day of dayEntries.filter(name => /^\d{2}\.json$/.test(name)))
+        keys.push(`${year}-${month}-${day.slice(0, 2)}`)
+    }
+  }
+  return keys.sort()
+}
+
+/**
  * 从本地日文件聚合整月数据（升序裸数组，不含额外包装）。
  * 每个日文件均校验其日期键与归属月份一致，避免串月污染。
  */

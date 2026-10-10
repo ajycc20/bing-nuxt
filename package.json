@@ -12,7 +12,8 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "build": "nuxt build",
+    "build": "pnpm build:about-manifest && nuxt build",
+    "build:about-manifest": "tsx scripts/build-about-manifest.ts",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

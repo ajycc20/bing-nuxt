@@ -1,13 +1,33 @@
 <script setup lang="ts">
+import type { AboutStats } from '~/types'
+
 definePageMeta({
   layout: 'default',
 })
 
 const { t } = useI18n()
 
+// 归档壁纸数与年跨度改为运行时真实统计：服务端从构建期日期清单实时计算
+const { data: aboutStats } = await useFetch<AboutStats>('/api/about-stats', {
+  key: 'about-stats',
+})
+
+// 年跨度：完整年数后若还有余月，追加「+」表示「6 年多」
+const yearsLabel = computed(() => {
+  const stats = aboutStats.value
+  if (!stats || stats.count === 0)
+    return '0'
+  const start = stats.startDate
+  const end = stats.endDate
+  const startMD = Number(start.slice(5, 7) + start.slice(8, 10))
+  const endMD = Number(end.slice(5, 7) + end.slice(8, 10))
+  const hasRemainder = start.slice(5) !== end.slice(5) && endMD > startMD
+  return `${stats.years}${hasRemainder ? '+' : ''}`
+})
+
 const stats = computed(() => [
-  { num: t('about.statCountNum'), lab: t('about.statCount') },
-  { num: t('about.statYearsNum'), lab: t('about.statYears') },
+  { num: aboutStats.value ? String(aboutStats.value.count) : '-', lab: t('about.statCount') },
+  { num: yearsLabel.value, lab: t('about.statYears') },
   { num: t('about.statUhdNum'), lab: t('about.statUhd') },
   { num: t('about.statLangNum'), lab: t('about.statLang') },
 ])

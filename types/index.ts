@@ -55,6 +55,18 @@ export interface DateDetailResponse {
   availableMarkets: string[]
 }
 
+/** 关于页统计接口 /api/about-stats 的响应：由日期清单实时计算 */
+export interface AboutStats {
+  /** 归档壁纸总数 */
+  count: number
+  /** 最早日期键 YYYY-MM-DD */
+  startDate: string
+  /** 最新日期键 YYYY-MM-DD */
+  endDate: string
+  /** 完整年跨度（按日历年差向下取整） */
+  years: number
+}
+
 export interface ObjType {
   [key: string]: any
 }
