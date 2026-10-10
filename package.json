@@ -20,6 +20,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "postinstall": "nuxt prepare",
     "initdesc": "tsx scripts/generate.ts",
     "build:index": "tsx scripts/build-index.ts",
@@ -57,6 +59,7 @@
     "tslib": "^2.8.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "vitest": "^5.0.3",
     "vue-tsc": "^3.3.11"
   }
 }

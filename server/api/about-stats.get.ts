@@ -25,38 +25,6 @@ async function loadDateKeys(): Promise<string[]> {
   return Array.isArray(keys) ? keys.filter(k => typeof k === 'string') : []
 }
 
-function computeStats(dateKeys: string[]): AboutStats {
-  const count = dateKeys.length
-  if (count === 0) {
-    return {
-      count: 0,
-      startDate: '',
-      endDate: '',
-      years: 0,
-    }
-  }
-
-  const sorted = [...dateKeys].sort()
-  const startDate = sorted[0] ?? ''
-  const endDate = sorted[sorted.length - 1] ?? ''
-
-  // 年跨度按完整日历年差计算（2020-03 至 2026-10 → 6 整年余，展示为 6+）
-  const startYear = Number(startDate.slice(0, 4))
-  const endYear = Number(endDate.slice(0, 4))
-  const startMonthDay = Number(startDate.slice(5, 7) + startDate.slice(8, 10))
-  const endMonthDay = Number(endDate.slice(5, 7) + endDate.slice(8, 10))
-  let years = endYear - startYear
-  if (endMonthDay < startMonthDay)
-    years -= 1
-
-  return {
-    count,
-    startDate,
-    endDate,
-    years,
-  }
-}
-
 export default defineEventHandler(async (event) => {
   setResponseHeaders(event, {
     'Cache-Control': 's-maxage=14400, stale-while-revalidate=1800',
@@ -68,7 +36,7 @@ export default defineEventHandler(async (event) => {
     return cache.value
 
   const dateKeys = await loadDateKeys()
-  const stats = computeStats(dateKeys)
+  const stats = computeAboutStats(dateKeys)
 
   cache = {
     value: stats,
