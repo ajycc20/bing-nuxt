@@ -421,10 +421,6 @@ useHead(() => ({
             <span>{{ t('detail.infoDate') }}</span>
             <b>{{ displayDate }}</b>
           </div>
-          <div v-if="hasGeo" class="info-row">
-            <span>{{ t('detail.infoPlace') }}</span>
-            <b>{{ locationLabel }}</b>
-          </div>
           <div class="info-row">
             <span>{{ t('detail.infoCredit') }}</span>
             <b>{{ photographer }}</b>

@@ -1855,7 +1855,7 @@ a {
   text-align: right;
 }
 
-/* 真实地图链接卡片：点击跳转 OpenStreetMap，替代旧的装饰 mini-map */
+/* 真实地图链接卡片：点击跳转百度地图，替代旧的装饰 mini-map */
 .map-card {
   display: flex;
   align-items: center;

@@ -1438,9 +1438,9 @@ function isAdminLike(segment: string): boolean {
 }
 
 /**
- * 生成 OpenStreetMap 地名搜索链接（方案 B：不嵌图，点击跳真实地图）。
+ * 生成百度地名搜索链接（方案 B：不嵌图，点击跳真实地图）。
  * @param query 地点查询词；缺省时由调用方回退到整条地理链
  */
 export function buildMapUrl(query: string): string {
-  return `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`
+  return `https://map.baidu.com/search/${encodeURIComponent(query)}`
 }
