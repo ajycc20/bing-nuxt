@@ -1685,6 +1685,20 @@ a {
   height: 16px;
 }
 
+.d-hero .dh-meta .credit-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.d-hero .dh-meta .credit-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
 .d-actions {
   display: flex;
   align-items: center;

@@ -161,10 +161,11 @@
     "somewhere": "世界某处",
     "infoTitle": "壁纸信息",
     "infoDate": "日期",
+    "infoPlace": "地点",
     "infoCredit": "摄影师",
-    "infoMarket": "地区",
     "infoQuality": "画质",
     "viewMap": "在地图上查看",
+    "creditLink": "在 Bing 上了解更多",
     "favoriteAdded": "已加入收藏",
     "favoriteRemoved": "已取消收藏",
     "download": "下载"

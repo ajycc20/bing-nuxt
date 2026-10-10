@@ -161,10 +161,11 @@
     "somewhere": "somewhere in the world",
     "infoTitle": "Wallpaper info",
     "infoDate": "Date",
+    "infoPlace": "Location",
     "infoCredit": "Photographer",
-    "infoMarket": "Region",
     "infoQuality": "Quality",
     "viewMap": "View on map",
+    "creditLink": "Learn more on Bing",
     "favoriteAdded": "Added to favorites",
     "favoriteRemoved": "Removed from favorites",
     "download": "Download"

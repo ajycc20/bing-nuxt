@@ -106,6 +106,10 @@ const locationLabel = computed(() =>
 const mapUrl = computed(() =>
   buildMapUrl(geo.value.place || geo.value.chain.join(' ')))
 
+// copyrightlink：Bing 提供的主题/地点搜索页链接（非摄影师主页）；
+// 2023 年中以前的历史数据缺该字段，缺失时不渲染链接
+const copyrightLink = computed(() => image.value?.copyrightlink || '')
+
 const photographer = computed(() => {
   const m = image.value?.copyright?.match(/\((?:©|Copyright)?\s*([^)\s][^)]*)\)/)
   return m ? m[1]!.replace(/\/Getty Images.*/, '') : 'Bing'
@@ -322,6 +326,16 @@ useHead(() => ({
             <span>
               <span class="i-material-symbols:photo-camera-outline" />
               {{ t('detail.creditBy', { name: photographer }) }}
+              <a
+                v-if="copyrightLink"
+                class="credit-link"
+                :href="copyrightLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="t('detail.creditLink')"
+              >
+                <span class="i-material-symbols:open-in-new-rounded" />
+              </a>
             </span>
           </div>
         </div>
@@ -421,13 +435,13 @@ useHead(() => ({
             <span>{{ t('detail.infoDate') }}</span>
             <b>{{ displayDate }}</b>
           </div>
+          <div v-if="hasGeo" class="info-row">
+            <span>{{ t('detail.infoPlace') }}</span>
+            <b>{{ locationLabel }}</b>
+          </div>
           <div class="info-row">
             <span>{{ t('detail.infoCredit') }}</span>
             <b>{{ photographer }}</b>
-          </div>
-          <div class="info-row">
-            <span>{{ t('detail.infoMarket') }}</span>
-            <b>{{ marketLabel(currentMarket) }}</b>
           </div>
           <div class="info-row">
             <span>{{ t('detail.infoQuality') }}</span>
