@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-10-22 —— 内藏山国立公园的秋景，韩国 (© Twenty47studio/Getty Images)
+![内藏山国立公园的秋景，韩国 (© Twenty47studio/Getty Images)](https://cn.bing.com/th?id=OHR.NaejangsanNP_ZH-CN6538893004_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-10-21 —— 香江上的阮潢桥，顺化，越南 (© VU PHAM VAN/Getty Images)
 ![香江上的阮潢桥，顺化，越南 (© VU PHAM VAN/Getty Images)](https://cn.bing.com/th?id=OHR.VietnamBridge_ZH-CN6134321119_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-10-20 —— 褐喉三趾树懒，塔拉曼卡旧港，哥斯达黎加 (© Suzi Eszterhas/Minden Pictures)
