@@ -9,6 +9,16 @@ import { saveWallImage, wallImageExists } from '~/server/utils/wall-store'
 const DEFAULT_DAYS = 8
 /** 巡检天数上限，防止误传拖垮函数 */
 const MAX_DAYS = 31
+/**
+ * 「今天」市场就绪宽限（小时）。
+ *
+ * GitHub Actions 的 schedule 为 best-effort，夜间轮次常延迟数小时执行；
+ * 若恰好在某市场换图点后不久落地，源站新图与采集任务可能尚未收口，
+ * 此时把缺失误判为真实缺口会导致每天稳定标红。故换图点后再留一段缓冲：
+ * 缓冲内的市场仍计入 pendingMarkets（不算失败），由更晚一轮审计收口。
+ * 历史日期不受影响，仍要求 6 市场齐全。
+ */
+const DUE_GRACE_HOURS = 3
 
 /** 单个北京日期的审计结果 */
 interface DayAudit {
@@ -34,8 +44,9 @@ interface DayAudit {
  * - 「北京日 D」各市场应就绪的北京钟点：JP 0 点（实际 D-1 23 点已换）、
  *   CN 0 点、DE/FR 6 点、GB 7 点、US 15 点：
  *   - 历史日期：6 个市场全部应已就绪，缺了就是真实缺口；
- *   - 今天：只要求已到换图时刻的市场，未到时刻的列入 pendingMarkets，
- *     不算失败，由更晚一轮的审计 / 采集收口；
+ *   - 今天：只要求已越过「换图时刻 + DUE_GRACE_HOURS」宽限的市场，
+ *     未到边界（含换图点后缓冲内）的列入 pendingMarkets，不算失败，
+ *     由更晚一轮的审计 / 采集收口；宽限用于吸收 Actions schedule 延迟；
  * - 不走任何缓存（routeRules 中已显式 cache:false）。
  */
 export default defineEventHandler(async (event) => {
@@ -98,11 +109,13 @@ async function auditDay(dateKey: string, isToday: boolean, currentHour: number):
     }
   }
 
-  // 按是否已到换图时刻，把海外市场分成「应就绪」和「未到点」两组。
-  // 历史日期所有市场都应已就绪；今天只要求北京钟点已过换图时刻的市场。
-  const dueMarkets = MARKETS.filter(m => !isToday || m.switchHourBeijing <= currentHour)
+  // 按是否已过「换图时刻 + 宽限」，把海外市场分成「应就绪」和「未到点」两组。
+  // 历史日期所有市场都应已就绪；今天只要求已越过宽限边界的市场，
+  // 其余（含换图点后缓冲内、尚未收口的）一律计入 pendingMarkets。
+  const dueMarkets = MARKETS.filter(m =>
+    !isToday || m.switchHourBeijing + DUE_GRACE_HOURS <= currentHour)
   const pendingMarkets = isToday
-    ? MARKETS.filter(m => m.switchHourBeijing > currentHour).map(m => m.code)
+    ? MARKETS.filter(m => m.switchHourBeijing + DUE_GRACE_HOURS > currentHour).map(m => m.code)
     : []
 
   // 补采应就绪却缺失的市场（幂等；源站异常时仍会留在缺失列表，下一轮再兜）
