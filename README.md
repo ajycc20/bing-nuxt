@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-11-13 —— 亚伯拉罕湖，艾伯塔省，加拿大 (© Guang Cao/Getty Images)
+![亚伯拉罕湖，艾伯塔省，加拿大 (© Guang Cao/Getty Images)](https://cn.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-11-12 —— 北窗，拱门国家公园，莫阿布，犹他州，美国 (© lightphoto/Getty Images)
 ![北窗，拱门国家公园，莫阿布，犹他州，美国 (© lightphoto/Getty Images)](https://cn.bing.com/th?id=OHR.NorthWindow_ZH-CN6734579353_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-11-11 —— 大西洋森林，巴西 (© FG Trade/Getty Images)
