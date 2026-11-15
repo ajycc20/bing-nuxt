@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-11-16 —— 美国新墨西哥州吉拉悬崖民居国家纪念地 (© Chiara Salvadori/Getty Images)
+![美国新墨西哥州吉拉悬崖民居国家纪念地 (© Chiara Salvadori/Getty Images)](https://cn.bing.com/th?id=OHR.GilaCliff_ZH-CN2393001519_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-11-15 —— 覆霜的红叶杜鹃 (© avoferten/Shutterstock)
 ![覆霜的红叶杜鹃 (© avoferten/Shutterstock)](https://cn.bing.com/th?id=OHR.FirstFrost_ZH-CN2219029557_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-11-14 —— 中国香港维多利亚港 (© Juan Romero/Cavan Images)
