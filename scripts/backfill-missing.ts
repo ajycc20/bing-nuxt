@@ -34,9 +34,10 @@ const BING_DOMAIN = 'https://cn.bing.com'
 const WALL_INDEX_KEY = 'wall:index'
 const WALL_DATES_KEY = 'wall:dates'
 
-/** 第三方数据目录（工作临时区，不入库） */
-const THIRDPARTY_DIR = resolve(process.env.THIRDPARTY_DIR
-  ?? 'THIRDPARTY_DIR')
+/** 第三方数据目录（工作临时区，不入库）：运行前通过 THIRDPARTY_DIR 指定 */
+const THIRDPARTY_DIR = process.env.THIRDPARTY_DIR ?? ''
+if (!THIRDPARTY_DIR)
+  throw new Error('未设置 THIRDPARTY_DIR：请指向第三方归档数据目录（可在 .env 中配置）')
 const SOURCES = ['2023-12-all.json', '2025-02-03.json']
 
 const FETCH_TIMEOUT_MS = 8000

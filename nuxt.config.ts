@@ -339,7 +339,10 @@ export default defineNuxtConfig({
         // 带请求头 `x-prerender-revalidate: <token>` 发起 GET/HEAD，即可绕过
         // 并重新生成该路径缓存，用于采集到新数据后主动刷新，避免被动等待
         // SWR 过期（此前曾出现旧缓存持续服务错误市场数据 / 已修复的 404）。
-        bypassToken: process.env.ISR_BYPASS_TOKEN || 'REDACTED',
+        // 令牌只从部署环境读取，不设硬编码兜底，避免公开仓库泄露后可被滥用。
+        ...(process.env.ISR_BYPASS_TOKEN
+          ? { bypassToken: process.env.ISR_BYPASS_TOKEN }
+          : {}),
         routes: [
           {
             src: '^/workbox-[^/]+\\.js$',

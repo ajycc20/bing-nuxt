@@ -1,4 +1,3 @@
-import process from 'node:process'
 import { MARKETS } from '~/constants'
 import { getCurrentBeijingDate, getCurrentBeijingHour, shiftBeijingDateKey } from '~/server/utils/beijing-date'
 import { collectMissingMarkets, fetchCnImageForDate } from '~/server/utils/market-fetch'
@@ -37,7 +36,7 @@ interface DayAudit {
  * 内部端点：每日数据完整性审计 + 自愈。
  *
  * - 密钥保护：请求头 `x-cron-secret` 须等于环境变量 CRON_SECRET；
- *   本地开发（无 CRON_SECRET）直接放行，方便手动调试；
+ *   未配置时仅本地（非生产）放行，生产环境直接拒绝；
  * - 巡检近 `days`（默认 8，最大 31）个北京日期：
  *   1. CN 主图缺失时，按 fullstartdate 窗口回源补存（自愈）；
  *   2. 已到换图时刻却仍缺失的海外市场，复用 collectMissingMarkets 补采；
@@ -50,9 +49,7 @@ interface DayAudit {
  * - 不走任何缓存（routeRules 中已显式 cache:false）。
  */
 export default defineEventHandler(async (event) => {
-  const secret = process.env.CRON_SECRET
-  if (secret && getHeader(event, 'x-cron-secret') !== secret)
-    throw createError({ statusCode: 401, statusMessage: '审计端点密钥无效' })
+  assertCronAuthorized(event)
 
   const days = resolveDays(getQuery(event).days)
   const today = getCurrentBeijingDate()
