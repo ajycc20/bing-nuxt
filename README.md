@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-12 —— 一品红植株 (© egiadone/Getty Images)
+![一品红植株 (© egiadone/Getty Images)](https://cn.bing.com/th?id=OHR.PoinsettiaSparkle_ZH-CN6550906902_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-11 —— 喜马拉雅山群峰全景，摄于乔普塔，北阿坎德邦，印度 (© anand purohit/Getty Images)
 ![喜马拉雅山群峰全景，摄于乔普塔，北阿坎德邦，印度 (© anand purohit/Getty Images)](https://cn.bing.com/th?id=OHR.ChoptaTrek_ZH-CN8677683769_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-10 —— 黎明时分的黇鹿，柴郡，英格兰 (© Ben Hall/Nature Picture Library)
