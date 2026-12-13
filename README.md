@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-13 —— 夕阳下的冰岛马 (© Jude Limage/Getty Images)
+![夕阳下的冰岛马 (© Jude Limage/Getty Images)](https://cn.bing.com/th?id=OHR.FourGait_ZH-CN9285391293_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-12 —— 一品红植株 (© egiadone/Getty Images)
 ![一品红植株 (© egiadone/Getty Images)](https://cn.bing.com/th?id=OHR.PoinsettiaSparkle_ZH-CN6550906902_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-11 —— 喜马拉雅山群峰全景，摄于乔普塔，北阿坎德邦，印度 (© anand purohit/Getty Images)
