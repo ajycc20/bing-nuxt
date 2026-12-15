@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-15 —— 圣诞集市，拉芬纳峡谷，黑森林，德国 (© Arnulf Hettrich/Getty Images)
+![圣诞集市，拉芬纳峡谷，黑森林，德国 (© Arnulf Hettrich/Getty Images)](https://cn.bing.com/th?id=OHR.BlackForest_ZH-CN0985743298_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-14 —— 暴风雪中栖息在桤木上的白腰朱顶雀，纽约，美国 (© Marie Read/Minden Pictures)
 ![暴风雪中栖息在桤木上的白腰朱顶雀，纽约，美国 (© Marie Read/Minden Pictures)](https://cn.bing.com/th?id=OHR.CarduelisFlammea_ZH-CN6704504459_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-13 —— 夕阳下的冰岛马 (© Jude Limage/Getty Images)
