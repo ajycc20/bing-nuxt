@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-19 —— 两只正在爬树的大熊猫，四川省，中国 (© Juan Carlos Munoz/Minden)
+![两只正在爬树的大熊猫，四川省，中国 (© Juan Carlos Munoz/Minden)](https://cn.bing.com/th?id=OHR.Ailuropoda_ZH-CN5419382955_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-18 —— 韦内雷港，拉斯佩齐亚，意大利 (© Sean Pavone/Getty Images)
 ![韦内雷港，拉斯佩齐亚，意大利 (© Sean Pavone/Getty Images)](https://cn.bing.com/th?id=OHR.PortoVenere_ZH-CN2256584154_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-17 —— 第一只见川桥梁，福岛县，日本 (© iStock/Getty Images Plus)
