@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-20 —— 哈姆诺伊上空的北极光，挪威 (© Piotr Krzeslak/Shutterstock)
+![哈姆诺伊上空的北极光，挪威 (© Piotr Krzeslak/Shutterstock)](https://cn.bing.com/th?id=OHR.Hamnoy_ZH-CN5658619076_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-19 —— 两只正在爬树的大熊猫，四川省，中国 (© Juan Carlos Munoz/Minden)
 ![两只正在爬树的大熊猫，四川省，中国 (© Juan Carlos Munoz/Minden)](https://cn.bing.com/th?id=OHR.Ailuropoda_ZH-CN5419382955_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-18 —— 韦内雷港，拉斯佩齐亚，意大利 (© Sean Pavone/Getty Images)
