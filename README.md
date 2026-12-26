@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-27 —— 北极光，伊卢利萨特上空，格陵兰岛 (© nevereverro/Getty Images)
+![北极光，伊卢利萨特上空，格陵兰岛 (© nevereverro/Getty Images)](https://cn.bing.com/th?id=OHR.GreenlandAurora_ZH-CN4310467098_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-26 —— 峰区国家公园，德比郡，英格兰 (© Pete Rowbottom/Getty Images)
 ![峰区国家公园，德比郡，英格兰 (© Pete Rowbottom/Getty Images)](https://cn.bing.com/th?id=OHR.DerbyshireSnow_ZH-CN5725497492_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-25 —— 冬日里的驯鹿，拉普兰大区，芬兰 (© Oliver Borchert/Shutterstock)
