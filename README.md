@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-30 —— 卡拉肖堡，阿布鲁佐大区，意大利 (© Robert Harding/Adobe Stock)
+![卡拉肖堡，阿布鲁佐大区，意大利 (© Robert Harding/Adobe Stock)](https://cn.bing.com/th?id=OHR.CastleCalascio_ZH-CN6979266451_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-29 —— 巧克力山，薄荷岛，菲律宾 (© Maciej Rutkowski/Getty Images)
 ![巧克力山，薄荷岛，菲律宾 (© Maciej Rutkowski/Getty Images)](https://cn.bing.com/th?id=OHR.BoholHills_ZH-CN4967737103_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-28 —— 萨斯巴胡神庙，瓜廖尔堡，中央邦，印度 (© ImagesofIndia/Shutterstock)
