@@ -1,6 +1,8 @@
 ## Show Bing’s picture of the day
 
 <!-- events start -->
+### 2026-12-31 —— 跨年夜午夜的大本钟，伦敦，英格兰 (© oversnap/Getty Images)
+![跨年夜午夜的大本钟，伦敦，英格兰 (© oversnap/Getty Images)](https://cn.bing.com/th?id=OHR.LondonNYE_ZH-CN5407461757_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-30 —— 卡拉肖堡，阿布鲁佐大区，意大利 (© Robert Harding/Adobe Stock)
 ![卡拉肖堡，阿布鲁佐大区，意大利 (© Robert Harding/Adobe Stock)](https://cn.bing.com/th?id=OHR.CastleCalascio_ZH-CN6979266451_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp)
 ### 2026-12-29 —— 巧克力山，薄荷岛，菲律宾 (© Maciej Rutkowski/Getty Images)
